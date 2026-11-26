@@ -41,7 +41,7 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ## Versões
 
-### V8 · 19/11/2026 · as datas ao meio da caixa no painel
+### V8 · 26/11/2026 · as datas ao meio da caixa no painel
 
 - **Por publicar:** espera o «Lança» do Diogo. (Quando for para o ar: a data, o n.º do deploy, o commit e a etiqueta `novo-v8`.)
 - **De onde vem:** uma captura do iPhone do Diogo (19/11, à noite), com o painel das datas aberto, os dois campos das datas rodeados
@@ -68,9 +68,9 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 | 6 A galeria | Igual | por dizer |
 | 7 Antes de chegar | Igual | por dizer |
 | 8 Quem já ficou | Igual | por dizer |
-| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 8 · 19/11/2026») | por dizer |
+| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 8 · 26/11/2026») | por dizer |
 | 10 Menu completo | Igual | por dizer |
-| 11 Painel das datas | As datas ao meio da caixa, na altura e na largura | por dizer |
+| 11 Painel das datas | As datas ao meio da caixa, na altura e na largura | «É só para centrares a informação que está desformatado» (26/11, sobre o risco que passava por «As contas, sem surpresas»: o título fica) |
 | 12 Barra de baixo | Igual | por dizer |
 
 ### V7 · 19/11/2026 · as fotografias grandes quase inteiras no telemóvel, o rato livre e «Quantas pessoas vêm?» sem palavra
