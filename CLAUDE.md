@@ -1498,3 +1498,20 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   por «As contas, sem surpresas» é para tirar esse título, ou é só o traço do círculo? (Não se tira sem a resposta.) **Ferramenta:**
   um `&` dentro de uma chamada normal deixou a bateria a correr desta vez, mas o certo é `run_in_background`; para esperar, um `until`
   em segundo plano. **Próxima sugestão: S37.**
+
+- **26/11 → 27/11/2026 (00h19, hora de Lisboa) · «É só para centrares a informação que está desformatado. Lança» · A VERSÃO 8 ESTÁ
+  NO AR EM `novo.montecasabranca.pt` (deploy n.º 30, commit `07b8b6d`, etiqueta `novo-v8`).** A resposta à pergunta do risco: era só
+  o traço do círculo, **o título «As contas, sem surpresas» fica**. O «Lança» veio a 26/11 (uma semana depois de a V8 ficar pronta) e o
+  envio passou da meia-noite: a data da versão foi acertada para 26/11 (commit `e69c8e5`, «Capturas» n.º 84 verde) e depois para 27/11
+  (commit `07b8b6d`, «Capturas» n.º 85 verde), nos três sítios de sempre e nas duas capturas do rodapé. **Ensaio a seco n.º 29** (run
+  45915927832): `<fcst` só em `versao.json` e `assets/css/site.css`, nada entra nem sai, 42 699 586 bytes → **envio a sério n.º 30**
+  (run 45916016679): `config.php` como estava, HTTP 200 à primeira, previsão, conta e médias OK, `noindex`, `robots.txt` de bloqueio e
+  «versão 8» OK, **etiqueta `novo-v8` criada pelo deploy** → «Verificar o site (só lê)» n.º 7 (run 45916100609): página em 0,7 s,
+  «Ensaio · versão 8 · 27/11/2026», 190 fotografias todas a responder, portas em cerca de 0,3 s, arquivo do Open-Meteo em 3–5 s (1 826
+  dias, sem falhas). **Registo:** ficha da V8 «Publicada» (na parte 11, as palavras do Diogo); a V7 esteve no ar de 19/11 a 27/11;
+  `versoes.json` com o commit completo (`07b8b6d12834e566b371210a288e646f1022c331`) e a etiqueta. **A partir daqui qualquer mudança em
+  `site/` é a versão 9.** **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18
+  ensaios · 19 real · 20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · **30
+  real**. **Por dizer pelo Diogo:** se as datas ficam ao meio no iPhone · as pastas das fotografias (pelo PDF de 19/11) · se as frases
+  de «Quem já ficou» também deixam de esperar com o rato. **Lição:** um «Lança» perto da meia-noite pode obrigar a acertar a data duas
+  vezes; olhar para a hora de Lisboa antes de fazer o commit da data. **Próxima sugestão: S37.**

@@ -43,7 +43,17 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ### V8 · 27/11/2026 · as datas ao meio da caixa no painel
 
-- **Por publicar:** espera o «Lança» do Diogo. (Quando for para o ar: a data, o n.º do deploy, o commit e a etiqueta `novo-v8`.)
+- **Publicada:** 27/11/2026, às 00h19 (hora de Lisboa), com o «Lança» do Diogo de 26/11: deploy do site n.º 30 (o n.º 29 foi o ensaio
+  a seco), commit `07b8b6d`, **etiqueta `novo-v8`**. É a que está no ar em `novo.`. Face à V7 mudaram 2 ficheiros
+  (`versao.json`, `assets/css/site.css`); nada entrou nem saiu, e as fotografias ficaram como estavam. Testes «Capturas» n.º 83
+  (`033fe5d`, a versão 8), n.º 84 (`e69c8e5`, a data de 26/11) e n.º 85 (`07b8b6d`, a data de 27/11) verdes, com a geometria no
+  Chromium e no WebKit. O «Lança» veio a 26/11 e o envio passou da meia-noite: a data foi acertada duas vezes, pela regra de a data
+  da versão ser a do dia em que vai para o ar.
+- **Verificação depois do envio:** a página responde (HTTP 200 à primeira) e mostra «Ensaio · versão 8 · 27/11/2026»; continua fora
+  dos motores de busca (`noindex` e `robots.txt` de bloqueio); o `config.php` do servidor ficou como estava. «Verificar o site (só
+  lê)», corrida n.º 7: a página em 0,7 s (147 695 bytes), sem ligações para as plataformas; as 190 fotografias da página existem no
+  servidor; previsão, conta, calendário e médias do tempo em cerca de 0,3 s cada; o arquivo do Open-Meteo responde (1 826 dias, sem
+  valores em falta).
 - **De onde vem:** uma captura do iPhone do Diogo (19/11, à noite), com o painel das datas aberto, os dois campos das datas rodeados
   a vermelho e a nota «Centrar as datas». As datas («25/11/2026», «27/11/2026») estavam no canto de cima, à esquerda, de cada caixa.
 - **O que mudou:** as datas ficam ao meio da caixa, na altura e na largura. **Porquê:** o Safari do iPhone põe a data ao meio com uma
@@ -77,7 +87,7 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 - **Publicada:** 19/11/2026, às 19h48 (hora de Lisboa), com o «Lança» do Diogo: deploy do site n.º 27 (o n.º 26 foi o ensaio a
   seco), commit `6e4f945`, **etiqueta `novo-v7`** (o site é o do commit `6ec8915`; o `6e4f945` só juntou a ferramenta que encontra os
-  originais das fotografias). É a que está no ar em `novo.`. Face à V6 mudaram 7 ficheiros (`conteudo.php`, `versao.json`,
+  originais das fotografias). Esteve no ar em `novo.` de 19/11 a 27/11/2026. Face à V6 mudaram 7 ficheiros (`conteudo.php`, `versao.json`,
   `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`, `partes/momentos.php`, `partes/montemor.php`); nada entrou nem saiu, e
   as fotografias ficaram como estavam. Testes «Capturas» n.º 80 (`6ec8915`) e n.º 81 (`6e4f945`) verdes, com a geometria no Chromium
   e no WebKit; na n.º 81 o trabalho da demo antiga falhou na primeira tentativa porque contou como erro um pedido de fotografia
