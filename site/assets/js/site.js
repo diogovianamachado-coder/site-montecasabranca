@@ -490,13 +490,36 @@
         if (r.perto) { r.el.classList.remove('longe'); r.el.classList.remove('parado'); }
         else { pararBalanco(r); r.id = null; r.preso = false; r.levou = false; r.el.classList.remove('a-levar'); r.el.classList.add('longe'); }
         acertarRolo(r);
+        if (r.perto && r.continuar) { var c = r.continuar; r.continuar = null; c(); }   // as fotografias que ficaram por pedir (ver abaixo)
       });
     }, { rootMargin: '100% 0px 100% 0px', threshold: 0 });
-    // A dois ecrãs de distância as fotografias que faltam começam a carregar, para chegarem antes de a faixa se ver.
+    // A dois ecrãs de distância as fotografias que faltam começam a carregar, para chegarem antes de a faixa se ver. Por ordem e
+    // oito de cada vez (versão 9: as faixas passaram a ter entre 11 e 36 fotografias; todas no mesmo instante era um pedido grande
+    // de mais para um telemóvel): o lote seguinte parte quando o anterior chega, ou ao fim de 3 s se alguma demorar. As primeiras
+    // oito vêm sempre; as seguintes só enquanto a faixa está perto do ecrã (quem passa depressa por ela não as descarrega; se voltar,
+    // continuam de onde ficaram). Uma fotografia que chegue ao ecrã antes da sua vez é pedida pelo próprio browser.
+    var aosPoucos = function (r, ims) {
+      var i = 0;
+      (function lote() {
+        var fim = Math.min(ims.length, i + 8), falta = 0, seguiu = false;
+        var seguir = function () {
+          if (seguiu) return; seguiu = true;
+          if (i >= ims.length) return;
+          if (r.perto) lote(); else r.continuar = lote;
+        };
+        var chegou = function () { if (--falta <= 0) seguir(); };
+        for (; i < fim; i++) {
+          var im = ims[i]; im.setAttribute('loading', 'eager');
+          if (!im.complete) { falta++; im.addEventListener('load', chegou); im.addEventListener('error', chegou); }
+        }
+        if (falta <= 0) setTimeout(seguir, 0); else setTimeout(seguir, 3000);
+      })();
+    };
     var ioFotos = new IntersectionObserver(function (ens) {
       ens.forEach(function (en) {
         if (!en.isIntersecting) return;
-        $$('img[loading="lazy"]', en.target).forEach(function (im) { im.setAttribute('loading', 'eager'); });
+        var r = en.target._rolo;
+        if (r) aosPoucos(r, $$('img[loading="lazy"]', en.target));
         ioFotos.unobserve(en.target);
       });
     }, { rootMargin: '200% 0px 200% 0px', threshold: 0 });

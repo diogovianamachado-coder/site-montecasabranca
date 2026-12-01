@@ -1515,3 +1515,79 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   real**. **Por dizer pelo Diogo:** se as datas ficam ao meio no iPhone · as pastas das fotografias (pelo PDF de 19/11) · se as frases
   de «Quem já ficou» também deixam de esperar com o rato. **Lição:** um «Lança» perto da meia-noite pode obrigar a acertar a data duas
   vezes; olhar para a hora de Lisboa antes de fazer o commit da data. **Próxima sugestão: S37.**
+
+- **1/12/2026 · A ESCOLHA DAS FOTOGRAFIAS DO DIOGO, SEPARADOR A SEPARADOR · VERSÃO 9 EM `main`, POR PUBLICAR (espera o «Lança»).**
+  Antes disso, depois da V8: «onde é que estamos para a parte das fotos?» → respondido (à espera da escolha dele pelo PDF de 19/11; PDF
+  reenviado). **A 1/12 o Diogo pôs a escolha no Dropbox**, em `7. Fotos/site/` (caminho inteiro `/1. DVM/2. ANGULOS CASTIÇOS, LDA/
+  5. Exploração AL/7. Fotos/site`), uma pasta por separador («1.» a «17.»; vazia = fica a que lá está) e o PDF anotado na raiz.
+  Palavras dele: «todas as fotos que estavam na pasta anúncios deverão estar no limite na secção passear pelo monte · nem todas as
+  fotos que estão na secção passear pelo monte têm de estar nas secções individuais · nem todas as fotos das secções individuais
+  têm de estar na secção passear pelo monte · algumas fotos que já tinhas colocado e que eu não tenha colocado diz-me que poderão
+  manter-se nas secções individuais · vê se funciona como está. Avança com o teste». **Notas dele no PDF** (lidas com a ferramenta
+  `fetch` do conector): 02 «possível de manter a mesma foto mas com menos zoom. em alternativa usar as outras fotos que está na
+  página. as 2 que não usares, acrescenta no separador 3» · 08 «coloquei umas tantas aqui neste separador mas completa com as que
+  já tens previstas. por exemplo a da lareira / as que viste no instagram eu não sei bem quais são … olhamos para estas no fim» ·
+  10 «copiei umas tantas mas completa com as que tens. se precisarmos de mais fotos aqui usamos as da pasta do rodrigo» · 11 «apaga
+  as repetidas».
+  **(1) O que estava nas pastas:** 89 ficheiros = 49 cópias de `3. anuncios/V2_verão/` (mesmo nome, tamanho e data) e **40 novos**
+  (39 do iPhone, em HEIC, e um do WhatsApp). Pastas com ficheiros: 2 (3) · 3 (12) · 5 (12) · 6 (1) · 7 (12) · 8 (28) · 10 (5) · 11
+  (14) · 12 (2); vazias: 1, 4, 9, 13 a 17. A mesma fotografia em duas pastas: a `11` e a `12` (3 e 5) e a `57` (10 e 12).
+  **(2) Trazer as 40 novas (via do GitHub, como a 12/11):** lote `demo/ferramentas/fotos/lotes/07-escolha-do-diogo.tsv` (o nome
+  final leva o separador: `s02_…`, `s05_…`, `s08_…`, `s11_…`, `s12_…`), corridas n.º 11 a 14 do `fotos-dropbox.yml`, galeria
+  `design/fotos/galeria/07-escolha-do-diogo/`. **HEIC:** o workflow instala `pillow==13.0.0` e `pillow-heif==1.9.0` (a 1.9.0 pede o
+  Pillow 13) e o `processar.py` regista o leitor (a rotação vem aplicada). **Fotografia deitada:** a árvore vista de baixo na
+  ecopista (`s11_img-5848`) → 6.ª coluna do lote com `rodar=90` (novo no `processar.py`; com «;» junta-se ao `desfocar=`). Vistas
+  uma a uma: sem caras nem matrículas legíveis (uma perna de quem fotografa da cama de rede; um carro ao longe, de lado; um livro
+  na mesa).
+  **(3) A regra dos anúncios.** `3. anuncios/` tem `V2_verão` 69 · `V3_inverno` 62 · `V1` 44 · `Interior` 61 (listadas por um
+  subagente, só leitura; TSV na pasta de trabalho). Do verão só faltavam no site a `4` e a `40.0` (o Diogo pô-las em «Por fora»):
+  entram também no álbum «O Monte». Da versão de inverno, 32 são os mesmos ficheiros do verão, 7 já cá estavam e **23 nunca tinham
+  vindo**: lote `08-anuncios-inverno.tsv`, corrida n.º 15, `design/fotos/galeria/08-anuncios-inverno/`. Vistas: são fotografias
+  profissionais (apesar do nome da pasta, de verão); uma é a `4` em menos resolução, a `7` já era `interior/sala-mesa.jpg`; **as
+  outras 21 entram nos álbuns**. Álbuns do site: O Monte 62 (eram 49) · Os Quartos 14 (12) · A Quinta 21 (18) · Montemor-o-Novo 20
+  (14; seis das 13 que faltavam face ao Zenfolio: a torre com a muralha, a torre com a planície, a ponte da ecopista com o castelo,
+  o caminho entre árvores, as vacas no montado, a árvore no campo dourado). As novas ficam no fim de cada álbum. `V1` (primeira
+  versão dos anúncios, alta resolução) e `Interior` (a sessão por divisão) **não foram trazidas nem vistas**: dito ao Diogo.
+  **(4) A versão 9, separador a separador** (ficha completa em `docs/versoes/REGISTO.md`): **02** a mesma fotografia grande de
+  «Por fora», **com menos zoom**: no telemóvel a altura da caixa segue a proporção da fotografia (`inc/util.php` → `banda()`
+  escreve `--banda-m`, 60,6vw para uma 3 × 2; a caixa que a faz passar devagar é 110 % dessa altura = a altura da fotografia):
+  vê-se de um lado ao outro (antes 76 % da largura); vale para as três da casa; Montemor e o computador ficam iguais · **03** Por
+  fora 13 (as doze da pasta menos a mesa de jantar do alpendre, mais as duas do separador 2: a piscina com o pinheiro e o reflexo
+  ao entardecer) · **04** igual · **05** Sem pressa 11 (as quatro que estavam e sete do telemóvel) · **06** a grande de «Por
+  dentro» passa a ser o salão de portas abertas · **07** Por dentro 12 · **08** régua 36 (as 28 dele + oito das que lá estavam,
+  com a da lareira; saíram a casa vista do campo ao fim da tarde e o pôr do sol na piscina, quase iguais à `4` e à `40.0` que ele
+  levou para «Por fora»; as do Instagram ficam para o fim) · **09** igual · **10** Montemor 8 (as cinco dele + três das que
+  estavam) · **11** ecopista 14, cada uma uma vez · **12** Nacional 2 = o templo romano de Évora (`fotos/evora/`, pasta nova); o
+  baloiço do castelo fica na faixa de Montemor · 01 e 13 a 17 iguais. **Decisões minhas, ditas ao Diogo:** a ordem dentro de cada
+  faixa; uma fotografia posta em duas pastas aparece uma vez (a mesa de jantar em «Sem pressa», a sombra da árvore em «Por fora»,
+  o baloiço em Montemor); os enquadramentos das fotografias ao alto (`'pos'`).
+  **(5) As que lá estavam e ele não pôs em nenhuma pasta** (ficaram de fora dos destaques; ele pediu para lhe dizer quais podiam
+  ficar): `exterior/casa-oliveira` e `quinta/ovelhas` (Por fora) · `quartos/quarto` (Por dentro; fica sem uso, o teste avisa) ·
+  `exterior/casa-campo-entardecer` e `exterior/por-do-sol` (régua) · `montemor/estacao-paiao` (ecopista) ·
+  `exterior/casa-ceu-rosa` (Nacional 2). Todas continuam na galeria, menos o quarto.
+  **(6) Para as faixas aguentarem o triplo das fotografias** (41 → 94; a régua 18 → 36): **a segunda série de cada faixa só leva as
+  primeiras fotografias** (`rolo()`, `$copias`: 5 nas grandes, 9 na régua e em Montemor, 11 na ecopista; chega para um ecrã de 3000
+  px) e o resto são caixas vazias do mesmo tamanho (`.rolo-vazio`: sem fotografia, sem camada), para a pista continuar a medir
+  duas séries e **a volta continuar a ser meia pista (o movimento da V4 não mudou)**: a régua desenha 45 fotografias e não 72 (na
+  V8, 36) · as faixas pequenas usam a variante de 1 000 px em todos os ecrãs (`foto_img(…, $soPequena)`) · o `site.js` pede as
+  fotografias de cada faixa **oito de cada vez**, as seguintes só enquanto a faixa está perto do ecrã (`aosPoucos()`,
+  `r.continuar`). Página: 188 kB de HTML (eram 148); `site/fotos/` com 158 fotografias, 316 ficheiros, 76 MB (eram 95, 190, 40 MB).
+  **(7) Testes.** `conferir-fotos.php`: a legenda deixou de ser obrigatória nas sequências (não se escreve sobre a fotografia
+  desde a V5; sem ela, a fotografia aberta em grande mostra a descrição) · `captura-site.cjs`: a segunda série da régua tem de
+  começar pelas mesmas da primeira; as caixas vazias não contam como fotografia · `geometria.cjs`: no telemóvel a fotografia
+  grande mexe pelo menos 4 px em 250 de rolagem (a folga é menor) e vê-se pelo menos 97 % da largura; **ponto 11 novo**: nenhuma
+  caixa vazia pode chegar ao ecrã, a 390, 1280 e 3000 px, e as duas séries têm o mesmo número de caixas. Bateria local verde duas
+  vezes.
+  **(8) O que não se vê daqui:** um iPhone a sério. O risco desta versão é o peso das faixas no telemóvel; as três medidas do
+  ponto 6 são para isso, e a prova é o telemóvel do Diogo depois do «Lança».
+  **(9) Para o Diogo:** PDF `docs/fotografia/2026-12-01_versao_9_fotografias_por_separador.pdf` (11 páginas: o resumo, as
+  fotografias grandes antes e agora, cada faixa com as fotografias numeradas e um ponto nas do telemóvel dele, as 24 que entraram
+  na galeria e as sete que ficaram de fora, numeradas, para ele dizer as que quer de volta). Gerador na pasta de trabalho
+  (`v9/pdf_v9.py`, só PIL).
+  **Ferramenta e lições:** as ferramentas do GitHub da sessão acabaram: usa-se `gh api` (REST) no Bash, com guiões na pasta de
+  trabalho (`fotos12/lancar_fotos.py` lança o workflow das fotografias sem imprimir as ligações e apaga o ficheiro delas;
+  `esperar_fotos.py`); as ligações temporárias pedem-se pelo caminho `ns:…` (os ids copiados à mão podem ter gralhas) e os
+  tamanhos da resposta conferem-se com o lote; um comando com um guião grande em heredoc é recusado pela verificação de
+  segurança: escrever o guião com a ferramenta de escrita e correr `python3 ficheiro`; esperar por uma bateria com um `until …
+  sleep` numa chamada com limite largo; a bateria e o `fotografar.sh` não se correm ao mesmo tempo (os testes de velocidade são
+  sensíveis à carga).

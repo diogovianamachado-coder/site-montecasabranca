@@ -3,7 +3,9 @@
 // Falha (sai com 1) se: uma fotografia referida não existe · a mesma fotografia aparece duas vezes no mesmo álbum, na mesma sequência
 // ou em dois sítios de destaque da página (fotografias grandes, capítulos, fila do fecho, Montemor, ecopista, Nacional 2) · uma
 // fotografia não tem descrição (alt) ·
-// uma sequência tem uma fotografia sem legenda · falta a variante de telemóvel (-m) de uma fotografia referida.
+// falta a variante de telemóvel (-m) de uma fotografia referida. (Até à versão 8 todas as fotografias das sequências tinham de ter
+// legenda; desde a versão 5 a legenda já não se escreve sobre a fotografia e, na versão 9, com as fotografias escolhidas pelo Diogo,
+// deixou de ser obrigatória: sem ela, a fotografia aberta em grande mostra a descrição, como nos álbuns.)
 // Avisa (sem falhar) dos ficheiros que ninguém usa.
 declare(strict_types=1);
 
@@ -32,10 +34,10 @@ $conferir = function (string $nome, array $fotos, bool $legendas = false) use (&
     printf("  %-34s %3d\n", $nome, count($fotos));
 };
 foreach ($C['galeria']['albuns'] as $al) $conferir('álbum ' . $al['nome'], $al['fotos']);
-foreach ($C['momentos'] as $m) $conferir('capítulo ' . $m['palavra'], $m['fotos'], true);
+foreach ($C['momentos'] as $m) $conferir('capítulo ' . $m['palavra'], $m['fotos']);
 $conferir('fila do fecho', $C['regua']['fotos']);
-$conferir('sequência de Montemor-o-Novo', $C['montemor']['fotos'], true);
-$conferir('régua da ecopista', $C['montemor']['ecopista']['fotos'] ?? [], true);
+$conferir('sequência de Montemor-o-Novo', $C['montemor']['fotos']);
+$conferir('régua da ecopista', $C['montemor']['ecopista']['fotos'] ?? []);
 // As fotografias grandes que abrem os capítulos e Montemor (versão 6): cada uma com descrição.
 foreach ($C['momentos'] as $m) if (empty($m['banda']['src']) || trim((string)($m['banda']['alt'] ?? '')) === '') $erros[] = "capítulo {$m['palavra']}: falta a fotografia grande ou a sua descrição";
 if (empty($C['montemor']['banda']['src']) || trim((string)($C['montemor']['banda']['alt'] ?? '')) === '') $erros[] = 'Montemor-o-Novo: falta a fotografia grande ou a sua descrição';

@@ -300,9 +300,10 @@ async function medirRolo(page, k) {
     else if (nome === 'telemovel' && !(r.capa.subiu >= 140 && r.capa.subiu <= 160)) falhas.push(`${q}: ao rolar 200 px, a fotografia da capa subiu ${r.capa.subiu} px; com a paralaxe da versão 2 sobe 150 (fica para trás um quarto da rolagem)`);
     else if (nome === 'computador' && Math.abs(r.capa.subiu) > 6) falhas.push(`${q}: ao rolar 200 px, a fotografia da capa subiu ${r.capa.subiu} px; no computador está presa ao ecrã e não sobe`);
     if (!r.bandas.length) falhas.push(`${q}: não encontrei as fotografias grandes que passam devagar (data-mexe)`);
-    r.bandas.forEach((bd, i) => { if (bd.falta || !(bd.mexeu >= 6) || !bd.cobre) falhas.push(`${q}: a fotografia grande n.º ${i + 1} não passou devagar ao rolar, ou deixou ver a borda (${JSON.stringify(bd)})`); });
+    // (versão 9: no telemóvel a fotografia vê-se inteira de um lado ao outro e a folga para passar devagar é menor: 4 px em 250 de rolagem)
+    r.bandas.forEach((bd, i) => { if (bd.falta || !(bd.mexeu >= (nome === 'telemovel' ? 4 : 6)) || !bd.cobre) falhas.push(`${q}: a fotografia grande n.º ${i + 1} não passou devagar ao rolar, ou deixou ver a borda (${JSON.stringify(bd)})`); });
     if (r.bandasVisiveis.length !== 3) falhas.push(`${q}: esperava as três fotografias grandes dos capítulos e encontrei ${r.bandasVisiveis.length}`);
-    r.bandasVisiveis.forEach((bd, i) => { if (bd.falta || !(bd.visivel >= 70)) falhas.push(`${q}: da fotografia grande n.º ${i + 1} vê-se só ${bd.visivel} % da largura: no telemóvel deve ver-se quase inteira (${JSON.stringify(bd)})`); });
+    r.bandasVisiveis.forEach((bd, i) => { if (bd.falta || !(bd.visivel >= 97)) falhas.push(`${q}: da fotografia grande n.º ${i + 1} vê-se só ${bd.visivel} % da largura: deve ver-se de um lado ao outro («menos zoom», versão 9) (${JSON.stringify(bd)})`); });
     const pl = r.pilula;
     if (!pl) falhas.push(`${q}: não encontrei a pílula de descer (#pilula)`);
     else {
@@ -364,6 +365,28 @@ async function medirRolo(page, k) {
     if (!sem.pilula || Math.abs(sem.pilula.centro) > 2 || sem.pilula.folgaEmBaixo < 0 || sem.pilula.folgaEmBaixo > 40) falhas.push(`${q} sem JavaScript: a pílula de descer não está na capa, ao centro e em baixo (${JSON.stringify(sem.pilula)})`);
     if (!(calmo.px >= 8)) falhas.push(`${q} com «reduzir movimento»: as fotografias ficaram paradas (${calmo.px} px em 1,5 s); nesta versão continuam a andar, mais devagar`);
     if (calmo.px > 40) falhas.push(`${q} com «reduzir movimento»: as fotografias andam depressa de mais (${calmo.px} px em 1,5 s)`);
+  }
+  // 11 · versão 9: a segunda série de cada faixa só leva as primeiras fotografias (as que se chegam a ver quando a volta acaba); o
+  //      resto são caixas vazias, do mesmo tamanho. Nenhuma pode chegar ao ecrã: a primeira tem de ficar para lá de uma série inteira
+  //      mais a largura da faixa, no telemóvel, no computador e no ecrã mais largo a que a faixa chega (3000 px). E a segunda série
+  //      tem de começar pelas mesmas fotografias da primeira, pela mesma ordem.
+  for (const largura of [390, 1280, 3000]) {
+    const ctx = await browser.newContext({ viewport: { width: largura, height: 900 }, locale: 'pt-PT' }); const page = await ctx.newPage();
+    await page.goto(base + '/', { waitUntil: 'load' }); await page.waitForTimeout(500);
+    const mas = await page.evaluate(() => Array.from(document.querySelectorAll('[data-rolo]')).map((el) => {
+      const nome = el.getAttribute('aria-label') || 'faixa', p = el.querySelector('.rolo-pista'), series = el.querySelectorAll('.rolo-serie');
+      if (!p || series.length !== 2) return nome + ': a pista não tem duas séries';
+      const fonte = (li) => { const i = li.querySelector('img'); return i ? (i.getAttribute('src') || '') : ''; };
+      const um = Array.from(series[0].children).map(fonte), dois = Array.from(series[1].children).filter((li) => !li.classList.contains('rolo-vazio')).map(fonte);
+      if (series[0].children.length !== series[1].children.length) return nome + ': as duas séries não têm o mesmo número de caixas (a volta deixava de ser meia pista)';
+      if (!dois.length || dois.join('|') !== um.slice(0, dois.length).join('|')) return nome + ': a segunda série não começa pelas fotografias da primeira';
+      const v = el.querySelector('.rolo-vazio'); if (!v) return null;
+      const serie = p.scrollWidth / 2, x = v.getBoundingClientRect().left - p.getBoundingClientRect().left, larg = el.getBoundingClientRect().width;
+      return x >= serie + larg - 1 ? null : nome + ': a primeira caixa vazia fica a ' + Math.round(x - serie) + ' px do começo da segunda série e a faixa mede ' + Math.round(larg) + ' px (ver-se-ia um buraco no fim da volta)';
+    }).filter(Boolean));
+    await ctx.close();
+    res.push({ motor, nome: 'segunda série das faixas a ' + largura + ' px', problemas: mas });
+    mas.forEach((m) => falhas.push(`${motor} · ${largura} px: ${m}`));
   }
   await browser.close();
   fs.writeFileSync(`${out}/geometria-${motor}.json`, JSON.stringify(res, null, 1));

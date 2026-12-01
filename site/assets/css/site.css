@@ -292,9 +292,12 @@ img[style*="--pos"] { object-position: var(--pos, center); }
    pouco mais de um terço de cada fotografia. Agora, no telemóvel, a caixa tem 78 % da largura do ecrã de altura (nunca mais de 70 %
    da altura do ecrã) e a que a faz passar devagar é só 12 % mais alta: vê-se cerca de três quartos da fotografia, de um lado ao
    outro. A palavra fica um pouco mais pequena. Nos tablets ao alto, a altura não passa de 62 % da largura. Montemor (banda-media)
-   fica como estava no telemóvel: o título tem três linhas e a fotografia aguenta o corte («a de Montemor até não fica mal»). */
+   fica como estava no telemóvel: o título tem três linhas e a fotografia aguenta o corte («a de Montemor até não fica mal»).
+   Versão 9 (Diogo, 1/12/2026, sobre a de «Por fora»: «possível de manter a mesma foto mas com menos zoom»): no telemóvel a altura
+   da caixa segue a proporção de cada fotografia (--banda-m, escrita em inc/util.php → banda()) e a caixa que a faz passar devagar é
+   10 % mais alta, exatamente a altura da fotografia: vê-se de um lado ao outro, sem ampliar (antes, três quartos da largura). */
 .capitulo-com-banda { padding-top: 0; }
-.banda { position: relative; height: 78vw; max-height: 70vh; max-height: 70svh; overflow: hidden; background: var(--areia); color: var(--sobre-foto); }
+.banda { position: relative; height: 78vw; height: var(--banda-m, 78vw); max-height: 70vh; max-height: 70svh; overflow: hidden; background: var(--areia); color: var(--sobre-foto); }
 .banda-media { height: 58vh; height: 58svh; min-height: 21rem; }
 .banda .foto-botao { border-radius: 0; }
 .foto-mexe { position: absolute; left: 0; right: 0; top: -10%; display: block; height: 120%; }
@@ -304,7 +307,7 @@ img[style*="--pos"] { object-position: var(--pos, center); }
 .banda-titulo { margin-top: .75rem; font-size: 3.5rem; font-size: clamp(3rem, 15.4vw, 3.75rem); line-height: 1; }
 .banda-media .banda-titulo { max-width: 40rem; font-size: 2.6rem; font-size: clamp(2.3rem, 12vw, 3rem); line-height: 1.06; }
 @media (max-width: 767px) {
-  .banda:not(.banda-media) .foto-mexe { top: -6%; height: 112%; }
+  .banda:not(.banda-media) .foto-mexe { top: -5%; height: 110%; }
   .banda:not(.banda-media) .banda-titulo { font-size: 2.6rem; font-size: clamp(2.5rem, 12.5vw, 3.25rem); }
   .banda:not(.banda-media) .banda-texto { padding-bottom: 1.5rem; }
   .banda:not(.banda-media) .eyebrow-foto { margin-bottom: 0; }
@@ -339,7 +342,9 @@ img[style*="--pos"] { object-position: var(--pos, center); }
    · touch-action: pan-y — o dedo para cima e para baixo rola a página; para os lados, leva a faixa (site.js).
    · «longe»: posta pelo site.js nas faixas afastadas do ecrã, que ficam paradas e sem camadas; ao aproximarem-se recomeçam na
      primeira fotografia. Sem JavaScript andam sempre.
-   · A faixa vai de um lado ao outro do ecrã (até 3000 px: uma série de quatro fotografias grandes mede 3120). */
+   · A faixa vai de um lado ao outro do ecrã (até 3000 px: uma série de quatro fotografias grandes mede 3120).
+   · Versão 9: a segunda série só leva as primeiras fotografias (as que se chegam a ver quando a volta acaba); o resto são caixas
+     vazias (.rolo-vazio), para a pista medir na mesma duas séries. */
 .rolo { position: relative; overflow: hidden; max-width: 3000px; margin: 2.5rem auto 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .rolo-pista { display: flex; width: -webkit-max-content; width: max-content; animation-name: rolar; animation-duration: 60s; animation-duration: var(--dur, 60s); animation-timing-function: linear; animation-iteration-count: infinite; }
 .rolo-serie { display: flex; flex: none; align-items: flex-end; }
@@ -348,6 +353,8 @@ img[style*="--pos"] { object-position: var(--pos, center); }
 @keyframes rolar { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .rolo.longe .rolo-pista, .rolo-js .rolo-pista { animation-name: none; }   /* rolo-js: o site.js trocou-a por uma igual, que o dedo consegue levar */
 .rolo.longe .rolo-item { -webkit-transform: none; transform: none; }
+/* As posições da segunda série que nunca chegam a ver-se: só o espaço, sem fotografia e sem camada (versão 9; inc/util.php → rolo()). */
+.rolo-item.rolo-vazio { -webkit-transform: none; transform: none; visibility: hidden; }
 .rolo.parado .rolo-pista { -webkit-animation-play-state: paused; animation-play-state: paused; }   /* só nos browsers sem getAnimations() */
 .rolo.a-levar, .rolo.a-levar .foto-botao { cursor: grabbing; }
 /* As fotografias de um capítulo: grandes, com a legenda escrita sobre cada uma; vê-se sempre a seguinte a chegar. */

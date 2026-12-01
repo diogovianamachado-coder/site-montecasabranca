@@ -76,29 +76,53 @@ return [
     // 'palavra' é o título grande do capítulo (a mesma do cartaz); 'frase' vem por baixo, a cor; 'texto' é o parágrafo e 'nota' a linha pequena.
     // 'banda' é a fotografia grande, de lado a lado, que abre o capítulo com a palavra escrita por cima e passa devagar ao rolar (versão
     // 6; as fotografias «com vida» da versão 1, nota 1 do Diogo de 18/11/2026). 'fotos' deslizam a seguir, sozinhas e devagar.
+    // Versão 9 (1/12/2026): as fotografias são as que o Diogo escolheu, separador a separador (Dropbox «7. Fotos/site», pastas «2.»
+    // a «7.» do PDF de 19/11). Uma fotografia que ele pôs em duas pastas aparece uma vez só. A ordem dentro de cada faixa é nossa.
     'momentos' => [
         [
             'id' => 'por-fora', 'palavra' => 'Por fora',
             'frase' => 'O melhor lugar é cá fora',
             'texto' => 'Da água à sombra do alpendre, o dia vive-se de portas abertas',
-            'banda' => ['src' => 'exterior/piscina-pinheiro-manha.jpg', 'alt' => 'A piscina e o pinheiro grande, de manhã, com o sol a nascer por trás', 'pos_m' => '55% 50%'],
+            // Separador 2: «possível de manter a mesma foto mas com menos zoom» (no telemóvel vê-se agora de um lado ao outro).
+            'banda' => ['src' => 'exterior/piscina-pinheiro-manha.jpg', 'alt' => 'A piscina e o pinheiro grande, de manhã, com o sol a nascer por trás'],
+            // Separador 3 (doze) e as duas do separador 2 que não ficaram na fotografia grande («as 2 que não usares, acrescenta
+            // no separador 3»). A mesa de jantar do alpendre, que ele pôs também no separador 5, fica só lá.
             'fotos' => [
                 ['src' => 'exterior/piscina-agua.jpg', 'alt' => 'A água da piscina em primeiro plano, com a casa e o chapéu-de-sol ao fundo', 'legenda' => 'A piscina, a casa e a luz do Alentejo'],
+                ['src' => 'exterior/piscina-chapeu-sol.jpg', 'alt' => 'Espreguiçadeiras e chapéu-de-sol junto à piscina'],
+                ['src' => 'exterior/casa-alpendre-lateral.jpg', 'alt' => 'A fachada da casa com o alpendre e a barra azul'],
+                ['src' => 'exterior/alpendre-vista-pinheiros.jpg', 'alt' => 'Do alpendre para a piscina e os pinheiros'],
                 ['src' => 'exterior/piscina-sobreiro.jpg', 'alt' => 'A piscina e o pinheiro grande, com o sol por trás', 'legenda' => 'Ficar até a luz mudar'],
-                ['src' => 'exterior/casa-oliveira.jpg', 'alt' => 'A casa, a piscina e a oliveira', 'legenda' => 'A casa, entre as árvores'],
-                ['src' => 'quinta/ovelhas.jpg', 'alt' => 'Ovelhas a pastar no campo', 'legenda' => 'E, de vez em quando, ovelhas'],
+                ['src' => 'exterior/sombra-arvore-parede.jpg', 'alt' => 'A sombra da árvore na parede branca e azul'],
+                ['src' => 'exterior/fachada-lateral-chamine.jpg', 'alt' => 'O branco e o azul da casa, com a chaminé ao fundo'],
+                ['src' => 'exterior/chamine-arvore.jpg', 'alt' => 'A chaminé entre as árvores'],
+                ['src' => 'quinta/casa-ervas-altas.jpg', 'alt' => 'A casa vista do campo, por entre as ervas altas'],
+                ['src' => 'exterior/casa-piscina-relvado-tarde.jpg', 'alt' => 'A casa e a piscina vistas do relvado, ao fim da tarde'],
+                ['src' => 'exterior/fachada-folhas-entardecer.jpg', 'alt' => 'A casa ao fim da tarde, vista por entre as folhas'],
+                ['src' => 'exterior/piscina-reflexo-entardecer.jpg', 'alt' => 'O pinheiro refletido na piscina, ao entardecer', 'pos_m' => '55% 50%'],
+                ['src' => 'exterior/por-do-sol-piscina-cao.jpg', 'alt' => 'O pôr do sol e um cão refletidos na piscina', 'pos' => '50% 30%'],
             ],
         ],
         [
             'id' => 'sem-pressa', 'palavra' => 'Sem pressa',
             'frase' => 'A mesa pode esperar por todos',
             'texto' => 'Sombra para os dias quentes, uma mesa para as conversas longas e o campo sempre por perto',
-            'banda' => ['src' => 'exterior/alpendre-pinheiro.jpg', 'alt' => 'O alpendre de madeira, com a mesa posta e o pinheiro ao fundo', 'pos_m' => '62% 50%'],
+            // Separador 4, vazio: fica a que estava.
+            'banda' => ['src' => 'exterior/alpendre-pinheiro.jpg', 'alt' => 'O alpendre de madeira, com a mesa posta e o pinheiro ao fundo'],
+            // Separador 5: quatro dos anúncios e sete do telemóvel do Diogo. A sombra da árvore na parede, que estava também
+            // nesta pasta, fica só em «Por fora».
             'fotos' => [
                 ['src' => 'exterior/alpendre-por-do-sol.jpg', 'alt' => 'Mesa posta no alpendre, com o sol a pôr-se atrás do pinheiro', 'legenda' => 'O alpendre, ao fim da tarde'],
+                ['src' => 'exterior/petiscos-alpendre.jpg', 'alt' => 'Petiscos e um copo de vinho no alpendre, com o pinheiro ao fundo', 'pos' => '50% 80%'],
                 ['src' => 'exterior/alpendre-mesa-jantar.jpg', 'alt' => 'A mesa de jantar no alpendre', 'legenda' => 'Lugar para todos à mesa'],
+                ['src' => 'exterior/cao-puff-pinheiro.jpg', 'alt' => 'Um cão a dormir num pufe, com o pinheiro ao fundo', 'pos' => '50% 78%'],
                 ['src' => 'exterior/alpendre.jpg', 'alt' => 'Duas cadeiras brancas e copos de vinho no alpendre', 'legenda' => 'Dois copos e a tarde inteira'],
+                ['src' => 'exterior/copos-piscina.jpg', 'alt' => 'Dois copos na mesa, junto à piscina, com o sol baixo', 'pos' => '50% 80%'],
                 ['src' => 'exterior/alpendre-dia.jpg', 'alt' => 'Almoço no alpendre, com o campo em frente', 'legenda' => 'Almoçar com o campo em frente'],
+                ['src' => 'exterior/rede-olival-sol.jpg', 'alt' => 'O olival e o pinheiro vistos da cama de rede', 'pos' => '50% 27%'],
+                ['src' => 'exterior/por-do-sol-pinheiro-olival.jpg', 'alt' => 'O sol a pôr-se entre o pinheiro e as oliveiras', 'pos_m' => '33% 50%'],
+                ['src' => 'exterior/cao-piscina-ceu-rosa.jpg', 'alt' => 'Um cão junto à piscina, com o céu cor-de-rosa do fim do dia', 'pos_m' => '73% 50%'],
+                ['src' => 'exterior/piscina-anoitecer-puff.jpg', 'alt' => 'A piscina ao anoitecer, com um pufe e uma cadeira à beira da água', 'pos' => '50% 84%'],
             ],
         ],
         [
@@ -106,13 +130,23 @@ return [
             'frase' => 'Entrar sem deixar o exterior para trás',
             'texto' => 'O salão abre-se à piscina. A cozinha, a mesa e a sala dão lugar a cozinhar, conversar e ficar mais um pouco',
             'nota' => 'Quatro quartos, lareira na biblioteca e ar condicionado em todas as divisões',
-            'banda' => ['src' => 'interior/cozinha-sala.jpg', 'alt' => 'A cozinha com a ilha e a sala ao fundo, cheias de luz', 'pos_m' => '72% 50%'],
+            // Separador 6: o salão de portas abertas (era a primeira da faixa; a cozinha com a sala, que aqui estava, foi por ele
+            // para a régua do fecho).
+            'banda' => ['src' => 'interior/sala-portas.jpg', 'alt' => 'O salão visto pelas portas abertas: cozinha, mesa de refeições e zona de estar'],
+            // Separador 7: doze, do salão aos quartos.
             'fotos' => [
-                ['src' => 'interior/sala-portas.jpg', 'alt' => 'O salão visto pelas portas abertas: cozinha, mesa de refeições e zona de estar', 'legenda' => 'O salão, de portas abertas'],
-                ['src' => 'interior/sala-mesa-sofa.jpg', 'alt' => 'Mesa de refeições e sofá, com a porta aberta para o alpendre', 'legenda' => 'À mesa cabem todos'],
+                ['src' => 'interior/salao-tecto-madeira.jpg', 'alt' => 'O salão com o teto de madeira à vista'],
                 ['src' => 'interior/cozinha.jpg', 'alt' => 'A cozinha com ilha e balcão de madeira', 'legenda' => 'A cozinha, pronta para mais do que oito'],
+                ['src' => 'interior/mesa-refeicoes.jpg', 'alt' => 'A mesa de refeições para oito'],
+                ['src' => 'interior/sala-poltronas.jpg', 'alt' => 'As poltronas da sala'],
+                ['src' => 'interior/poltrona-janela.jpg', 'alt' => 'A poltrona à janela'],
+                ['src' => 'exterior/pateo-portas-vidro.jpg', 'alt' => 'O pátio visto do interior, pelas portas de vidro'],
                 ['src' => 'interior/biblioteca-tapete-azul.jpg', 'alt' => 'A biblioteca, com o tapete azul e o sofá', 'legenda' => 'Livros, lareira e uma tarde inteira'],
-                ['src' => 'quartos/quarto.jpg', 'alt' => 'Quarto luminoso com cama feita e roupa de cama branca', 'legenda' => 'Quatro quartos para descansar'],
+                ['src' => 'interior/biblioteca-poltrona-estante.jpg', 'alt' => 'A poltrona da biblioteca e a estante'],
+                ['src' => 'quartos/quarto-2.jpg', 'alt' => 'Quarto de casal com porta para o alpendre'],
+                ['src' => 'quartos/quarto-duas-camas.jpg', 'alt' => 'Quarto com duas camas e porta para o exterior'],
+                ['src' => 'quartos/quarto-manta-vermelha.jpg', 'alt' => 'Quarto com manta vermelha e tapete às riscas'],
+                ['src' => 'quartos/quarto-duas-camas-2.jpg', 'alt' => 'Quarto com duas camas, roupa cinzenta'],
             ],
         ],
     ],
@@ -124,27 +158,52 @@ return [
     // Sem casas de banho (Diogo, 15/11/2026: não fazem parte da mensagem nem das fotografias de destaque; só na galeria).
     // Todas do mesmo tamanho na faixa (Diogo, 17/11/2026). As que estão ao alto são recortadas na caixa: 'pos' diz que parte fica
     // à vista (horizontal e vertical, em %; por omissão o centro).
+    // Versão 9 (1/12/2026), separador 8: as 28 que o Diogo pôs na pasta («coloquei umas tantas aqui … mas completa com as que já
+    // tens previstas, por exemplo a da lareira») e oito das que cá estavam e ele não levou para outro separador. Saíram duas, quase
+    // iguais a duas que ele pôs em «Por fora»: a casa vista do campo ao fim da tarde e o pôr do sol na piscina. As do Instagram
+    // ficam para o fim («olhamos para estas no fim»).
     'regua' => [
         'titulo' => 'Há mais casa para descobrir',
         'ligacao' => ['Passear pelo Monte', '#galeria'],
         'fotos' => [
-            ['src' => 'exterior/piscina-chapeu-sol.jpg', 'alt' => 'Espreguiçadeiras e chapéu-de-sol junto à piscina'],
-            ['src' => 'interior/salao-tecto-madeira.jpg', 'alt' => 'O salão com o teto de madeira à vista'],
-            ['src' => 'quartos/quarto-casal-comoda.jpg', 'alt' => 'Quarto de casal, com cómoda e cadeira de baloiço'],
-            ['src' => 'exterior/casa-campo-entardecer.jpg', 'alt' => 'A casa e a piscina vistas do campo, ao fim da tarde'],
+            // dos anúncios (pasta «8.»)
+            ['src' => 'interior/cozinha-sala.jpg', 'alt' => 'A cozinha com a ilha e a sala ao fundo, cheias de luz'],
+            ['src' => 'interior/sala-sofa-tv.jpg', 'alt' => 'A zona de estar com a televisão'],
+            ['src' => 'interior/estantes-cozinha.jpg', 'alt' => 'As estantes da cozinha e o teto de madeira'],
+            ['src' => 'interior/sala-mesa-sofa.jpg', 'alt' => 'Mesa de refeições e sofá, com a porta aberta para o alpendre'],
+            ['src' => 'interior/biblioteca-sofa.jpg', 'alt' => 'O sofá da biblioteca, junto à lareira'],
+            ['src' => 'quartos/espelho-quarto.jpg', 'alt' => 'O espelho de pé do quarto'],
+            ['src' => 'interior/corredor-luz.jpg', 'alt' => 'O corredor com a luz do fim do dia'],
             ['src' => 'interior/cozinha-ilha.jpg', 'alt' => 'A ilha da cozinha e a porta para o pátio'],
-            ['src' => 'exterior/por-do-sol.jpg', 'alt' => 'O pôr do sol refletido na piscina'],
-            ['src' => 'quartos/quarto-duas-camas.jpg', 'alt' => 'Quarto com duas camas e porta para o exterior'],
-            ['src' => 'exterior/alpendre-vista-pinheiros.jpg', 'alt' => 'Do alpendre para a piscina e os pinheiros'],
-            ['src' => 'interior/sala-poltronas.jpg', 'alt' => 'As poltronas da sala'],
+            // do telemóvel do Diogo (pasta «8.»)
+            ['src' => 'exterior/casa-piscina-relvado.jpg', 'alt' => 'A casa, a piscina e o relvado num dia de verão', 'pos' => '50% 22%'],
+            ['src' => 'exterior/casa-arvore-ceu-azul.jpg', 'alt' => 'A casa branca e azul sob o céu limpo, com uma árvore sem folhas à frente', 'pos' => '50% 34%'],
+            ['src' => 'exterior/espreguicadeiras-pinheiros.jpg', 'alt' => 'Espreguiçadeiras e uma poltrona branca, com os pinheiros ao fundo'],
+            ['src' => 'quartos/quarto-comoda-porta.jpg', 'alt' => 'Um quarto com cómoda e porta para o alpendre', 'pos' => '50% 68%'],
+            ['src' => 'exterior/casa-relvado-pinheiros.jpg', 'alt' => 'A casa vista do relvado, ao lado dos pinheiros'],
+            ['src' => 'exterior/piscina-chapeu-cao.jpg', 'alt' => 'A piscina, o chapéu-de-sol e um cão a passear na borda'],
+            ['src' => 'exterior/pateo-espreguicadeiras.jpg', 'alt' => 'Duas espreguiçadeiras no pátio, em frente às portas de vidro'],
+            ['src' => 'exterior/alpendre-sofas-anoitecer.jpg', 'alt' => 'Os sofás do alpendre, com as luzes acesas ao anoitecer'],
+            ['src' => 'interior/sala-caes-lareira.jpg', 'alt' => 'Dois cães deitados no tapete da sala, com a lareira acesa', 'pos' => '50% 95%'],
+            ['src' => 'quinta/ovelhas-pinheiros-casa.jpg', 'alt' => 'Ovelhas à sombra dos pinheiros, com a casa ao fundo'],
+            ['src' => 'exterior/arvore-em-flor-chamine.jpg', 'alt' => 'Uma árvore em flor junto à casa, com a chaminé ao fundo', 'pos' => '50% 60%'],
+            ['src' => 'exterior/relvado-olival-fim-tarde.jpg', 'alt' => 'O relvado e o olival ao fim da tarde', 'pos' => '50% 35%'],
+            ['src' => 'exterior/piscina-vista-do-alpendre.jpg', 'alt' => 'A piscina vista do alpendre, com o pinheiro ao fundo', 'pos' => '50% 40%'],
+            ['src' => 'exterior/alpendres-pinheiro.jpg', 'alt' => 'Os alpendres da casa, com a mesa de fora e o pinheiro', 'pos' => '50% 45%'],
+            ['src' => 'exterior/garrafa-azeite.jpg', 'alt' => 'Uma garrafa de azeite gravada com o nome Monte Casa Branca', 'pos' => '50% 100%'],
+            ['src' => 'exterior/casa-sebe-nuvens.jpg', 'alt' => 'A casa por trás da sebe, sob um céu de nuvens', 'pos' => '50% 80%'],
+            ['src' => 'exterior/tanque-pergula.jpg', 'alt' => 'O tanque antigo e a pérgula, com a casa ao fundo', 'pos' => '50% 86%'],
+            ['src' => 'exterior/arvore-casa-nuvens.jpg', 'alt' => 'A árvore grande em frente à casa, com o sol entre as nuvens', 'pos' => '50% 23%'],
+            ['src' => 'quinta/cao-erva-alta.jpg', 'alt' => 'Um cão a correr na erva alta, entre as oliveiras', 'pos' => '50% 32%'],
+            ['src' => 'interior/relogio-parede.jpg', 'alt' => 'O relógio de estação e os quadros numa parede da casa', 'pos' => '50% 12%'],
+            // das que cá estavam («completa com as que já tens previstas»)
+            ['src' => 'interior/lareira-acesa.jpg', 'alt' => 'A lareira acesa, no inverno', 'pos' => '50% 56%'],
+            ['src' => 'quartos/quarto-casal-comoda.jpg', 'alt' => 'Quarto de casal, com cómoda e cadeira de baloiço'],
             ['src' => 'exterior/piscina-noite.jpg', 'alt' => 'A piscina iluminada, à noite'],
             ['src' => 'quinta/olival.jpg', 'alt' => 'O olival'],
-            ['src' => 'interior/lareira-acesa.jpg', 'alt' => 'A lareira acesa, no inverno', 'pos' => '50% 56%'],
             ['src' => 'interior/sala-mesa.jpg', 'alt' => 'A mesa de refeições na sala'],
             ['src' => 'quinta/cao-campo.jpg', 'alt' => 'Um cão à solta no campo'],
             ['src' => 'exterior/casa-tronco-oliveira.jpg', 'alt' => 'A casa e a piscina por entre a oliveira'],
-            ['src' => 'interior/biblioteca-sofa.jpg', 'alt' => 'O sofá da biblioteca, junto à lareira'],
-            ['src' => 'exterior/sombra-arvore-parede.jpg', 'alt' => 'A sombra da árvore na parede branca e azul'],
             ['src' => 'exterior/casa-lua.jpg', 'alt' => 'A casa sob a lua'],
         ],
     ],
@@ -159,40 +218,56 @@ return [
         // A fotografia grande que abre o capítulo, com o título escrito por cima (versão 6, como as da versão 1).
         'banda' => ['src' => 'montemor/igreja-rua.jpg', 'alt' => 'Uma igreja branca e azul numa rua de calçada de Montemor-o-Novo', 'pos' => '60% 40%', 'pos_m' => '58% 50%'],
         // A ecopista com a sua régua pequena (versão 6; Diogo, 19/11/2026: «precisa de brilho e fotos … uma régua de fotos não tão
-        // grande»; «são da ecopista»: as três fotografias da bicicleta vermelha, a começar pela do túnel de árvores). O Diogo vai juntar
-        // mais duas ou três; as do Instagram, quando estiverem disponíveis, entram aqui e não na galeria.
+        // grande»). Versão 9 (1/12/2026), separador 11: as catorze que o Diogo pôs na pasta (três dos anúncios e onze do telemóvel),
+        // a começar pela da bicicleta no túnel de árvores; cada uma aparece uma vez («apaga as repetidas»: com três, a faixa
+        // repetia-as para encher o ecrã). A árvore vista de baixo veio deitada do telemóvel e foi endireitada.
         'ecopista' => [
             'titulo' => 'Ecopista do Montado',
             'texto' => 'A Ecopista do Montado passa à nossa porta: a antiga linha de comboio, hoje caminho entre sobreiros, para fazer a pé ou de bicicleta',
             'ligacao' => ['Conhecer a ecopista', 'ecopista'],
             'fotos' => [
                 ['src' => 'montemor/caminho-arvores-bicicleta.jpg', 'alt' => 'Uma bicicleta num caminho de terra, sob um túnel de árvores', 'legenda' => 'De bicicleta, à sombra'],
-                ['src' => 'montemor/estacao-paiao.jpg', 'alt' => 'A antiga estação ferroviária do Paião, com uma bicicleta à porta', 'legenda' => 'A antiga estação do Paião, na ecopista'],
+                ['src' => 'montemor/ecopista-trincheira-sol.jpg', 'alt' => 'A ecopista entre duas paredes de rocha, ao sol'],
+                ['src' => 'montemor/ecopista-ponte.jpg', 'alt' => 'A ponte da ecopista, de frente'],
+                ['src' => 'montemor/ecopista-ponte-vila.jpg', 'alt' => 'Montemor-o-Novo e o castelo vistos da ponte da ecopista'],
                 ['src' => 'montemor/montado-bicicleta.jpg', 'alt' => 'Uma bicicleta parada junto ao montado', 'legenda' => 'O montado, logo ali'],
+                ['src' => 'montemor/estacao-paiao-plataforma.jpg', 'alt' => 'A antiga estação do Paião e a sua plataforma, na ecopista', 'pos' => '50% 32%'],
+                ['src' => 'montemor/banco-vermelho.jpg', 'alt' => 'Um banco vermelho à sombra, junto a uma casa de barra azul'],
+                ['src' => 'montemor/ecopista-arvores.jpg', 'alt' => 'A ecopista à sombra das árvores, com a vila ao fundo', 'pos' => '50% 57%'],
+                ['src' => 'montemor/castelo-torre-encosta.jpg', 'alt' => 'A torre e as ruínas do castelo de Montemor-o-Novo, no alto da encosta'],
+                ['src' => 'montemor/ecopista-arvore-ceu.jpg', 'alt' => 'Uma árvore grande contra o céu azul, à beira da ecopista'],
+                ['src' => 'montemor/ecopista-trincheira.jpg', 'alt' => 'A ecopista a passar entre paredes de rocha', 'pos' => '50% 55%'],
+                ['src' => 'montemor/castelo-encosta-casas.jpg', 'alt' => 'O castelo no alto, com as casas brancas da vila em baixo'],
+                ['src' => 'montemor/ecopista-ponte-fim-tarde.jpg', 'alt' => 'A ponte da ecopista ao fim da tarde', 'pos' => '50% 45%'],
+                ['src' => 'montemor/castelo-vila-caminho.jpg', 'alt' => 'O castelo no cimo do monte, visto de um caminho de terra', 'pos' => '50% 27%'],
             ],
         ],
         // As fotografias da vila passam aqui mesmo, numa faixa mais pequena do que as da casa (versão 6; Diogo, 19/11/2026: «nestes
-        // separadores de suporte, as fotos deveriam ser mais pequenas»). Sete: as três da bicicleta foram para a ecopista.
+        // separadores de suporte, as fotos deveriam ser mais pequenas»). Versão 9 (1/12/2026), separador 10: as cinco que o Diogo pôs
+        // na pasta e três das que cá estavam («copiei umas tantas mas completa com as que tens»).
         'fotos' => [
-            ['src' => 'montemor/castelo-ruinas.jpg', 'alt' => 'As ruínas no alto do castelo de Montemor-o-Novo', 'legenda' => 'O castelo, lá no alto', 'pos' => '50% 100%'],
+            ['src' => 'montemor/castelo-baloico.jpg', 'alt' => 'O baloiço junto às ruínas do castelo de Montemor-o-Novo'],
             ['src' => 'montemor/vila-muralha.jpg', 'alt' => 'Os telhados de Montemor-o-Novo vistos da muralha', 'legenda' => 'A vila, vista da muralha'],
             ['src' => 'montemor/rua-branca-azul.jpg', 'alt' => 'Uma rua de casas caiadas, com barras azuis', 'legenda' => 'Ruas de cal e barras azuis'],
             ['src' => 'montemor/igreja-fachada.jpg', 'alt' => 'A fachada de uma igreja branca e azul, com o painel de azulejos', 'legenda' => 'Branco, azul e azulejo'],
             ['src' => 'montemor/castelo-porta-vista.jpg', 'alt' => 'A vila vista por uma porta da muralha', 'legenda' => 'Uma porta para a planície'],
             ['src' => 'montemor/janela-flores.jpg', 'alt' => 'Uma janela com grade de ferro e vasos de flores', 'legenda' => 'Janelas com flores'],
+            ['src' => 'montemor/castelo-ruinas.jpg', 'alt' => 'As ruínas no alto do castelo de Montemor-o-Novo', 'legenda' => 'O castelo, lá no alto', 'pos' => '50% 100%'],
             ['src' => 'montemor/miradouro-candeeiros.jpg', 'alt' => 'A vila vista de um miradouro, entre dois candeeiros', 'legenda' => 'Parar no miradouro'],
         ],
     ],
 
     // ---- 5b. Nacional 2: um só bloco, como na versão 2 (versão 6; Diogo, 19/11/2026: «Tem mais lógica assim, mas enquadra e
     // dimensiona como achares melhor») ----
-    // O traço fino à esquerda, o título, a mensagem e a fotografia em destaque; o programa pequeno, como acessório. Não há fotografia
-    // da estrada: a do capítulo é a casa ao entardecer, «a mesma casa à vossa espera ao fim do dia».
+    // O traço fino à esquerda, o título, a mensagem e a fotografia em destaque; o programa pequeno, como acessório.
+    // Versão 9 (1/12/2026), separador 12: o Diogo pôs duas na pasta, o templo romano de Évora (do telemóvel) e o baloiço do castelo,
+    // que também está na faixa de Montemor. Fica o templo: é o domingo do programa («Évora a 25 minutos»). Até aqui era a casa ao
+    // entardecer.
     'n2' => [
         'eyebrow' => 'Nacional 2 · No caminho, uma casa',
         'titulo' => 'Dois dias no coração do Alentejo',
         'texto' => 'Na viagem pela Nacional 2, façam de Montemor uma pausa de duas noites. Um dia para a vila, outro para Évora, e a mesma casa à vossa espera ao fim do dia',
-        'foto' => ['src' => 'exterior/casa-ceu-rosa.jpg', 'alt' => 'A casa ao entardecer, com o céu cor-de-rosa', 'legenda' => 'A mesma casa à vossa espera ao fim do dia', 'pos_m' => '88% 50%'],
+        'foto' => ['src' => 'evora/templo-romano.jpg', 'alt' => 'O templo romano de Évora', 'legenda' => 'Évora, a 25 minutos', 'pos' => '42% 50%'],
         // O programa é nosso (Diogo, 15/11/2026): castelo e mercado de sábado de manhã.
         'programa' => [
             ['Sexta', 'Chegar, abrir as portas e deixar a estrada lá fora'],
@@ -271,6 +346,22 @@ return [
                     ['src' => 'exterior/fachada-lateral-chamine.jpg', 'alt' => 'O branco e o azul da casa, com a chaminé ao fundo'],
                     ['src' => 'exterior/fachada-folhas-entardecer.jpg', 'alt' => 'A casa ao fim da tarde, vista por entre as folhas'],
                     ['src' => 'exterior/chamine-arvore.jpg', 'alt' => 'A chaminé entre as árvores'],
+                    // Versão 9 (1/12/2026; Diogo: «todas as fotos que estavam na pasta anúncios deverão estar no limite na secção
+                    // passear pelo monte»). As duas da pasta do verão que faltavam (a 4 e a 40.0; ele pô-las em «Por fora»):
+                    ['src' => 'exterior/casa-piscina-relvado-tarde.jpg', 'alt' => 'A casa e a piscina vistas do relvado, ao fim da tarde'],
+                    ['src' => 'exterior/por-do-sol-piscina-cao.jpg', 'alt' => 'O pôr do sol e um cão refletidos na piscina'],
+                    // … e as da versão de inverno dos anúncios que nunca tinham vindo (design/fotos/galeria/08-anuncios-inverno/):
+                    ['src' => 'exterior/alpendre-cadeiras-canto.jpg', 'alt' => 'Duas cadeiras brancas e um copo de vinho num canto do alpendre'],
+                    ['src' => 'exterior/alpendre-mesa-vista-da-porta.jpg', 'alt' => 'A mesa posta no alpendre e a piscina, vistas da porta'],
+                    ['src' => 'exterior/fachada-por-do-sol.jpg', 'alt' => 'A fachada branca e azul, com o sol a pôr-se'],
+                    ['src' => 'exterior/fachada-folhas-chamine.jpg', 'alt' => 'A casa e a chaminé, com folhas verdes em primeiro plano'],
+                    ['src' => 'exterior/fachada-sombra-folhas.jpg', 'alt' => 'A fachada da casa vista da sombra de uma árvore'],
+                    ['src' => 'exterior/casa-arvores-chamine.jpg', 'alt' => 'A casa e a chaminé por trás de duas árvores'],
+                    ['src' => 'interior/sala-mesa.jpg', 'alt' => 'A mesa de refeições na sala'],
+                    ['src' => 'interior/sala-televisao-piscina.jpg', 'alt' => 'A sala com a televisão e a porta aberta para a piscina'],
+                    ['src' => 'interior/cozinha-armarios-estante.jpg', 'alt' => 'Os armários e a estante de madeira da cozinha'],
+                    ['src' => 'interior/arca-madeira-janela.jpg', 'alt' => 'Uma arca de madeira trabalhada junto à janela para o alpendre'],
+                    ['src' => 'interior/janela-arvore.jpg', 'alt' => 'Uma árvore vista por uma janela da casa'],
                 ],
             ],
             [
@@ -289,6 +380,9 @@ return [
                     ['src' => 'quartos/casa-de-banho.jpg', 'alt' => 'Casa de banho com duche de vidro e lavatório duplo'],
                     ['src' => 'quartos/casa-de-banho-2.jpg', 'alt' => 'Casa de banho com lavatório duplo'],
                     ['src' => 'quartos/casa-de-banho-pequena.jpg', 'alt' => 'A casa de banho social'],
+                    // Versão 9: dos anúncios de inverno
+                    ['src' => 'quartos/quarto-colcha-azul.jpg', 'alt' => 'Quarto de casal com colcha de padrão azul'],
+                    ['src' => 'quartos/quarto-cama-branca.jpg', 'alt' => 'Quarto com cama branca e janela para o campo'],
                 ],
             ],
             [
@@ -314,6 +408,10 @@ return [
                     ['src' => 'quinta/olival-encosta.jpg', 'alt' => 'O olival na encosta'],
                     ['src' => 'quinta/cao-olival.jpg', 'alt' => 'Um cão a passear no olival'],
                     ['src' => 'quinta/oliveiras-vedacao.jpg', 'alt' => 'Oliveiras antigas junto à vedação'],
+                    // Versão 9: dos anúncios de inverno
+                    ['src' => 'quinta/casa-pinheiros-campo-dourado.jpg', 'alt' => 'A casa e a piscina ao longe, entre pinheiros, com o campo dourado à frente'],
+                    ['src' => 'quinta/casa-ao-longe-pinheiros.jpg', 'alt' => 'A casa ao longe, com os pinheiros e o campo aberto'],
+                    ['src' => 'quinta/flor-casa-ao-fundo.jpg', 'alt' => 'Uma flor do campo, com a casa desfocada ao fundo'],
                 ],
             ],
             [
@@ -335,6 +433,13 @@ return [
                     ['src' => 'montemor/vila-muralha.jpg', 'alt' => 'Os telhados de Montemor-o-Novo vistos da muralha'],
                     ['src' => 'montemor/janela-flores.jpg', 'alt' => 'Uma janela com grade de ferro e vasos de flores'],
                     ['src' => 'montemor/miradouro-banco-bicicleta.jpg', 'alt' => 'Um miradouro com banco, com o castelo ao longe'],
+                    // Versão 9: dos anúncios de inverno (seis das que o álbum do Zenfolio tinha e aqui faltavam)
+                    ['src' => 'montemor/castelo-torre-muralha.jpg', 'alt' => 'A torre e a muralha do castelo de Montemor-o-Novo'],
+                    ['src' => 'montemor/castelo-torre-planicie.jpg', 'alt' => 'Uma torre do castelo, com a planície ao fundo'],
+                    ['src' => 'montemor/ponte-ecopista-castelo.jpg', 'alt' => 'A ponte da ecopista, com o castelo ao fundo'],
+                    ['src' => 'montemor/caminho-entre-arvores.jpg', 'alt' => 'Um caminho de terra entre árvores'],
+                    ['src' => 'montemor/vacas-montado.jpg', 'alt' => 'Vacas a pastar no montado'],
+                    ['src' => 'montemor/arvore-campo-dourado.jpg', 'alt' => 'Uma árvore sozinha num campo dourado'],
                 ],
             ],
         ],

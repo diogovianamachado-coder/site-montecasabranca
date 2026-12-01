@@ -18,7 +18,10 @@ exceção pedida pelo Diogo.
 | `04-antes-e-depois/` | Antes e Depois (11 pares) | 22 | Claude, pelo workflow (corridas n.º 4 a 6 e 9) | 12/11/2026 |
 | `05-montemor-o-novo/` | Montemor-o-Novo | 14 | Claude, pelo workflow (corridas n.º 7 e 8) | 12/11/2026 |
 | | **Total** | **115** | 112 da coleção v2 e 3 da pasta do verão | |
-| `06-verao-por-decidir/` | Pasta do verão · as duas que ficaram de fora (não é um álbum do Zenfolio) | 2 | Claude, pelo workflow (corrida n.º 10) | 15/11/2026 |
+| `06-verao-por-decidir/` | Pasta do verão · a `4` e a `40-0` (não é um álbum do Zenfolio). **Entram no site com a versão 9** (ver a secção 10) | 2 | Claude, pelo workflow (corrida n.º 10) | 15/11/2026 |
+| `07-escolha-do-diogo/` | As 40 fotografias novas que o Diogo pôs em «7. Fotos/site» (39 do iPhone, em HEIC, e uma do WhatsApp) | 40 | Claude, pelo workflow (corridas n.º 11 a 14) | 1/12/2026 |
+| `08-anuncios-inverno/` | Os anúncios da versão de inverno que nunca tinham vindo | 23 | Claude, pelo workflow (corrida n.º 15) | 1/12/2026 |
+| | **Total com as pastas 06 a 08** | **180** | | |
 
 **A pasta do verão (15 e 16/11/2026).** Cinco fotografias de `3. anuncios/V2_verão/` não estavam aqui e foram trazidas a 15/11 para o
 Diogo as ver («mostra as fotos desses números que não sei quais são»). A 16/11 ele decidiu: **«sim entram»**.
@@ -28,7 +31,7 @@ Diogo as ver («mostra as fotos desses números que não sei quais são»). A 16
 | `34` | A casa ao longe, vista do campo | `03-a-quinta/04a_34.jpg` (antes da `35`, que é a que se lhe segue na pasta do verão; não está no Zenfolio) | `quinta/casa-ao-longe-campo.jpg` |
 | `51` | O lado da casa, com a barra azul e a chaminé | `01-o-monte/46a_51.jpg` | `exterior/fachada-lateral-chamine.jpg` |
 | `52` | A fachada ao fim da tarde, por entre as folhas | `01-o-monte/46b_52.jpg` | `exterior/fachada-folhas-entardecer.jpg` |
-| `40-0` e `4` | Quase iguais a `01-o-monte/40_img_0255.jpg` e `01_img_0264.jpg` (a mesma cena, um pouco mais fechada) | ficam em `06-verao-por-decidir/` | não entram |
+| `40-0` e `4` | Quase iguais a `01-o-monte/40_img_0255.jpg` e `01_img_0264.jpg` (a mesma cena, um pouco mais fechada) | ficam em `06-verao-por-decidir/` | a 1/12/2026 o Diogo escolheu-as para a faixa «Por fora»: `exterior/por-do-sol-piscina-cao.jpg` e `exterior/casa-piscina-relvado-tarde.jpg` (versão 9) |
 
 A `51` e a `52` são as duas fachadas que faltavam ao álbum «O Monte» do Zenfolio (confirmado por olho na captura do álbum): ficam antes
 da última, como lá. Sem pessoas nem matrículas. Folhas com que o Diogo as viu: `docs/fotografia/2026-11-15_pasta_do_verao/`.
@@ -157,7 +160,44 @@ fotografia noutra gravação);
 largura). As descrições e as legendas escrevem-se em `site/conteudo.php`.
 
 **Pasta do verão** (`7. Fotos/3. anuncios/V2_verão/`, 69 ficheiros, listada pelo conector a 15/11/2026): está toda na galeria desde
-16/11/2026, menos as duas gémeas que ficaram de fora (`40.0` e `4`, guardadas em `06-verao-por-decidir/`).
+16/11/2026, menos as duas gémeas que ficaram de fora (`40.0` e `4`, guardadas em `06-verao-por-decidir/`). **Com a versão 9
+(1/12/2026) entram as duas no site: a pasta do verão fica completa em «Passear pelo Monte»** (secção 10).
 
 **Marca de água: não se usa** (decisão do Diogo, 15/11/2026: «não coloque»; «marca de água: retiramos»). A ferramenta e as amostras que
 se fizeram para ele escolher saíram do repositório nessa noite (ficam no histórico do git, até ao commit `5f23bdc`).
+
+## 10. A versão 9 do site (1/12/2026): a escolha do Diogo por separador e os anúncios que faltavam
+
+**A escolha do Diogo.** A 19/11 recebeu o PDF «separador - número de fotos»
+(`docs/fotografia/2026-11-19_escolha_das_fotografias_por_separador.pdf`). A 1/12 pôs a escolha no Dropbox, em `7. Fotos/site/`, uma
+pasta por separador («1.» a «17.»; pasta vazia = fica a fotografia que lá está) e o PDF com as notas dele na raiz. Eram 89 ficheiros:
+49 cópias de `3. anuncios/V2_verão/` (o mesmo nome, tamanho e data) e 40 novos, que estão em `07-escolha-do-diogo/` com o número do
+separador no nome (`s02_…`, `s05_…`, `s08_…`, `s11_…`, `s12_…`). Como ficou cada separador está na ficha da versão 9
+(`docs/versoes/REGISTO.md`) e em `site/conteudo.php`.
+
+- **HEIC.** As fotografias do iPhone chegam em HEIC: o workflow passou a instalar o `pillow-heif` (com o Pillow 13) e o
+  `processar.py` abre-as como as outras (a rotação vem aplicada e o perfil de cor mantém-se).
+- **Uma fotografia deitada.** `s11_img-5848.jpg` (uma árvore vista de baixo, na ecopista) vinha deitada do telemóvel: o lote tem
+  `rodar=90` na 6.ª coluna e o `processar.py` roda a cópia web (o original no Dropbox não muda).
+- **Pessoas e matrículas** (vistas uma a uma): nenhuma cara e nenhuma matrícula legível. Em `s05_img-0016.jpg` vê-se uma perna de
+  quem tira a fotografia, deitado na cama de rede; em `s08_img-0836.jpg`, um carro ao longe, de lado, sem matrícula à vista; em
+  `s05_img-4291.jpg`, um livro em cima da mesa.
+
+**Os anúncios.** Regra do Diogo (1/12/2026): «todas as fotos que estavam na pasta anúncios deverão estar no limite na secção passear
+pelo monte». `3. anuncios/` tem quatro pastas (listadas pelo conector a 1/12):
+
+| Pasta | Ficheiros | Na galeria do site |
+|---|---:|---|
+| `V2_verão/` | 69 | Todas com a versão 9: faltavam a `4` e a `40.0`, que entram no álbum «O Monte» |
+| `V3_inverno/` | 62 | 32 são os mesmos ficheiros do verão; 7 já cá estavam (`4.1`, `15.1` e uma do WhatsApp no álbum 01; `42`, `44`, `50`, `54` no 05); as outras 23 vieram a 1/12 para `08-anuncios-inverno/`. Destas, uma é a `4` do verão em menos resolução (não entra) e a `7` já estava no site como `interior/sala-mesa.jpg` (passa a estar também no álbum); **as outras 21 entram nos álbuns** |
+| `V1/` | 44 | A primeira versão dos anúncios, em alta resolução (3 a 9 MB); 6 são os mesmos ficheiros do verão. As outras não foram trazidas nem vistas |
+| `Interior/` | 61 (52 distintas) | A sessão de interiores de novembro de 2022, por divisão; as nove escolhidas estão repetidas na raiz. Duas já estavam na galeria (`img_0238` e `img_0326`). As outras não foram trazidas nem vistas |
+
+Os álbuns do site ficam com: **O Monte 62** (49 + a `4` e a `40.0` + 10 de inverno + a mesa de refeições da sala) · **Os Quartos 14**
+(12 + 2) · **A Quinta 21** (18 + 3) · **Montemor-o-Novo 20** (14 + 6: a torre com a muralha, a torre com a planície, a ponte da
+ecopista com o castelo, o caminho entre árvores, as vacas no montado e a árvore no campo dourado). As novas ficam no fim de cada
+álbum. Com estas seis, das 27 do álbum «Montemor o Novo» do Zenfolio faltam sete (a secção 7 dizia 13).
+
+**No site, com a versão 9:** 158 fotografias em `site/fotos/` (eram 95), cada uma com a variante de telemóvel; 157 usadas (a que
+sobra é `quartos/quarto.jpg`, que estava em «Por dentro» e o Diogo não pôs em nenhuma pasta). Pasta nova: `site/fotos/evora/`
+(o templo romano, para a Nacional 2). A ligação galeria → site de todas as novas está em `demo/ferramentas/fotos/site-albuns.tsv`.

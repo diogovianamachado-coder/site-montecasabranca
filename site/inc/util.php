@@ -50,10 +50,14 @@ function foto_url_m(string $src): ?string
  * Uma <img> ou <picture> com lazy loading, foco ('pos' = object-position; 'pos_m' = o mesmo, só no telemóvel) e variante móvel.
  * $attrs: atributos extra para a <img> (class, fetchpriority, …).
  */
-function foto_img(array $foto, array $attrs = [], bool $lazy = true, bool $soGrande = false): string
+function foto_img(array $foto, array $attrs = [], bool $lazy = true, bool $soGrande = false, bool $soPequena = false): string
 {
     $src = foto_url($foto['src']);
     $m = foto_url_m($foto['src']);
+    // $soPequena: a variante de 1 000 px em todos os ecrãs. É para as faixas de fotografias pequenas (o fecho da casa, Montemor, a
+    // ecopista), onde a caixa nunca passa de 380 px de largura: a de 1 600 px só pesava (versão 9; a fotografia aberta em grande
+    // continua a ser a de 1 600).
+    if ($soPequena && $m) { $src = $m; $m = null; }
     $a = ['src' => $src, 'alt' => $foto['alt'] ?? '', 'decoding' => 'async'];
     if ($lazy) $a['loading'] = 'lazy';
     // O foco vai em variáveis CSS (--pos; --pos-m para o telemóvel): a folha de estilos aplica-as (site.css, «Foco das fotografias»).
@@ -97,9 +101,9 @@ function foto_dim(string $src): array
 }
 
 /** O interior de uma caixa de fotografia: a imagem e, se houver, a legenda escrita sobre ela, em baixo. */
-function foto_caixa(array $f, bool $legenda = false, bool $lazy = true): string
+function foto_caixa(array $f, bool $legenda = false, bool $lazy = true, bool $pequena = false): string
 {
-    $h = foto_img($f, ['draggable' => 'false'], $lazy);
+    $h = foto_img($f, ['draggable' => 'false'], $lazy, false, $pequena);
     if ($legenda && !empty($f['legenda'])) $h .= '<span class="foto-legenda">' . e($f['legenda']) . '</span>';
     return $h;
 }
@@ -128,7 +132,14 @@ function foto_caixa(array $f, bool $legenda = false, bool $lazy = true): string
  * versão 5 e ficou só como descrição), 'fila' (as mais pequenas do fecho da casa e da vila de Montemor) ou 'mini' (a régua pequena da
  * ecopista, versão 6: «uma régua de fotos não tão grande»); 'acaso' => true baralha a ordem em cada visita (aqui, no servidor: a
  * lista da fotografia em grande segue a mesma ordem); 'minimo' => N repete as fotografias na pista até haver N, para uma faixa com
- * poucas (a ecopista tem três) encher um ecrã largo; a fotografia em grande continua a mostrar só as verdadeiras.
+ * poucas (a ecopista tinha três) encher um ecrã largo; a fotografia em grande continua a mostrar só as verdadeiras.
+ * Versão 9 (1/12/2026): com a escolha do Diogo as faixas passaram de 4 ou 5 fotografias para 11 a 14, e a do fecho de 18 para 36.
+ * Para o peso não crescer na mesma medida:
+ * · a segunda série só leva as primeiras fotografias (as que chegam a ver-se quando a volta acaba: o ecrã mais largo, 3000 px, mostra
+ *   quatro das grandes, oito das do fecho e dez das da ecopista); as outras posições são caixas vazias, do mesmo tamanho, para a pista
+ *   continuar a medir duas séries e a volta ser exatamente meia pista. Numa faixa de 36 são 45 fotografias desenhadas e não 72;
+ * · as faixas pequenas ('fila' e 'mini') usam a variante de 1 000 px em todos os ecrãs;
+ * · o site.js pede as fotografias de cada faixa por ordem, oito de cada vez, e não todas no mesmo instante.
  */
 function rolo(string $nome, array $fotos, array $op = []): string
 {
@@ -143,6 +154,7 @@ function rolo(string $nome, array $fotos, array $op = []): string
     $minimo = (int)($op['minimo'] ?? 0);
     if ($n > 0 && $minimo > $n) { while (count($pista) < $minimo) $pista = array_merge($pista, $fotos); }
     $conta = (float)count($pista);
+    $copias = ['seq' => 5, 'fila' => 9, 'mini' => 11][$tipo];   // quantas da segunda série são fotografias a sério (ver acima)
     $s = fn(float $x): string => rtrim(rtrim(number_format($x, 1, '.', ''), '0'), '.') . 's';
     $dur = '--dur:' . $s($conta * $seg) . ';--dur-l:' . $s($conta * $segLargo) . ';--dur-c:' . $s($conta * $seg * 1.7) . ';--dur-lc:' . $s($conta * $segLargo * 1.7);
     $h = '<div class="rolo rolo-' . $tipo . '" data-rolo data-entra data-galeria="' . galeria_json($nome, $fotos) . '" role="group" aria-label="' . e($nome . ': fotografias') . '">';
@@ -150,6 +162,7 @@ function rolo(string $nome, array $fotos, array $op = []): string
     foreach ([false, true] as $copia) {
         $h .= '<ul class="rolo-serie"' . ($copia ? ' aria-hidden="true"' : '') . '>';
         foreach ($pista as $i => $f) {
+            if ($copia && $i >= $copias) { $h .= '<li class="rolo-item rolo-vazio"></li>'; continue; }   // nunca chega a ver-se
             $real = $n > 0 ? $i % $n : 0;
             $repetida = $copia || $i >= $n;       // a segunda série e as repetições: escondidas dos leitores de ecrã e do teclado
             $rotulo = ($fila ? ($f['alt'] ?? '') : ($f['legenda'] ?? $f['alt'] ?? '')) . ' · abrir a fotografia';
@@ -158,7 +171,7 @@ function rolo(string $nome, array $fotos, array $op = []): string
             // As duas primeiras são pedidas logo (são as que se vêem ao chegar); as outras quando o rolo se aproxima do ecrã.
             // Sem legenda escrita sobre a fotografia (versão 5; Diogo, 19/11/2026: «retirar as micro legendas das fotos»): a legenda
             // fica como descrição, no rótulo do botão e na fotografia aberta em grande.
-            $h .= foto_caixa($repetida ? array_merge($f, ['alt' => '']) : $f, false, !(!$copia && $i < 2)) . '</button></li>';
+            $h .= foto_caixa($repetida ? array_merge($f, ['alt' => '']) : $f, false, !(!$copia && $i < 2), $fila) . '</button></li>';
         }
         $h .= '</ul>';
     }
@@ -171,10 +184,19 @@ function rolo(string $nome, array $fotos, array $op = []): string
  * em baixo, sobre uma sombra; a fotografia entra a acender quando chega ao ecrã e passa devagar por trás enquanto se rola (site.js,
  * «Fotografias que passam devagar»); um toque abre-a em grande, com as outras do capítulo a seguir ($outras).
  * O título é o h2 do capítulo ($id). $classe: 'banda-media' para uma banda mais baixa (Montemor).
+ * Versão 9 (Diogo, 1/12/2026, sobre a fotografia de «Por fora»: «possível de manter a mesma foto mas com menos zoom»): no telemóvel
+ * a altura da banda segue a proporção da fotografia (--banda-m, em vw), para ela se ver de um lado ao outro. A caixa que a faz
+ * passar devagar é 10 % mais alta do que a banda e tem exatamente a altura da fotografia: vê-se toda a largura e 91 % da altura.
  */
 function banda(array $foto, string $eyebrow, string $titulo, string $id, string $nome, array $outras = [], string $classe = ''): string
 {
-    $h = '<div class="banda' . ($classe !== '' ? ' ' . $classe : '') . '" data-mexe data-entra data-galeria="' . galeria_json($nome, array_merge([$foto], array_values($outras))) . '">';
+    $medida = '';
+    if ($classe === '') {
+        [$lf, $af] = foto_dim((string)($foto['src'] ?? ''));
+        $vw = max(52.0, min(78.0, round($af / $lf * 100 / 1.10, 1)));   // nem uma tira, nem mais alta do que era (78vw)
+        $medida = ' style="--banda-m:' . rtrim(rtrim(number_format($vw, 1, '.', ''), '0'), '.') . 'vw"';
+    }
+    $h = '<div class="banda' . ($classe !== '' ? ' ' . $classe : '') . '"' . $medida . ' data-mexe data-entra data-galeria="' . galeria_json($nome, array_merge([$foto], array_values($outras))) . '">';
     $h .= '<button type="button" class="foto-botao abrir-galeria banda-foto" data-inicio="0" aria-label="' . e(($foto['alt'] ?? '') . ' · abrir a fotografia') . '">';
     $h .= '<span class="foto-mexe">' . foto_img($foto, ['draggable' => 'false'], true, true) . '</span></button>';
     $h .= '<span class="banda-sombra" aria-hidden="true"></span>';

@@ -41,6 +41,88 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ## Versões
 
+### V9 · 1/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
+
+- **Por publicar:** está em `main` e espera o «Lança» do Diogo. No ar em `novo.` continua a V8.
+- **De onde vem:** a 19/11 o Diogo recebeu o PDF «separador - número de fotos» (17 separadores). A 1/12 pôs a escolha no Dropbox, em
+  `7. Fotos/site/`, uma pasta por separador («1.» a «17.»; pasta vazia = fica a fotografia que lá está), com o PDF anotado na raiz:
+  89 ficheiros, dos quais 49 dos anúncios (pasta do verão) e 40 novos (39 do iPhone, em HEIC, e um do WhatsApp). Palavras dele:
+  «todas as fotos que estavam na pasta anúncios deverão estar no limite na secção passear pelo monte · nem todas as fotos que estão
+  na secção passear pelo monte têm de estar nas secções individuais · nem todas as fotos das secções individuais têm de estar na
+  secção passear pelo monte · algumas fotos que já tinhas colocado e que eu não tenha colocado diz-me que poderão manter-se nas
+  secções individuais · vê se funciona como está. Avança com o teste».
+- **As notas dele no PDF:** separador 2 (fotografia grande de «Por fora»): «possível de manter a mesma foto mas com menos zoom. em
+  alternativa usar as outras fotos que está na página. as 2 que não usares, acrescenta no separador 3» · separador 8 (régua do
+  fecho): «coloquei umas tantas aqui neste separador mas completa com as que já tens previstas. por exemplo a da lareira / as que
+  viste no instagram eu não sei bem quais são as que deviam vir para aqui. olhamos para estas no fim» · separador 10 (Montemor):
+  «copiei umas tantas mas completa com as que tens. se precisarmos de mais fotos aqui usamos as da pasta do rodrigo» · separador 11
+  (ecopista): «apaga as repetidas».
+- **O que mudou, separador a separador** (os números são os do PDF):
+  - **02 · Por fora, fotografia grande:** a mesma (a piscina e o pinheiro de manhã), **com menos zoom**: no telemóvel vê-se agora de
+    um lado ao outro (antes, três quartos da largura). A altura da caixa passou a seguir a proporção de cada fotografia; vale para
+    as três fotografias grandes da casa. No computador já se via de um lado ao outro e fica igual.
+  - **03 · Por fora, faixa:** 13 fotografias (eram 4): as doze da pasta, menos a mesa de jantar do alpendre (que ele pôs também no
+    separador 5 e fica só lá), mais as duas do separador 2 que não ficaram na grande (a piscina com o pinheiro ao sol e o reflexo do
+    pinheiro ao entardecer, do telemóvel). Entram a 4 e a 40.0 da pasta do verão, que não estavam no site.
+  - **04 · Sem pressa, fotografia grande:** igual (pasta vazia).
+  - **05 · Sem pressa, faixa:** 11 (eram 4): as quatro que lá estavam e sete do telemóvel (os petiscos no alpendre, o cão a dormir
+    no pufe, os dois copos junto à piscina, a vista da cama de rede, o pôr do sol entre o pinheiro e as oliveiras, o cão junto à
+    piscina com o céu cor-de-rosa, a piscina ao anoitecer). A sombra da árvore na parede, que estava também nesta pasta, fica só em
+    «Por fora».
+  - **06 · Por dentro, fotografia grande:** passa a ser o salão de portas abertas (era a primeira da faixa). A que lá estava (a
+    cozinha com a sala) foi por ele para a régua.
+  - **07 · Por dentro, faixa:** 12 (eram 5), do salão aos quartos.
+  - **08 · Régua do fecho:** 36 (eram 18): as 28 da pasta (8 dos anúncios e 20 do telemóvel: a casa em várias estações, os cães, as
+    ovelhas, a garrafa de azeite, o tanque, o relógio…) e oito das que lá estavam, a começar pela da lareira. Saíram duas, quase
+    iguais a duas que ele pôs em «Por fora» (a casa vista do campo ao fim da tarde e o pôr do sol na piscina). As do Instagram ficam
+    para o fim, como ele disse.
+  - **09 · Montemor, fotografia grande:** igual (pasta vazia).
+  - **10 · Montemor, faixa:** 8 (eram 7): as cinco da pasta e três das que lá estavam.
+  - **11 · Ecopista:** 14 (eram 3, repetidas para encher o ecrã): as três da bicicleta e do banco, dos anúncios, e onze do telemóvel
+    (a ponte, as trincheiras na rocha, a estação do Paião, as vistas para o castelo). Cada uma aparece uma vez. A árvore vista de
+    baixo veio deitada do telemóvel e foi endireitada (o original no Dropbox não muda).
+  - **12 · Nacional 2:** o templo romano de Évora, do telemóvel (era a casa ao entardecer). A outra da pasta, o baloiço do castelo,
+    fica na faixa de Montemor, onde ele também a pôs.
+  - **01, 13 a 17:** iguais (pastas vazias).
+- **«Passear pelo Monte» com todos os anúncios:** da pasta do verão (69) só duas não estavam na galeria do site, a 4 e a 40.0: entram
+  no álbum «O Monte». A versão de inverno dos anúncios (62 ficheiros) tem 32 iguais às do verão, 7 que já cá estavam e 23 que
+  nunca tinham vindo: trazidas a 1/12 (`design/fotos/galeria/08-anuncios-inverno/`). Uma é a 4 do verão em menos resolução e outra já
+  estava no site (a mesa de refeições na sala); as outras 21 entram nos álbuns: «O Monte» passa de 49 para 62, «Os Quartos» de 12
+  para 14, «A Quinta» de 18 para 21 e «Montemor-o-Novo» de 14 para 20 (seis das que o álbum do Zenfolio tinha e aqui faltavam).
+  Na página continuam a ver-se as seis primeiras de cada álbum; as novas estão no fim, em «Ver todas as fotografias».
+- **Para o peso não crescer na mesma medida** (as faixas passaram de 41 fotografias para 94): a segunda série de cada faixa, a que
+  fecha a volta, só leva as fotografias que chegam a ver-se (o resto são caixas vazias do mesmo tamanho); as faixas pequenas usam a
+  variante de 1 000 px em todos os ecrãs; e o `site.js` pede as fotografias de cada faixa por ordem, oito de cada vez. O movimento
+  é o mesmo da V4 (a volta continua a ser meia pista).
+- **As que lá estavam e ele não pôs em nenhuma pasta** (ficaram de fora dos sítios de destaque; pediu para lhe dizer quais podiam
+  ficar): de «Por fora», a casa com a piscina e a oliveira e as ovelhas a pastar · de «Por dentro», o quarto luminoso · da régua, a
+  casa vista do campo ao fim da tarde e o pôr do sol na piscina (quase iguais às duas que ele levou para «Por fora») · da ecopista, a
+  estação do Paião com a bicicleta à porta · da Nacional 2, a casa ao entardecer. Todas continuam em «Passear pelo Monte», menos o
+  quarto luminoso, que nunca lá esteve.
+- **Onde está:** `conteudo.php` (`momentos`, `regua`, `montemor`, `n2`, `galeria`) · `inc/util.php` (`banda()`, `rolo()`,
+  `foto_img()`) · `assets/css/site.css` («Fotografias grandes», «Rolos») · `assets/js/site.js` («Rolos», o carregamento aos poucos) ·
+  `fotos/` (63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`). Da galeria para o site:
+  `demo/ferramentas/fotos/site-albuns.tsv`.
+- **O que não se consegue ver daqui:** um iPhone a sério. A régua do fecho tem o dobro das fotografias; com a segunda série curta
+  desenha 45 e não 72 (na V8 eram 36). A prova é o telemóvel do Diogo depois do «Lança».
+- **Capturas:** `docs/versoes/v9/`.
+- **Ordem da página:** a mesma da V8.
+
+| Parte | O que mudou face à V8 | O que o Diogo achou |
+|---|---|---|
+| 1 Capa | Igual | por dizer |
+| 2 A casa | Igual | por dizer |
+| 3 Os espaços | As fotografias escolhidas por ele: «Por fora» 13, «Sem pressa» 11, «Por dentro» 12; a fotografia grande de «Por dentro» passa a ser o salão de portas abertas; no telemóvel as três grandes vêem-se de um lado ao outro («menos zoom») | por dizer |
+| 4 Fecho e régua | A régua com 36 fotografias (eram 18): as 28 dele e oito das que lá estavam | por dizer |
+| 5 Montemor, N2 e onde estamos | Montemor com 8; a ecopista com 14, sem repetidas; na Nacional 2, o templo romano de Évora | por dizer |
+| 6 A galeria | Todos os anúncios: mais 23 fotografias no fim dos álbuns (62 · 14 · 21 · 20) | por dizer |
+| 7 Antes de chegar | Igual | por dizer |
+| 8 Quem já ficou | Igual | por dizer |
+| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 9 · 1/12/2026») | por dizer |
+| 10 Menu completo | Igual | por dizer |
+| 11 Painel das datas | Igual | por dizer |
+| 12 Barra de baixo | Igual | por dizer |
+
 ### V8 · 27/11/2026 · as datas ao meio da caixa no painel
 
 - **Publicada:** 27/11/2026, às 00h19 (hora de Lisboa), com o «Lança» do Diogo de 26/11: deploy do site n.º 30 (o n.º 29 foi o ensaio
