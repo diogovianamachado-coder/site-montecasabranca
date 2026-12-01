@@ -1591,3 +1591,28 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   segurança: escrever o guião com a ferramenta de escrita e correr `python3 ficheiro`; esperar por uma bateria com um `until …
   sleep` numa chamada com limite largo; a bateria e o `fotografar.sh` não se correm ao mesmo tempo (os testes de velocidade são
   sensíveis à carga).
+  **No GitHub:** commit `763df5f` (a versão 9); «Capturas» n.º 89 **verde à segunda tentativa** (Chromium e WebKit, com o ponto 11
+  novo): na primeira, a instalação dos browsers levou 25 minutos (o espelho do Ubuntu outra vez) e o GitHub cortou os testes pelo
+  limite de 35 minutos, a um minuto do fim; relançada com `gh api -X POST …/actions/runs/<id>/rerun-failed-jobs`, instalou em 52 s e
+  passou. Com a versão 9 os testes do trabalho «site» demoram cerca de 11 minutos (eram 8): o limite do trabalho passou a 55
+  minutos (`capturas.yml`). **Ensaio a seco do deploy n.º 31** (run 46747504030, `763df5f`), lido de ponta a ponta (o registo
+  descarrega-se com `gh api repos/…/actions/jobs/<id>/logs`): versão 9 nova em «novo»; `<fcst` em `conteudo.php`, `versao.json`,
+  `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`; **126 ficheiros novos** (exterior 62 · interior 12 · montemor 34 ·
+  quartos 6 · quinta 10 · evora 2), nenhum apagado; 78 617 518 bytes, igual ao byte à pasta `site/`; nada enviado. **O envio a
+  sério (será o n.º 32) espera o «Lança».**
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31 ensaio.
+  **No dia do «Lança»:** acertar a data da versão 9 se já não for 1/12 (`site/versao.json`, o título da ficha `### V9 · …`,
+  `versoes.json`, e refazer as duas capturas do rodapé em `docs/versoes/v9/`) · «Capturas» verde do commit que estiver em `main` ·
+  envio a sério para `novo.` · ler o registo · «Verificar o site (só lê)» (passa a conferir 316 fotografias) · escrever na ficha e
+  em `versoes.json` a data, o n.º do deploy, o commit completo e a etiqueta `novo-v9` (a V8 passa a «esteve no ar de 27/11 a …») ·
+  pedir ao Diogo o iPhone: se as faixas andam fluidas com tantas fotografias, se a régua não fica com caixas por desenhar, e o
+  tempo que a página leva a abrir.
+  **Por dizer pelo Diogo:** «Lança» da V9 · quais das sete que ficaram de fora quer de volta (PDF, última página) · se a ordem
+  dentro das faixas lhe serve · se as 21 de inverno ficam todas na galeria · as fotografias do Instagram para a régua («no fim») ·
+  se quer que se vejam também `V1` e `Interior`. **Em aberto, de antes:** se as datas ficam ao meio no iPhone (V8) · se as frases
+  de «Quem já ficou» deixam de esperar com o rato · as sete do Zenfolio de Montemor e as oito de A Quinta que ainda faltam · alta
+  resolução do Rodrigo · versão de 2 400 px · `creditos.md` · a ideia do menu (nota 6a) · ligação de partilha do Google Maps ·
+  ligações da ecopista e da N2 · originais das quatro frases traduzidas · melhoria de `tempo_clima()` · cópia do FACTOS (secção
+  11) para a app · «sim» à passagem do GPT (v1.3) · portas #189–#192 e `SITE_CHAVE` · EN · repositório público · S31–S33 · as doze
+  notas do GPT. **Próxima sugestão: S37.**

@@ -142,7 +142,9 @@ jobs:
     runs-on: ubuntu-24.04
     # 35 minutos (eram 15): a 17–18/11/2026 o espelho do Ubuntu da máquina do GitHub esteve tão lento que só a instalação das
     # dependências do WebKit passou dos 15 minutos, e o GitHub cancelou as corridas n.º 61, 63 e 64 antes de testarem o site.
-    timeout-minutes: 35
+    # 55 minutos desde 1/12/2026: na corrida n.º 89 a instalação levou 25 minutos e os testes (que com a versão 9 demoram cerca de
+    # 11 minutos) foram cortados a um minuto do fim; a segunda tentativa instalou em 52 segundos e passou.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
