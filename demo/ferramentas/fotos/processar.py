@@ -15,6 +15,10 @@ Retoques de privacidade: a 6.ª coluna do lote, quando existe, leva «desfocar=x
 altura da imagem já endireitada; várias zonas separadas por «|»). Essa zona fica em mosaico grosso na cópia web, de
 forma que não se recupera (matrículas, por exemplo). O original no Dropbox nunca é tocado.
 
+Fotografia deitada: «rodar=90» (ou 180, 270) na mesma coluna roda a cópia web nesse número de graus, no sentido contrário ao dos
+ponteiros do relógio, depois de endireitada pelo EXIF (um telemóvel apontado para cima não sabe qual é o lado de cima). Com as duas
+coisas, separam-se por «;»: «rodar=90;desfocar=…» (as zonas contam-se na imagem já rodada).
+
 Sai com 1 se alguma falhar; as que correram bem ficam gravadas na pasta do álbum. Nunca escreve ligações nem caminhos
 fora do repositório. Só usa a biblioteca padrão e o Pillow; para as fotografias do iPhone (HEIC, desde 1/12/2026: a
 escolha do Diogo em «7. Fotos/site») usa também o pillow-heif, que endireita a imagem ao abrir e traz o perfil de cor.
@@ -62,11 +66,26 @@ def ler_lote(caminho: str) -> tuple[str, dict[int, dict]]:
                 raise SystemExit(f'nome final inválido no lote: {final!r}')
             if pos in linhas:
                 raise SystemExit(f'posição repetida no lote: {pos}')
-            linhas[pos] = {'posicao': pos, 'origem': origem, 'bytes': tamanho, 'final': final,
-                           'zonas': ler_zonas(campos[5]) if len(campos) > 5 else []}
+            rodar, zonas = ler_retoques(campos[5]) if len(campos) > 5 else (0, [])
+            linhas[pos] = {'posicao': pos, 'origem': origem, 'bytes': tamanho, 'final': final, 'zonas': zonas, 'rodar': rodar}
     if not linhas:
         raise SystemExit('lote vazio')
     return titulo, linhas
+
+
+def ler_retoques(texto: str) -> tuple[int, list[tuple[float, float, float, float]]]:
+    """6.ª coluna do lote: «rodar=90», «desfocar=…» ou as duas separadas por «;». Devolve (graus, zonas)."""
+    rodar, zonas = 0, []
+    for parte in (p.strip() for p in texto.split(';')):
+        if not parte:
+            continue
+        if parte.startswith('rodar='):
+            if parte[6:] not in ('90', '180', '270'):
+                raise SystemExit(f'só se roda 90, 180 ou 270 graus: {parte!r}')
+            rodar = int(parte[6:])
+        else:
+            zonas = ler_zonas(parte)
+    return rodar, zonas
 
 
 def ler_zonas(texto: str) -> list[tuple[float, float, float, float]]:
@@ -122,13 +141,16 @@ def expandir_posicoes(texto: str) -> list[int]:
     return saida
 
 
-def tratar(origem: str, destino: str, zonas: list | None = None) -> tuple[tuple[int, int], tuple[int, int]]:
-    """Abre o original, endireita, aplica os retoques de privacidade, reduz e grava. Devolve (dimensões de origem, finais)."""
+def tratar(origem: str, destino: str, zonas: list | None = None, rodar: int = 0) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Abre o original, endireita, roda se o lote o pedir, aplica os retoques de privacidade, reduz e grava.
+    Devolve (dimensões de origem, finais)."""
     with Image.open(origem) as im:
         im.load()
         icc = im.info.get('icc_profile')
         im = ImageOps.exif_transpose(im)
         antes = im.size
+        if rodar:
+            im = im.rotate(rodar, expand=True)
         if im.mode not in ('RGB', 'L'):
             im = im.convert('RGB')
         if zonas:
@@ -180,7 +202,7 @@ def main() -> int:
             continue
         destino = os.path.join(pasta, item['final'])
         try:
-            antes, depois = tratar(origem, destino, item['zonas'])
+            antes, depois = tratar(origem, destino, item['zonas'], item['rodar'])
         except Exception as e:  # ficheiro que não é imagem, truncado, etc.
             if os.path.exists(destino):
                 os.remove(destino)
@@ -189,7 +211,7 @@ def main() -> int:
             continue
         final_bytes = os.path.getsize(destino)
         gravadas.append({**item, 'px_origem': list(antes), 'px_final': list(depois), 'bytes_final': final_bytes})
-        retoque = f' · {len(item["zonas"])} zona(s) desfocada(s)' if item['zonas'] else ''
+        retoque = (f' · rodada {item["rodar"]}°' if item['rodar'] else '') + (f' · {len(item["zonas"])} zona(s) desfocada(s)' if item['zonas'] else '')
         print(f'OK     {rotulo}: {antes[0]}×{antes[1]} ({recebidos // 1024} kB) → {depois[0]}×{depois[1]} ({final_bytes // 1024} kB){retoque}')
 
     resumo = {'album': a.album, 'titulo': titulo or a.album, 'posicoes': a.posicoes, 'gravadas': gravadas, 'falhas': falhas}

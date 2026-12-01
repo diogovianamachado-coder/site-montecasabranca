@@ -5,6 +5,7 @@
 #   As outras 49 são da pasta «3. anuncios/V2_verão» e já estavam na galeria (álbuns 01, 02, 03, 05 e 06).
 # O nome no repositório começa pelo número do separador (s02, s05, s08, s11, s12) em que o Diogo pôs a fotografia.
 # colunas: posição · nome na origem · bytes na origem · nome no repositório · original em «7. Fotos/»
+# 6.ª coluna (retoques): a 39 (a árvore vista de baixo, na ecopista) veio deitada do telemóvel e roda-se 90 graus na cópia web.
 1	IMG_4122.HEIC	1537362	s02_img-4122.jpg	site/2./IMG_4122.HEIC
 2	IMG_0011.HEIC	2846941	s05_img-0011.jpg	site/5./IMG_0011.HEIC
 3	IMG_0016.HEIC	4091125	s05_img-0016.jpg	site/5./IMG_0016.HEIC
@@ -43,5 +44,5 @@
 36	IMG_5844.HEIC	1568491	s11_img-5844.jpg	site/11./IMG_5844.HEIC
 37	IMG_5846.HEIC	4170343	s11_img-5846.jpg	site/11./IMG_5846.HEIC
 38	IMG_5847.HEIC	2196770	s11_img-5847.jpg	site/11./IMG_5847.HEIC
-39	IMG_5848.HEIC	3264756	s11_img-5848.jpg	site/11./IMG_5848.HEIC
+39	IMG_5848.HEIC	3264756	s11_img-5848.jpg	site/11./IMG_5848.HEIC	rodar=90
 40	IMG_9446.HEIC	1638436	s12_img-9446.jpg	site/12./IMG_9446.HEIC
