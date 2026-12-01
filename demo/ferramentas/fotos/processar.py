@@ -16,7 +16,8 @@ altura da imagem já endireitada; várias zonas separadas por «|»). Essa zona 
 forma que não se recupera (matrículas, por exemplo). O original no Dropbox nunca é tocado.
 
 Sai com 1 se alguma falhar; as que correram bem ficam gravadas na pasta do álbum. Nunca escreve ligações nem caminhos
-fora do repositório. Só usa a biblioteca padrão e o Pillow.
+fora do repositório. Só usa a biblioteca padrão e o Pillow; para as fotografias do iPhone (HEIC, desde 1/12/2026: a
+escolha do Diogo em «7. Fotos/site») usa também o pillow-heif, que endireita a imagem ao abrir e traz o perfil de cor.
 """
 from __future__ import annotations
 
@@ -27,6 +28,12 @@ import re
 import sys
 
 from PIL import Image, ImageFilter, ImageOps
+
+try:  # só é preciso quando chegam ficheiros HEIC; sem a biblioteca, esses falham como «não se abre como imagem»
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    pass
 
 LADO_MAIOR = 1600
 QUALIDADE = 82

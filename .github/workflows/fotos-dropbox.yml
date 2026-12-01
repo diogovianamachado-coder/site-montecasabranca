@@ -95,7 +95,8 @@ jobs:
       - name: Reduzir, tirar metadados e gravar no álbum
         id: tratar
         run: |
-          pip install --quiet --disable-pip-version-check "pillow==12.3.0"
+          # pillow-heif: as fotografias do iPhone chegam em HEIC (1/12/2026); a 1.9.0 pede o Pillow 13
+          pip install --quiet --disable-pip-version-check "pillow==13.0.0" "pillow-heif==1.9.0"
           set +e
           python3 demo/ferramentas/fotos/processar.py "$ALBUM" "$POSICOES" /tmp/originais --resultado /tmp/fotos_resultado.json
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
