@@ -43,15 +43,13 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ### V9 · 2/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
 
-- **Por publicar:** está em `main` e espera o «Lança» do Diogo. No ar em `novo.` continua a V8. **Com os acertos de 2/12** (as
-  respostas dele, mais abaixo): bateria local verde; os testes do GitHub e o ensaio a seco desse commit escrevem-se aqui logo que
-  acabarem. **Antes deles, a 1/12** (commit `763df5f`): bateria local
-  verde; testes «Capturas» n.º 89 verdes, com a geometria no Chromium e no WebKit (à segunda tentativa: na primeira o GitHub
-  demorou 25 minutos a instalar os browsers e cortou os testes pelo limite de tempo, sem falha do site). **Ensaio a seco do deploy
-  n.º 31** (commit `763df5f`), lido de ponta a ponta: a versão 9 é reconhecida como nova; face à V8 mudam 5 ficheiros
-  (`conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`), entram 126 (as 63 fotografias novas,
-  cada uma com a variante de telemóvel; pasta nova `fotos/evora/`) e não sai nenhum; 78 617 518 bytes, igual ao byte à pasta
-  `site/`; nada foi enviado.
+- **Por publicar:** está em `main` (commit `e899962`, com os acertos de 2/12) e espera o «Lança» do Diogo. No ar em `novo.`
+  continua a V8. Bateria local verde; testes «Capturas» n.º 91 verdes, com a geometria no Chromium e no WebKit. **Ensaio a seco do
+  deploy n.º 32** (commit `e899962`), lido de ponta a ponta: a versão 9 é reconhecida como nova; face à V8 mudam 6 ficheiros
+  (`conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`, `partes/nacional2.php`), entram 126
+  (as 63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`) e não sai nenhum; 78 620 429 bytes,
+  igual ao byte à pasta `site/`; nada foi enviado. (Antes dos acertos, a 1/12: commit `763df5f`, «Capturas» n.º 89 e ensaio a
+  seco n.º 31, com 5 ficheiros a mudar e as mesmas 126 fotografias.)
 - **De onde vem:** a 19/11 o Diogo recebeu o PDF «separador - número de fotos» (17 separadores). A 1/12 pôs a escolha no Dropbox, em
   `7. Fotos/site/`, uma pasta por separador («1.» a «17.»; pasta vazia = fica a fotografia que lá está), com o PDF anotado na raiz:
   89 ficheiros, dos quais 49 dos anúncios (pasta do verão) e 40 novos (39 do iPhone, em HEIC, e um do WhatsApp). Palavras dele:

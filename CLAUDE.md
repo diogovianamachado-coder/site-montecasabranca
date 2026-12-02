@@ -1664,3 +1664,31 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   **Lições:** uma «alternativa» que o Diogo deixa numa nota mostra-se lado a lado antes de eu escolher sozinho (a 1/12 escolhi a
   mesma fotografia e ele teve de pedir para ver a outra); uma fotografia que ele põe em duas pastas pode ser mesmo para as duas:
   perguntar numa linha em vez de decidir por ele; depois de um resumo da conversa, reler a secção 4 antes de responder.
+  **No GitHub (2/12, 07h55–08h08 UTC):** commit `e899962` (os acertos); «Capturas» n.º 91 verde à primeira (Chromium e WebKit; a
+  bateria local tinha passado antes, com a primeira faixa a 98 px em 2 s no telemóvel e 140 no computador, o que a pista pede).
+  **Ensaio a seco do deploy n.º 32** (run 46838355059, `e899962`), lido de ponta a ponta: versão 9 nova em «novo»; `<fcst` em
+  `conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php` e `partes/nacional2.php`; 126 ficheiros
+  novos (exterior 62 · interior 12 · montemor 34 · quartos 6 · quinta 10 · evora 2), nenhum apagado; 78 620 429 bytes, igual ao
+  byte à pasta `site/` (sem o `.gitignore`, o `config.php`, a `cache/` e o LEIA-ME, que não vão); nada enviado. **O envio a
+  sério (será o n.º 33) espera o «Lança».** O commit que junta este parágrafo só mexe no registo e na memória: `site/` fica igual
+  ao do ensaio n.º 32.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios.
+  **No dia do «Lança»:** acertar a data da versão 9 se já não for 2/12 (`site/versao.json`, o título da ficha `### V9 · …`,
+  `versoes.json`, e refazer as duas capturas do rodapé em `docs/versoes/v9/`) · «Capturas» verde do commit que estiver em `main` ·
+  envio a sério para `novo.` · ler o registo · «Verificar o site (só lê)» (passa a conferir 316 fotografias) · escrever na ficha e
+  em `versoes.json` a data, o n.º do deploy, o commit completo e a etiqueta `novo-v9` (a V8 passa a «esteve no ar de 27/11 a …») ·
+  pedir ao Diogo o iPhone: se as faixas andam fluidas com tantas fotografias e à velocidade nova, se a régua não fica com caixas
+  por desenhar, o tempo que a página leva a abrir, e a Nacional 2 com as duas fotografias.
+  **Ferramenta:** o vídeo do telemóvel faz-se com `v9c/passeio9.cjs` na pasta de trabalho (Playwright a gravar, Chromium com
+  `--force-device-scale-factor=2`, `ffmpeg` para MP4); não se grava com a bateria a correr (os testes de velocidade são sensíveis à
+  carga); `v9c/medir.cjs` mede a velocidade de cada faixa no telemóvel, no computador e com «reduzir movimento».
+  **Por dizer pelo Diogo:** «Lança» da V9 · se a velocidade nova lhe serve (viu-a em vídeo) · se a Nacional 2 fica com as duas uma
+  por cima da outra · as fotografias do Instagram para a régua («no fim») · se quer que se vejam também `V1` e `Interior` dos
+  anúncios. **Decidido a 2/12 e fechado:** a fotografia grande de «Por fora» (A) · o baloiço nas duas · a ordem das faixas é do
+  Claude · as que saíram dos destaques e as de inverno ficam só na galeria. **Em aberto, de antes:** se as datas ficam ao meio no
+  iPhone (V8) · se as frases de «Quem já ficou» deixam de esperar com o rato · as sete do Zenfolio de Montemor e as oito de A
+  Quinta que ainda faltam · alta resolução do Rodrigo · versão de 2 400 px · `creditos.md` · a ideia do menu (nota 6a) · ligação
+  de partilha do Google Maps · ligações da ecopista e da N2 · originais das quatro frases traduzidas · melhoria de
+  `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3) · portas #189–#192 e `SITE_CHAVE` ·
+  EN · repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
