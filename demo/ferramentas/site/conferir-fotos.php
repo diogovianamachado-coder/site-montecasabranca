@@ -1,8 +1,8 @@
 <?php
 // Confere as fotografias do site (site/conteudo.php contra site/fotos/). Uso: php demo/ferramentas/site/conferir-fotos.php
 // Falha (sai com 1) se: uma fotografia referida não existe · a mesma fotografia aparece duas vezes no mesmo álbum, na mesma sequência
-// ou em dois sítios de destaque da página (fotografias grandes, capítulos, fila do fecho, Montemor, ecopista, Nacional 2) · uma
-// fotografia não tem descrição (alt) ·
+// ou em dois sítios de destaque da página (fotografias grandes, capítulos, fila do fecho, Montemor, ecopista, Nacional 2), a não
+// ser as que o Diogo mandou ficar em dois ($nasDuas, mais abaixo) · uma fotografia não tem descrição (alt) ·
 // falta a variante de telemóvel (-m) de uma fotografia referida. (Até à versão 8 todas as fotografias das sequências tinham de ter
 // legenda; desde a versão 5 a legenda já não se escreve sobre a fotografia e, na versão 9, com as fotografias escolhidas pelo Diogo,
 // deixou de ser obrigatória: sem ela, a fotografia aberta em grande mostra a descrição, como nos álbuns.)
@@ -41,12 +41,24 @@ $conferir('régua da ecopista', $C['montemor']['ecopista']['fotos'] ?? []);
 // As fotografias grandes que abrem os capítulos e Montemor (versão 6): cada uma com descrição.
 foreach ($C['momentos'] as $m) if (empty($m['banda']['src']) || trim((string)($m['banda']['alt'] ?? '')) === '') $erros[] = "capítulo {$m['palavra']}: falta a fotografia grande ou a sua descrição";
 if (empty($C['montemor']['banda']['src']) || trim((string)($C['montemor']['banda']['alt'] ?? '')) === '') $erros[] = 'Montemor-o-Novo: falta a fotografia grande ou a sua descrição';
-if (trim((string)($C['n2']['foto']['legenda'] ?? '')) === '') $erros[] = 'Nacional 2: a fotografia do capítulo não tem legenda';
+// A Nacional 2 tem duas fotografias desde a versão 9 (a vila e Évora, os dois dias do passeio), cada uma com descrição e legenda.
+$n2 = array_values($C['n2']['fotos'] ?? []);
+if (count($n2) !== 2) $erros[] = 'Nacional 2: esperava duas fotografias (a vila e Évora) e encontrei ' . count($n2);
+foreach ($n2 as $f) {
+    if (trim((string)($f['alt'] ?? '')) === '') $erros[] = "Nacional 2: {$f['src']} sem descrição (alt)";
+    if (trim((string)($f['legenda'] ?? '')) === '') $erros[] = "Nacional 2: {$f['src']} sem legenda";
+}
 // Os sítios de destaque (fora da galeria): a mesma fotografia não aparece em dois.
+// Só fica em dois sítios o que o Diogo mandou, por escrito:
+//   · o baloiço do castelo, na faixa de Montemor e na Nacional 2 (2/12/2026: «o baloiço tinha escolhido para ficar também no passeio
+//     de 2 dias a Évora e Montemor. Deixa ficar nas 2»).
+$nasDuas = ['montemor/castelo-baloico.jpg' => ['Montemor-o-Novo', 'Nacional 2']];
 $destaque = [];
-$juntar = function (string $onde, array $fotos) use (&$destaque, &$erros): void {
+$juntar = function (string $onde, array $fotos) use (&$destaque, &$erros, $nasDuas): void {
     foreach ($fotos as $f) {
-        if (isset($destaque[$f['src']])) $erros[] = "{$f['src']} aparece em dois sítios de destaque: {$destaque[$f['src']]} e $onde";
+        $antes = $destaque[$f['src']] ?? null;
+        $combinado = $antes !== null && isset($nasDuas[$f['src']]) && [$antes, $onde] === $nasDuas[$f['src']];
+        if ($antes !== null && !$combinado) $erros[] = "{$f['src']} aparece em dois sítios de destaque: $antes e $onde";
         $destaque[$f['src']] = $onde;
     }
 };
@@ -57,7 +69,7 @@ $juntar('fila do fecho', $C['regua']['fotos']);
 $juntar('fotografia grande de Montemor-o-Novo', [$C['montemor']['banda']]);
 $juntar('Montemor-o-Novo', $semGrande($C['montemor']['fotos'], $C['montemor']['banda']));
 $juntar('ecopista', $C['montemor']['ecopista']['fotos'] ?? []);
-$juntar('Nacional 2', [$C['n2']['foto']]);
+$juntar('Nacional 2', $n2);
 foreach (array_keys($referidas) as $src) {
     $m = preg_replace('/\.(jpe?g|png|webp)$/i', '-m.$1', $src);
     if (is_file("$raiz/fotos/$src") && !is_file("$raiz/fotos/$m")) $erros[] = "falta a variante de telemóvel: fotos/$m";

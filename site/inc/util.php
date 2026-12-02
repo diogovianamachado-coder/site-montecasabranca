@@ -121,8 +121,8 @@ function foto_caixa(array $f, bool $legenda = false, bool $lazy = true, bool $pe
  *   temporizadores e sem depender de a página estar parada: anda logo que a página abre;
  * · as fotografias vão duas vezes na pista (a segunda série é a cópia da primeira, escondida dos leitores de ecrã): quando a primeira
  *   série acaba de sair, a segunda está exatamente no sítio onde a primeira começou, e a volta não tem costura;
- * · a duração vai escrita aqui (segundos por fotografia × número de fotografias), para a velocidade ser a mesma seja qual for o
- *   número de fotografias: cerca de 29 px por segundo no telemóvel e 40 no computador (a versão 1 andava a 25);
+ * · a duração vai escrita aqui (segundos por fotografia × número de fotografias): com poucas fotografias, cerca de 29 px por
+ *   segundo no telemóvel e 40 no computador (a versão 1 andava a 25); com muitas, mais depressa (versão 9, mais abaixo);
  * · o JavaScript só acrescenta o que a pessoa faz (site.js, «Rolos»): o dedo ou o rato param a faixa enquanto lhe tocam e levam-na
  *   para um lado ou para o outro (com o balanço do gesto); um toque abre a fotografia em grande.
  * Sem contagens e sem setas. Cada caixa tem largura e altura escritas na folha de estilos: nada depende do tamanho da fotografia.
@@ -140,6 +140,11 @@ function foto_caixa(array $f, bool $legenda = false, bool $lazy = true, bool $pe
  *   continuar a medir duas séries e a volta ser exatamente meia pista. Numa faixa de 36 são 45 fotografias desenhadas e não 72;
  * · as faixas pequenas ('fila' e 'mini') usam a variante de 1 000 px em todos os ecrãs;
  * · o site.js pede as fotografias de cada faixa por ordem, oito de cada vez, e não todas no mesmo instante.
+ * E a velocidade (Diogo, 2/12/2026: «Em faixas com muitas fotos tens de avaliar aumentar a velocidade para que consigam ver algumas
+ * em pouco tempo»): até seis fotografias a faixa anda como sempre; daí para cima, cada fotografia a mais acelera-a 10 %, até 75 %
+ * mais depressa ($pressa). Com 13, o capítulo «Por fora» mostra uma fotografia nova de 7 em 7 segundos no telemóvel (eram 12); a
+ * fila do fecho, com 36, uma de 6 em 6 (eram 10,5). Continua a ser devagar: menos de um centímetro por segundo no ecrã do telemóvel.
+ * Quem pede «reduzir movimento» ao aparelho fica com a velocidade calma de sempre, tenha a faixa as fotografias que tiver.
  */
 function rolo(string $nome, array $fotos, array $op = []): string
 {
@@ -147,16 +152,19 @@ function rolo(string $nome, array $fotos, array $op = []): string
     if (!empty($op['acaso'])) shuffle($fotos);
     $tipo = in_array($op['tipo'] ?? 'seq', ['seq', 'fila', 'mini'], true) ? (string)($op['tipo'] ?? 'seq') : 'seq';
     $fila = $tipo !== 'seq';
-    // Segundos que cada fotografia leva a passar: [telemóvel, computador] (perto de 29 px por segundo no telemóvel em todas).
+    // Segundos que cada fotografia leva a passar numa faixa com poucas: [telemóvel, computador] (perto de 29 px por segundo no
+    // telemóvel em todas). Para mudar a velocidade de todas as faixas de um tipo, é aqui (mais segundos = mais devagar).
     [$seg, $segLargo] = ['seq' => [12.0, 19.0], 'fila' => [10.5, 10.5], 'mini' => [8.3, 8.0]][$tipo];
     $n = count($fotos);
+    // Quantas vezes mais depressa anda uma faixa com muitas fotografias: 1 até seis, mais 10 % por cada uma a mais, 1,75 no máximo.
+    $pressa = max(1.0, min(1.75, 1.0 + 0.10 * ($n - 6)));
     $pista = $fotos;
     $minimo = (int)($op['minimo'] ?? 0);
     if ($n > 0 && $minimo > $n) { while (count($pista) < $minimo) $pista = array_merge($pista, $fotos); }
     $conta = (float)count($pista);
     $copias = ['seq' => 5, 'fila' => 9, 'mini' => 11][$tipo];   // quantas da segunda série são fotografias a sério (ver acima)
     $s = fn(float $x): string => rtrim(rtrim(number_format($x, 1, '.', ''), '0'), '.') . 's';
-    $dur = '--dur:' . $s($conta * $seg) . ';--dur-l:' . $s($conta * $segLargo) . ';--dur-c:' . $s($conta * $seg * 1.7) . ';--dur-lc:' . $s($conta * $segLargo * 1.7);
+    $dur = '--dur:' . $s($conta * $seg / $pressa) . ';--dur-l:' . $s($conta * $segLargo / $pressa) . ';--dur-c:' . $s($conta * $seg * 1.7) . ';--dur-lc:' . $s($conta * $segLargo * 1.7);
     $h = '<div class="rolo rolo-' . $tipo . '" data-rolo data-entra data-galeria="' . galeria_json($nome, $fotos) . '" role="group" aria-label="' . e($nome . ': fotografias') . '">';
     $h .= '<div class="rolo-pista" style="' . $dur . '">';
     foreach ([false, true] as $copia) {

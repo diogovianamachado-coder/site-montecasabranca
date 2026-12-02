@@ -85,7 +85,9 @@ o Diogo. Commits «SITE · assunto»; os do Claude levam o link da sessão. Nenh
 3. Dizer em cinco linhas onde estamos; as perguntas do tema com as respostas do Diogo; os recados; as três linhas «o que vais ver».
 4. Verificar o que o ChatGPT fez aqui desde a última vez (`git log`, `docs/decisoes/`, as memórias dele `*_memoria_chatgpt.md`), sem lhe tocar;
    **ler as sugestões S que ele numerou antes de numerar as do Claude** (numeração partilhada).
-5. Tudo em português, sempre (também as respostas). Fecho de sessão: três sugestões fora da caixa numeradas S19, S20… com sim/não a cada
+5. Tudo em português, sempre (também as respostas). **O Diogo trata-se por tu, sempre** (respostas, PDF, folhas, legendas de
+   imagens; regra dele desde o início, lembrada a 2/12/2026 depois de eu escorregar para «você» a seguir a um resumo da
+   conversa). Fecho de sessão: três sugestões fora da caixa numeradas S19, S20… com sim/não a cada
    uma; depois a memória, commit, push, estado em cinco linhas e o commit.
 
 Enquanto a passagem não acontece, a memória escreve-se em `appmontecasabranca/docs/temas/SITE.md` (juntar a app com escrita para isso).
@@ -1616,3 +1618,49 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   ligações da ecopista e da N2 · originais das quatro frases traduzidas · melhoria de `tempo_clima()` · cópia do FACTOS (secção
   11) para a app · «sim» à passagem do GPT (v1.3) · portas #189–#192 e `SITE_CHAVE` · EN · repositório público · S31–S33 · as doze
   notas do GPT. **Próxima sugestão: S37.**
+
+- **1/12 (noite) → 2/12/2026 · A/B DE «POR FORA» · RESPOSTAS DO DIOGO AO RASCUNHO DA VERSÃO 9 · O BALOIÇO NAS DUAS · FAIXAS MAIS
+  DEPRESSA · «TU» · tudo em `main`, POR PUBLICAR (espera o «Lança»).**
+  **(0) Regra que eu tinha quebrado.** Diogo, 2/12: «estás-me a tratar por você e não faço ideia de onde isto vem. Desde o início que
+  está escrito que me tratas por tu.» Depois de a conversa ser resumida (1/12, à noite) passei a escrever «a sua… pôs… diga» nas
+  respostas, nas folhas A/B e no PDF da versão 9. **O Diogo trata-se por tu, sempre**; ficou escrito na secção 4, ponto 5. O PDF foi
+  refeito por «tu». (É a mesma falha de 5/10 na app, quando passei a responder em inglês depois de um resumo: a seguir a um resumo,
+  reler a língua e o tratamento antes da primeira resposta.)
+  **(1) A/B de «Por fora» (1/12, noite).** Perguntou «Estás a trazer para o repositório do GitHub?» (sim: as 40 novas, as 23 de
+  inverno e a versão 9; nada no servidor) e, ao ver chegar a fotografia do entardecer (IMG_4122, a dele): «Faz uma versão do cá fora
+  com esta foto para ver como fica. Acho que a foto ficou bem. Mas como te tinha dito que era uma alternativa, acredito que a estejas
+  a ponderar usar». Feitas e enviadas duas folhas lado a lado, telemóvel e computador: A = a da manhã (a que estava), B = a do
+  entardecer. **Decisão (2/12): «mantém a opção A da foto grande de por fora. Então a outra entra no conjunto»** → «Por fora» fica
+  como no commit `763df5f` (a do entardecer na faixa, em 12.º lugar). A B esteve só na pasta de trabalho, nunca no repositório.
+  **(2) As outras respostas de 2/12 e o que mudou por causa delas:**
+  · «o baloiço tinha escolhido para ficar também no passeio de 2 dias a Évora e Montemor. Deixa ficar nas 2» → **a Nacional 2 tem
+  duas fotografias**, uma por cima da outra (lado a lado entre 600 e 899 px): o baloiço do castelo e o templo romano de Évora, pela
+  ordem do texto («Um dia para a vila, outro para Évora»). `conteudo.php` → `n2.fotos` (era `n2.foto`); `partes/nacional2.php` com
+  `.n2-fotos` (um só `data-galeria` para as duas; cada uma passa devagar ao rolar e abre em grande); estilos «Nacional 2»: caixas
+  com altura escrita (52vw até 240 px no telemóvel; no computador a coluna da direita em duas linhas iguais, 560 px no mínimo); a
+  variante de 1 000 px em todos os ecrãs. Na faixa de Montemor o baloiço passou para 4.º lugar (a faixa abre com a vila vista da
+  muralha). `conferir-fotos.php`: a N2 tem de ter duas, com descrição e legenda, e **só o baloiço pode estar em dois sítios de
+  destaque** (`$nasDuas`, com as palavras dele); `captura-site.cjs` pede as duas dentro do bloco. As outras duas que ele tinha
+  posto em duas pastas (a mesa de jantar do alpendre e a sombra da árvore) continuam a aparecer uma vez só; não disse nada contra.
+  · «a ordem de cada faixa pode ser tua sim. Em faixas com muitas fotos tens de avaliar aumentar a velocidade para que consigam ver
+  algumas em pouco tempo» → `inc/util.php` → `rolo()` ganhou `$pressa`: 1 até seis fotografias, mais 10 % por cada uma a mais, 1,75
+  no máximo (divide `--dur` e `--dur-l`; `--dur-c` e `--dur-lc`, de «reduzir movimento», ficam como estavam: 17 px/s). Medido no
+  browser de testes, no telemóvel: Por fora (13) 49 px/s, uma fotografia nova de 7 em 7 s (eram 12) · Sem pressa (11) 43 px/s, 8 s ·
+  Por dentro (12) 46 px/s, 7,5 s · régua do fecho (36) 50 px/s, 6 s (eram 10,5) · Montemor (8) 35 px/s, 8,8 s · ecopista (14)
+  51 px/s, 4,7 s (eram 8,3). No computador: 62 a 70 px/s nos capítulos (11 a 13 s por fotografia; eram 19), 66 na régua, 69 na
+  ecopista. As três faixas da casa ficam com voltas de cerca de 90 s. Continua a ser devagar: menos de um centímetro por segundo
+  no ecrã do telemóvel. Testes: `captura-site.cjs` lê a duração escrita em cada pista e pede que a faixa ande a essa velocidade
+  (entre 0,7 e 1,4 vezes) e dentro de 40–125 px em 2 s no telemóvel e 60–170 no computador (eram 40–80 e 60–110); o
+  `geometria.cjs` não mudou (pelo menos 20 px em 1,5 s; com «reduzir movimento», entre 8 e 40).
+  · «a árvore da ecopista é para endireitares» → já estava direita no site desde 1/12 (`rodar=90` no lote); conferido por olho.
+  · «as que estavam na pasta mas não entram nos separadores ficam só na galeria final como [d]ei indicação no início» → as sete que
+  saíram dos destaques e as 21 de inverno ficam só em «Passear pelo Monte»; nada a mudar. `quartos/quarto.jpg` fica sem uso (o
+  teste avisa): não é dos anúncios e o mesmo quarto já está três vezes no álbum «Os Quartos»; dito ao Diogo.
+  **(3) Data.** A versão 9 passou a 2/12/2026 (o dia em que ficou fechada): `site/versao.json`, o título da ficha `### V9 · …`,
+  `versoes.json` e as capturas `docs/versoes/v9/` (refeitas).
+  **(4) Para o Diogo.** O PDF `docs/fotografia/2026-12-01_versao_9_fotografias_por_separador.pdf` refeito (11 páginas, por «tu»,
+  com as decisões de 2/12; o nome do ficheiro mantém a data em que nasceu); uma folha da Nacional 2 no telemóvel e no computador e
+  um vídeo curto do telemóvel com a velocidade nova, enviados na conversa (ficam só na pasta de trabalho).
+  **Lições:** uma «alternativa» que o Diogo deixa numa nota mostra-se lado a lado antes de eu escolher sozinho (a 1/12 escolhi a
+  mesma fotografia e ele teve de pedir para ver a outra); uma fotografia que ele põe em duas pastas pode ser mesmo para as duas:
+  perguntar numa linha em vez de decidir por ele; depois de um resumo da conversa, reler a secção 4 antes de responder.

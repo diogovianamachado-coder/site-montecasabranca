@@ -244,12 +244,13 @@ return [
         ],
         // As fotografias da vila passam aqui mesmo, numa faixa mais pequena do que as da casa (versão 6; Diogo, 19/11/2026: «nestes
         // separadores de suporte, as fotos deveriam ser mais pequenas»). Versão 9 (1/12/2026), separador 10: as cinco que o Diogo pôs
-        // na pasta e três das que cá estavam («copiei umas tantas mas completa com as que tens»).
+        // na pasta e três das que cá estavam («copiei umas tantas mas completa com as que tens»). O baloiço do castelo está aqui e
+        // também na Nacional 2, logo abaixo (Diogo, 2/12/2026: «Deixa ficar nas 2»); por isso não é a primeira desta faixa.
         'fotos' => [
-            ['src' => 'montemor/castelo-baloico.jpg', 'alt' => 'O baloiço junto às ruínas do castelo de Montemor-o-Novo'],
             ['src' => 'montemor/vila-muralha.jpg', 'alt' => 'Os telhados de Montemor-o-Novo vistos da muralha', 'legenda' => 'A vila, vista da muralha'],
             ['src' => 'montemor/rua-branca-azul.jpg', 'alt' => 'Uma rua de casas caiadas, com barras azuis', 'legenda' => 'Ruas de cal e barras azuis'],
             ['src' => 'montemor/igreja-fachada.jpg', 'alt' => 'A fachada de uma igreja branca e azul, com o painel de azulejos', 'legenda' => 'Branco, azul e azulejo'],
+            ['src' => 'montemor/castelo-baloico.jpg', 'alt' => 'O baloiço junto às ruínas do castelo de Montemor-o-Novo', 'pos' => '96% 50%'],
             ['src' => 'montemor/castelo-porta-vista.jpg', 'alt' => 'A vila vista por uma porta da muralha', 'legenda' => 'Uma porta para a planície'],
             ['src' => 'montemor/janela-flores.jpg', 'alt' => 'Uma janela com grade de ferro e vasos de flores', 'legenda' => 'Janelas com flores'],
             ['src' => 'montemor/castelo-ruinas.jpg', 'alt' => 'As ruínas no alto do castelo de Montemor-o-Novo', 'legenda' => 'O castelo, lá no alto', 'pos' => '50% 100%'],
@@ -259,15 +260,19 @@ return [
 
     // ---- 5b. Nacional 2: um só bloco, como na versão 2 (versão 6; Diogo, 19/11/2026: «Tem mais lógica assim, mas enquadra e
     // dimensiona como achares melhor») ----
-    // O traço fino à esquerda, o título, a mensagem e a fotografia em destaque; o programa pequeno, como acessório.
-    // Versão 9 (1/12/2026), separador 12: o Diogo pôs duas na pasta, o templo romano de Évora (do telemóvel) e o baloiço do castelo,
-    // que também está na faixa de Montemor. Fica o templo: é o domingo do programa («Évora a 25 minutos»). Até aqui era a casa ao
-    // entardecer.
+    // O traço fino à esquerda, o título, a mensagem e as fotografias em destaque; o programa pequeno, como acessório.
+    // Versão 9, separador 12: o Diogo pôs duas na pasta, o baloiço do castelo de Montemor (que também está na faixa da vila) e o
+    // templo romano de Évora (do telemóvel). Primeiro ficou só o templo; a 2/12/2026 ele esclareceu: «o baloiço tinha escolhido
+    // para ficar também no passeio de 2 dias a Évora e Montemor. Deixa ficar nas 2». Ficam as duas, pela ordem do texto e do
+    // programa: a vila (sábado) e Évora (domingo). Até à versão 8 era uma só, a casa ao entardecer.
     'n2' => [
         'eyebrow' => 'Nacional 2 · No caminho, uma casa',
         'titulo' => 'Dois dias no coração do Alentejo',
         'texto' => 'Na viagem pela Nacional 2, façam de Montemor uma pausa de duas noites. Um dia para a vila, outro para Évora, e a mesma casa à vossa espera ao fim do dia',
-        'foto' => ['src' => 'evora/templo-romano.jpg', 'alt' => 'O templo romano de Évora', 'legenda' => 'Évora, a 25 minutos', 'pos' => '42% 50%'],
+        'fotos' => [
+            ['src' => 'montemor/castelo-baloico.jpg', 'alt' => 'O baloiço junto às ruínas do castelo de Montemor-o-Novo', 'legenda' => 'Montemor-o-Novo, a subida ao castelo', 'pos' => '96% 50%'],
+            ['src' => 'evora/templo-romano.jpg', 'alt' => 'O templo romano de Évora', 'legenda' => 'Évora, a 25 minutos', 'pos' => '42% 38%'],
+        ],
         // O programa é nosso (Diogo, 15/11/2026): castelo e mercado de sábado de manhã.
         'programa' => [
             ['Sexta', 'Chegar, abrir as portas e deixar a estrada lá fora'],

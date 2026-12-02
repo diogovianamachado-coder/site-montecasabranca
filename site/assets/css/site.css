@@ -336,7 +336,8 @@ img[style*="--pos"] { object-position: var(--pos, center); }
    acaba de sair, a segunda está no sítio onde a primeira começou. É uma animação de transform, que o browser corre sozinho: não
    precisa de JavaScript, de temporizadores nem de a página estar parada, e não mexe na rolagem.
    · A duração vem escrita em cada pista (--dur no telemóvel, --dur-l no computador; --dur-c e --dur-lc para quem pede menos
-     movimento ao sistema), calculada no servidor para a velocidade ser sempre a mesma: cerca de 29 px por segundo no telemóvel.
+     movimento ao sistema), calculada no servidor: cerca de 29 px por segundo no telemóvel nas faixas com poucas fotografias e
+     até 75 % mais depressa nas que têm muitas (versão 9; Diogo, 2/12/2026: «para que consigam ver algumas em pouco tempo»).
    · Cada caixa (li) tem a largura e a altura escritas aqui: a fotografia enche-a, nunca lhe dá o tamanho.
    · Cada caixa tem a sua própria camada (translateZ): é o que evita, no iPhone, fotografias por desenhar numa pista comprida.
    · touch-action: pan-y — o dedo para cima e para baixo rola a página; para os lados, leva a faixa (site.js).
@@ -414,12 +415,20 @@ img[style*="--pos"] { object-position: var(--pos, center); }
 /* ---- Nacional 2: um só bloco, como na versão 2 (versão 6, 19/11/2026) ----
    O traço fino à esquerda junta o sobretítulo, o título, a mensagem, a fotografia da casa ao entardecer e o programa pequeno (os
    dias em itálico, a cor, e o texto ao lado), a estadia mínima e a ligação (Diogo: «dar importância às fotos e mensagem e ter o
-   programa como acessório»). No computador, o texto e o programa à esquerda e a fotografia, alta, à direita. A fotografia passa
-   devagar ao rolar (a mesma .foto-mexe das fotografias grandes) e abre-se em grande com um toque. */
+   programa como acessório»). No computador, o texto e o programa à esquerda e as fotografias à direita. Cada fotografia passa
+   devagar ao rolar (a mesma .foto-mexe das fotografias grandes) e abre-se em grande com um toque.
+   Versão 9 (Diogo, 2/12/2026: «o baloiço tinha escolhido para ficar também no passeio de 2 dias a Évora e Montemor. Deixa ficar
+   nas 2»): são duas, a vila e Évora, uma por cima da outra (lado a lado nos tablets), cada caixa com a sua altura escrita. */
 .n2-bloco { border-left: 2px solid var(--primario); padding-left: 1.25rem; }
 .n2-titulo { margin-top: .75rem; font-size: 2.5rem; font-size: clamp(2.2rem, 11.5vw, 2.75rem); line-height: 1.08; }
 .n2-mensagem { margin-top: 1.25rem; max-width: 36rem; font-size: 1.1875rem; line-height: 1.6; color: rgba(var(--texto-rgb), .88); }
-.n2-foto { position: relative; margin-top: 2rem; height: 300px; overflow: hidden; border-radius: 2px; background: var(--areia); }
+.n2-fotos { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: .625rem; gap: .625rem; margin-top: 2rem; }
+.n2-foto { position: relative; height: 52vw; max-height: 240px; overflow: hidden; border-radius: 2px; background: var(--areia); }
+.n2-foto + .n2-foto { animation-delay: .16s; }
+@media (min-width: 600px) and (max-width: 899px) {
+  .n2-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: .875rem; gap: .875rem; }
+  .n2-foto { height: 300px; max-height: none; }
+}
 .n2-foto .foto-botao { border-radius: 2px; }
 .n2-programa { margin-top: 2rem; }
 .programa { border-top: 1px solid var(--borda); }
@@ -432,7 +441,8 @@ img[style*="--pos"] { object-position: var(--pos, center); }
   .n2-bloco { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; padding-left: 2.5rem; }
   .n2-texto { grid-column: 1 / span 6; grid-row: 1; }
   .n2-programa { grid-column: 1 / span 6; grid-row: 2; margin-top: 2.5rem; }
-  .n2-foto { grid-column: 8 / span 5; grid-row: 1 / span 2; margin-top: 0; height: auto; min-height: 520px; }
+  .n2-fotos { grid-column: 8 / span 5; grid-row: 1 / span 2; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-gap: 1rem; gap: 1rem; margin-top: 0; min-height: 560px; }
+  .n2-foto { height: auto; max-height: none; min-height: 0; }
   .n2-titulo { font-size: 3.5rem; }
   .n2-mensagem { font-size: 1.25rem; }
   .programa li { grid-template-columns: 6.5rem minmax(0, 1fr); padding: 1rem 0; }

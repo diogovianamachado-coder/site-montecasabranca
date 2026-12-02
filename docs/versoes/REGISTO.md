@@ -41,9 +41,11 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ## Versões
 
-### V9 · 1/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
+### V9 · 2/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
 
-- **Por publicar:** está em `main` (commit `763df5f`) e espera o «Lança» do Diogo. No ar em `novo.` continua a V8. Bateria local
+- **Por publicar:** está em `main` e espera o «Lança» do Diogo. No ar em `novo.` continua a V8. **Com os acertos de 2/12** (as
+  respostas dele, mais abaixo): bateria local verde; os testes do GitHub e o ensaio a seco desse commit escrevem-se aqui logo que
+  acabarem. **Antes deles, a 1/12** (commit `763df5f`): bateria local
   verde; testes «Capturas» n.º 89 verdes, com a geometria no Chromium e no WebKit (à segunda tentativa: na primeira o GitHub
   demorou 25 minutos a instalar os browsers e cortou os testes pelo limite de tempo, sem falha do site). **Ensaio a seco do deploy
   n.º 31** (commit `763df5f`), lido de ponta a ponta: a versão 9 é reconhecida como nova; face à V8 mudam 5 ficheiros
@@ -63,10 +65,20 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
   viste no instagram eu não sei bem quais são as que deviam vir para aqui. olhamos para estas no fim» · separador 10 (Montemor):
   «copiei umas tantas mas completa com as que tens. se precisarmos de mais fotos aqui usamos as da pasta do rodrigo» · separador 11
   (ecopista): «apaga as repetidas».
+- **As respostas dele a 2/12** (depois de ver o PDF da versão e as duas hipóteses para «Por fora» lado a lado): «o baloiço tinha
+  escolhido para ficar também no passeio de 2 dias a Évora e Montemor. Deixa ficar nas 2» · «a ordem de cada faixa pode ser tua
+  sim. Em faixas com muitas fotos tens de avaliar aumentar a velocidade para que consigam ver algumas em pouco tempo» · «a árvore
+  da ecopista é para endireitares» (já estava direita) · «as que estavam na pasta mas não entram nos separadores ficam só na
+  galeria final» · «mantém a opção A da foto grande de por fora. Então a outra entra no conjunto». E uma correção ao Claude:
+  trata-se o Diogo por tu (o PDF e as folhas de 1/12 tinham saído por «você»; o PDF foi refeito).
 - **O que mudou, separador a separador** (os números são os do PDF):
   - **02 · Por fora, fotografia grande:** a mesma (a piscina e o pinheiro de manhã), **com menos zoom**: no telemóvel vê-se agora de
     um lado ao outro (antes, três quartos da largura). A altura da caixa passou a seguir a proporção de cada fotografia; vale para
-    as três fotografias grandes da casa. No computador já se via de um lado ao outro e fica igual.
+    as três fotografias grandes da casa. No computador já se via de um lado ao outro e fica igual. A nota dele dava duas
+    hipóteses (a mesma com menos zoom, ou outra das da pasta); na noite de 1/12, ao ver chegar a do entardecer (a dele, do
+    telemóvel), pediu: «Faz uma versão do cá fora com esta foto para ver como fica. Acho que a foto ficou bem.» Recebeu as duas
+    lado a lado, no telemóvel e no computador (A, a da manhã; B, a do entardecer), e a 2/12 decidiu: «mantém a opção A da foto
+    grande de por fora. Então a outra entra no conjunto».
   - **03 · Por fora, faixa:** 13 fotografias (eram 4): as doze da pasta, menos a mesa de jantar do alpendre (que ele pôs também no
     separador 5 e fica só lá), mais as duas do separador 2 que não ficaram na grande (a piscina com o pinheiro ao sol e o reflexo do
     pinheiro ao entardecer, do telemóvel). Entram a 4 e a 40.0 da pasta do verão, que não estavam no site.
@@ -83,12 +95,16 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
     iguais a duas que ele pôs em «Por fora» (a casa vista do campo ao fim da tarde e o pôr do sol na piscina). As do Instagram ficam
     para o fim, como ele disse.
   - **09 · Montemor, fotografia grande:** igual (pasta vazia).
-  - **10 · Montemor, faixa:** 8 (eram 7): as cinco da pasta e três das que lá estavam.
+  - **10 · Montemor, faixa:** 8 (eram 7): as cinco da pasta e três das que lá estavam. O baloiço do castelo passa para o quarto
+    lugar, porque aparece outra vez logo abaixo, na Nacional 2.
   - **11 · Ecopista:** 14 (eram 3, repetidas para encher o ecrã): as três da bicicleta e do banco, dos anúncios, e onze do telemóvel
     (a ponte, as trincheiras na rocha, a estação do Paião, as vistas para o castelo). Cada uma aparece uma vez. A árvore vista de
     baixo veio deitada do telemóvel e foi endireitada (o original no Dropbox não muda).
-  - **12 · Nacional 2:** o templo romano de Évora, do telemóvel (era a casa ao entardecer). A outra da pasta, o baloiço do castelo,
-    fica na faixa de Montemor, onde ele também a pôs.
+  - **12 · Nacional 2:** **duas fotografias**, uma por cima da outra (lado a lado nos tablets): o baloiço do castelo de Montemor
+    e o templo romano de Évora, do telemóvel. São os dois dias do passeio, pela ordem do texto («Um dia para a vila, outro para
+    Évora»). Era uma só, a casa ao entardecer. Primeiro ficou só o templo, com o baloiço apenas na faixa de Montemor, onde ele
+    também o pôs; a 2/12 ele esclareceu: «o baloiço tinha escolhido para ficar também no passeio de 2 dias a Évora e Montemor.
+    Deixa ficar nas 2». É a única fotografia que está em dois sítios de destaque, e o teste das fotografias só aceita essa.
   - **01, 13 a 17:** iguais (pastas vazias).
 - **«Passear pelo Monte» com todos os anúncios:** da pasta do verão (69) só duas não estavam na galeria do site, a 4 e a 40.0: entram
   no álbum «O Monte». A versão de inverno dos anúncios (62 ficheiros) tem 32 iguais às do verão, 7 que já cá estavam e 23 que
@@ -100,13 +116,24 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
   fecha a volta, só leva as fotografias que chegam a ver-se (o resto são caixas vazias do mesmo tamanho); as faixas pequenas usam a
   variante de 1 000 px em todos os ecrãs; e o `site.js` pede as fotografias de cada faixa por ordem, oito de cada vez. O movimento
   é o mesmo da V4 (a volta continua a ser meia pista).
+- **As faixas com muitas fotografias andam mais depressa** (Diogo, 2/12: «tens de avaliar aumentar a velocidade para que consigam
+  ver algumas em pouco tempo»). Até seis fotografias uma faixa anda como sempre; daí para cima, cada fotografia a mais acelera-a
+  10 %, até 75 % mais depressa. No telemóvel, uma fotografia nova: em «Por fora» (13) de 7 em 7 segundos (eram 12) · «Sem pressa»
+  (11) de 8 em 8 · «Por dentro» (12) de 7,5 em 7,5 · régua do fecho (36) de 6 em 6 (eram 10,5) · Montemor (8) de 9 em 9 (eram
+  10,5) · ecopista (14) de 5 em 5 (eram 8). No computador as fotografias são maiores: de 11 a 13 segundos nos capítulos (eram
+  19), 6 na régua, 5 na ecopista. Continua a ser devagar (no telemóvel, entre 35 e 50 px por segundo; eram 29) e o dedo continua a
+  poder levá-las. Com «reduzir movimento» ligado no aparelho ficam à velocidade calma de sempre. Muda-se em `inc/util.php` →
+  `rolo()` (`$pressa`).
 - **As que lá estavam e ele não pôs em nenhuma pasta** (ficaram de fora dos sítios de destaque; pediu para lhe dizer quais podiam
   ficar): de «Por fora», a casa com a piscina e a oliveira e as ovelhas a pastar · de «Por dentro», o quarto luminoso · da régua, a
   casa vista do campo ao fim da tarde e o pôr do sol na piscina (quase iguais às duas que ele levou para «Por fora») · da ecopista, a
   estação do Paião com a bicicleta à porta · da Nacional 2, a casa ao entardecer. Todas continuam em «Passear pelo Monte», menos o
-  quarto luminoso, que nunca lá esteve.
+  quarto luminoso, que nunca lá esteve. **Decisão dele a 2/12:** «as que estavam na pasta mas não entram nos separadores ficam só
+  na galeria final como [d]ei indicação no início». Ficam, portanto, só na galeria, e as 21 dos anúncios de inverno também. O
+  quarto luminoso fica de fora do site: não é dos anúncios e o mesmo quarto já aparece três vezes no álbum «Os Quartos».
 - **Onde está:** `conteudo.php` (`momentos`, `regua`, `montemor`, `n2`, `galeria`) · `inc/util.php` (`banda()`, `rolo()`,
-  `foto_img()`) · `assets/css/site.css` («Fotografias grandes», «Rolos») · `assets/js/site.js` («Rolos», o carregamento aos poucos) ·
+  `foto_img()`) · `partes/nacional2.php` · `assets/css/site.css` («Fotografias grandes», «Rolos», «Nacional 2») ·
+  `assets/js/site.js` («Rolos», o carregamento aos poucos) ·
   `fotos/` (63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`). Da galeria para o site:
   `demo/ferramentas/fotos/site-albuns.tsv`.
 - **O que não se consegue ver daqui:** um iPhone a sério. A régua do fecho tem o dobro das fotografias; com a segunda série curta
@@ -118,13 +145,13 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 |---|---|---|
 | 1 Capa | Igual | por dizer |
 | 2 A casa | Igual | por dizer |
-| 3 Os espaços | As fotografias escolhidas por ele: «Por fora» 13, «Sem pressa» 11, «Por dentro» 12; a fotografia grande de «Por dentro» passa a ser o salão de portas abertas; no telemóvel as três grandes vêem-se de um lado ao outro («menos zoom») | por dizer |
-| 4 Fecho e régua | A régua com 36 fotografias (eram 18): as 28 dele e oito das que lá estavam | por dizer |
-| 5 Montemor, N2 e onde estamos | Montemor com 8; a ecopista com 14, sem repetidas; na Nacional 2, o templo romano de Évora | por dizer |
+| 3 Os espaços | As fotografias escolhidas por ele: «Por fora» 13, «Sem pressa» 11, «Por dentro» 12; a fotografia grande de «Por dentro» passa a ser o salão de portas abertas; no telemóvel as três grandes vêem-se de um lado ao outro («menos zoom»); as faixas andam mais depressa (uma fotografia nova de 7 ou 8 em 8 segundos no telemóvel; eram 12) | Antes de publicar, sobre a fotografia grande de «Por fora» (as duas hipóteses lado a lado): «mantém a opção A … a outra entra no conjunto» (2/12). O resto, por dizer |
+| 4 Fecho e régua | A régua com 36 fotografias (eram 18): as 28 dele e oito das que lá estavam; anda mais depressa (uma nova de 6 em 6 segundos; eram 10,5) | por dizer |
+| 5 Montemor, N2 e onde estamos | Montemor com 8; a ecopista com 14, sem repetidas; na Nacional 2, duas fotografias: o baloiço do castelo e o templo romano de Évora | Antes de publicar, sobre o baloiço: «Deixa ficar nas 2» (2/12). O resto, por dizer |
 | 6 A galeria | Todos os anúncios: mais 23 fotografias no fim dos álbuns (62 · 14 · 21 · 20) | por dizer |
 | 7 Antes de chegar | Igual | por dizer |
 | 8 Quem já ficou | Igual | por dizer |
-| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 9 · 1/12/2026») | por dizer |
+| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 9 · 2/12/2026») | por dizer |
 | 10 Menu completo | Igual | por dizer |
 | 11 Painel das datas | Igual | por dizer |
 | 12 Barra de baixo | Igual | por dizer |

@@ -57,7 +57,8 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
         setasCartaz: document.querySelectorAll('#a-casa .ico-seta, #a-casa svg').length,
         bandas: ['por-fora', 'sem-pressa', 'por-dentro', 'montemor'].filter((id) => document.querySelector('#' + id + ' .banda .foto-mexe img')).length,
         ecopista: document.querySelectorAll('#montemor .rolo-mini').length,
-        n2Bloco: !!document.querySelector('#nacional2 .n2-bloco .n2-foto') && getComputedStyle(document.querySelector('#nacional2 .n2-bloco')).borderLeftStyle === 'solid',
+        // (desde a versão 9 são duas fotografias, a vila e Évora: Diogo, 2/12/2026, sobre o baloiço: «Deixa ficar nas 2»)
+        n2Bloco: document.querySelectorAll('#nacional2 .n2-bloco .n2-fotos .n2-foto').length === 2 && getComputedStyle(document.querySelector('#nacional2 .n2-bloco')).borderLeftStyle === 'solid',
         tracos: document.querySelectorAll('#citacoes-passar .citacoes-tracos li').length, frases: document.querySelectorAll('#citacoes .citacao').length,
         setasFrases: document.querySelectorAll('#citacoes-passar .citacoes-seta').length,
         galeriaVisiveis: ativo ? Array.from(ativo.children).filter((li) => getComputedStyle(li).display !== 'none').length : -1,
@@ -110,7 +111,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     const hashAntigo = await p3.evaluate(() => ({ url: location.href, y: Math.round(window.scrollY) })); await p3.close();
 
     // Rolos de fotografias (o capítulo «Por fora»). A posição da faixa lê-se pelo transform da pista; «andou» conta com a volta.
-    const lerRolo = (sel) => page.evaluate((s) => { const el = document.querySelector(s + ' [data-rolo]'), p = el.querySelector('.rolo-pista'), t = getComputedStyle(p).transform; return { x: t && t !== 'none' ? new DOMMatrixReadOnly(t).m41 : 0, volta: p.scrollWidth / 2, y: Math.round(window.scrollY), topo: Math.round(el.getBoundingClientRect().top), aberta: !document.getElementById('galeria-ecra').hidden, estado: (el.classList.contains('rolo-js') ? 'js' : 'css') + ':' + (p.getAnimations ? p.getAnimations().map((a) => a.playState).join('/') : '?') }; }, sel);
+    const lerRolo = (sel) => page.evaluate((s) => { const el = document.querySelector(s + ' [data-rolo]'), p = el.querySelector('.rolo-pista'), t = getComputedStyle(p).transform; return { x: t && t !== 'none' ? new DOMMatrixReadOnly(t).m41 : 0, volta: p.scrollWidth / 2, dur: parseFloat(p.style.getPropertyValue(matchMedia('(min-width: 768px)').matches ? '--dur-l' : '--dur')) || 0, y: Math.round(window.scrollY), topo: Math.round(el.getBoundingClientRect().top), aberta: !document.getElementById('galeria-ecra').hidden, estado: (el.classList.contains('rolo-js') ? 'js' : 'css') + ':' + (p.getAnimations ? p.getAnimations().map((a) => a.playState).join('/') : '?') }; }, sel);
     const andou = (a, b) => { let d = a.x - b.x; if (d < -a.volta / 2) d += a.volta; if (d > a.volta / 2) d -= a.volta; return Math.round(d * 10) / 10; };
     const ler = () => lerRolo('#por-fora');
     // 1) cada caixa tem o tamanho da sua fotografia (o que falhou no iPhone na versão 2 foi a caixa ficar mais larga)
@@ -164,14 +165,15 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
         esquerda: { levou: andou(e0, e1), paginaRolou: e1.y - e0.y, abriu: e1.aberta, depois: andou(e2, e3) }, direita: { levou: andou(d0, d1) },
         toque: { abriu: q1.aberta, estado: q1.estado, comElaAberta: andou(q1, q2), depoisDeFechar: andou(q3, q4) } };
     }
-    const sequencia = { caixas, tamanhos, sozinha: andou(s0, s1), rato, dedo };
+    const em2s = (x) => (x.dur > 0 ? Math.round(x.volta / x.dur * 2 * 10) / 10 : 0);   // o que a faixa deve andar em 2 s, pela duração escrita na pista
+    const sequencia = { caixas, tamanhos, sozinha: andou(s0, s1), esperado: em2s(s0), rato, dedo };
 
     // A régua do fecho: anda sozinha («a rolar»)
     await page.evaluate(() => { const f = document.querySelector('#fecho [data-rolo]'); window.scrollTo(0, f.getBoundingClientRect().top + window.scrollY - 220); }); await page.waitForTimeout(500);
     if (!movel) await page.mouse.move(4, 4);
     const f0 = await lerRolo('#fecho'); await page.waitForTimeout(2000); const f1 = await lerRolo('#fecho');
     await page.screenshot({ path: `${out}/${modo}-${nome}-fecho.jpg`, type: 'jpeg', quality: 80 });
-    const filaAnda = andou(f0, f1);
+    const filaAnda = andou(f0, f1), filaEsperado = em2s(f0);
 
     // Antes de chegar: abrir a primeira pergunta; o «+» passa a «−» (o traço vertical some)
     await page.evaluate(() => document.getElementById('antes-de-chegar').scrollIntoView({ block: 'start' })); await page.waitForTimeout(500);
@@ -251,7 +253,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     // A página inteira, numa página nova do mesmo aparelho (ver a nota do cimo): é a última coisa que se faz com este aparelho
     const pi = await ctx.newPage(); await pi.goto(base + '/', { waitUntil: 'networkidle' }); await pi.waitForTimeout(800); await rolar(pi);
     await pi.screenshot({ path: `${out}/${modo}-${nome}-inteira.jpg`, fullPage: true, type: 'jpeg', quality: 80 }); await pi.close();
-    res.push({ modo, nome, movel, medidas, ligacao, pilula, v6, painelCimo, pedidoSemPessoas, comHash, hashAntigo, filaOutraVisita, sequencia, filaAnda, pergunta, citacoes, veu, campos, datasMeio, calNota, incertos, conta: conta.replace(/\s*\n\s*/g, ' | '), contaEpocas, tempoVisivel, tempoNota, tempoMedias, pedidoEstado, confirmar, pedidoEstado2, galImg, menu, pedidos, erros: erros.length, errosDistintos: [...new Set(erros)].slice(0, 3) });
+    res.push({ modo, nome, movel, medidas, ligacao, pilula, v6, painelCimo, pedidoSemPessoas, comHash, hashAntigo, filaOutraVisita, sequencia, filaAnda, filaEsperado, pergunta, citacoes, veu, campos, datasMeio, calNota, incertos, conta: conta.replace(/\s*\n\s*/g, ' | '), contaEpocas, tempoVisivel, tempoNota, tempoMedias, pedidoEstado, confirmar, pedidoEstado2, galImg, menu, pedidos, erros: erros.length, errosDistintos: [...new Set(erros)].slice(0, 3) });
     await ctx.close();
   }
   await browser.close(); fs.writeFileSync(`${out}/resultado-${modo}.json`, JSON.stringify(res, null, 2)); console.log(JSON.stringify(res, null, 2));
@@ -267,7 +269,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     if (v.setasCartaz) falhas.push(q + 'o cartaz voltou a ter setas');
     if (v.bandas !== 4) falhas.push(q + 'faltam fotografias grandes a abrir os capítulos e Montemor (' + v.bandas + ' de 4)');
     if (v.ecopista !== 1) falhas.push(q + 'a ecopista não tem a sua régua pequena de fotografias');
-    if (!v.n2Bloco) falhas.push(q + 'a Nacional 2 não está num só bloco, com o traço à esquerda e a fotografia dentro');
+    if (!v.n2Bloco) falhas.push(q + 'a Nacional 2 não está num só bloco, com o traço à esquerda e as duas fotografias dentro');
     if (v.setasFrases !== 2 || v.tracos !== v.frases || !v.setaPassou) falhas.push(q + 'as frases de quem já ficou não têm as duas setas e um traço por frase, ou a seta não passa à seguinte (' + JSON.stringify({ setas: v.setasFrases, tracos: v.tracos, frases: v.frases, passou: v.setaPassou }) + ')');
     if (!v.verTodas || v.galeriaVisiveis > 6 || !(v.galeriaTotal > 6)) falhas.push(q + 'a galeria não está curta (seis à vista) com «Ver todas» (' + v.galeriaVisiveis + ' de ' + v.galeriaTotal + ')');
     if (!v.todas.fecharAVista || !v.todas.fecharAVista.rolou || !v.todas.fecharAVista.aVista) falhas.push(q + 'no álbum inteiro, depois de rolar as fotografias, o fechar saiu do ecrã (' + JSON.stringify(v.todas.fecharAVista) + ')');
@@ -284,8 +286,12 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     if (s.tamanhos && s.tamanhos.length) falhas.push(q + 'há faixas com fotografias de tamanhos diferentes (todas têm de ter o mesmo; as ao alto são recortadas): ' + s.tamanhos.join(' · '));
     // 17/11/2026, o Diogo com a versão 3 no iPhone: «As fotos estão estáticas … não estão a andar sozinhas no movimento lento como já
     // tinha sido decidido.» As fotografias andam sempre, devagar: cerca de 29 px por segundo no telemóvel e 41 no computador.
-    const min2s = r.movel ? 40 : 60, max2s = r.movel ? 80 : 110;
-    if (!(s.sozinha >= min2s && s.sozinha <= max2s)) falhas.push(q + 'as fotografias do primeiro capítulo não andam sozinhas à velocidade certa (' + s.sozinha + ' px em 2 s; entre ' + min2s + ' e ' + max2s + ')');
+    // Versão 9 (Diogo, 2/12/2026: «Em faixas com muitas fotos tens de avaliar aumentar a velocidade para que consigam ver algumas em
+    // pouco tempo»): as faixas com muitas fotografias andam até 75 % mais depressa. Cada faixa tem de andar à velocidade que o
+    // servidor lhe escreveu (--dur no telemóvel, --dur-l no computador) e nunca fora de «devagar, mas a andar».
+    const min2s = r.movel ? 40 : 60, max2s = r.movel ? 125 : 170;
+    const certa = (andou, esperado) => andou >= min2s && andou <= max2s && esperado > 0 && andou >= esperado * 0.7 && andou <= esperado * 1.4;
+    if (!certa(s.sozinha, s.esperado)) falhas.push(q + 'as fotografias do primeiro capítulo não andam sozinhas à velocidade certa (' + s.sozinha + ' px em 2 s; a pista pede ' + s.esperado + '; entre ' + min2s + ' e ' + max2s + ')');
     // Nota 8 do Diogo: «não precisa de dizer que tem fotos». Sem contagens e sem setas na página.
     const m = r.medidas;
     if (m.rolos < 5) falhas.push(q + 'a página tem ' + m.rolos + ' rolos de fotografias; são cinco (os três capítulos da casa, o fecho e Montemor)');
@@ -307,7 +313,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     if (m.fila.map((f) => f.replace('-m.', '.')).join('|') !== m.filaGaleria.join('|')) falhas.push(q + 'a ordem da fila do fecho não é a da lista da fotografia em grande (abriria outra fotografia)');
     // (versão 9: a segunda série só leva as primeiras fotografias, as que chegam a ver-se quando a volta acaba; têm de ser as mesmas, pela mesma ordem)
     if (m.filaCopia.length < Math.min(8, m.fila.length) || m.fila.slice(0, m.filaCopia.length).join('|') !== m.filaCopia.join('|')) falhas.push(q + 'a segunda série da fila do fecho não começa pelas mesmas fotografias da primeira (a volta teria um salto): ' + m.filaCopia.length + ' de ' + m.fila.length);
-    if (!(r.filaAnda >= 40 && r.filaAnda <= 110)) falhas.push(q + 'a fila do fecho não anda sozinha à velocidade certa (' + r.filaAnda + ' px em 2 s)');
+    if (!certa(r.filaAnda, r.filaEsperado)) falhas.push(q + 'a fila do fecho não anda sozinha à velocidade certa (' + r.filaAnda + ' px em 2 s; a pista pede ' + r.filaEsperado + ')');
     // A secção das fotografias chama-se só «Passear pelo Monte»
     if (m.sobretituloGaleria) falhas.push(q + 'a galeria voltou a ter um sobretítulo («' + m.sobretituloGaleria + '»): chama-se só «Passear pelo Monte»');
     // Nota 10 do Diogo: «Antes de chegar» como na referência (no computador, título à esquerda e perguntas à direita)
