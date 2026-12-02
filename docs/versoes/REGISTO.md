@@ -43,13 +43,18 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 
 ### V9 · 2/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
 
-- **Por publicar:** está em `main` (commit `e899962`, com os acertos de 2/12) e espera o «Lança» do Diogo. No ar em `novo.`
-  continua a V8. Bateria local verde; testes «Capturas» n.º 91 verdes, com a geometria no Chromium e no WebKit. **Ensaio a seco do
-  deploy n.º 32** (commit `e899962`), lido de ponta a ponta: a versão 9 é reconhecida como nova; face à V8 mudam 6 ficheiros
-  (`conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`, `partes/nacional2.php`), entram 126
-  (as 63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`) e não sai nenhum; 78 620 429 bytes,
-  igual ao byte à pasta `site/`; nada foi enviado. (Antes dos acertos, a 1/12: commit `763df5f`, «Capturas» n.º 89 e ensaio a
-  seco n.º 31, com 5 ficheiros a mudar e as mesmas 126 fotografias.)
+- **Publicada:** 2/12/2026, às 10h15 (hora de Lisboa), com o «Lança» do Diogo desse dia: deploy do site n.º 33 (o n.º 32 foi o
+  ensaio a seco), commit `101bcf7`, **etiqueta `novo-v9`**. É a que está no ar em `novo.`. Face à V8 mudaram 6 ficheiros
+  (`conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`, `partes/nacional2.php`), entraram
+  126 (as 63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`) e não saiu nenhum; a lista do
+  envio foi igual à do ensaio. Testes «Capturas» n.º 91 (`e899962`, a versão com os acertos de 2/12) e n.º 92 (`101bcf7`, só o
+  registo) verdes, com a geometria no Chromium e no WebKit. (Antes dos acertos, a 1/12: commit `763df5f`, «Capturas» n.º 89 e
+  ensaio a seco n.º 31.)
+- **Verificação depois do envio:** a página responde (HTTP 200 à primeira) e mostra «Ensaio · versão 9 · 02/12/2026»; continua fora
+  dos motores de busca (`noindex` e `robots.txt` de bloqueio); o `config.php` do servidor ficou como estava. «Verificar o site (só
+  lê)», corrida n.º 8: a página em 1,4 s (189 474 bytes), sem ligações para as plataformas; **as 314 fotografias da página existem
+  no servidor** (157, cada uma nos dois tamanhos); previsão, conta, calendário e médias do tempo em cerca de 0,4 s cada; o arquivo
+  do Open-Meteo responde (1 826 dias, sem valores em falta).
 - **De onde vem:** a 19/11 o Diogo recebeu o PDF «separador - número de fotos» (17 separadores). A 1/12 pôs a escolha no Dropbox, em
   `7. Fotos/site/`, uma pasta por separador («1.» a «17.»; pasta vazia = fica a fotografia que lá está), com o PDF anotado na raiz:
   89 ficheiros, dos quais 49 dos anúncios (pasta do verão) e 40 novos (39 do iPhone, em HEIC, e um do WhatsApp). Palavras dele:
@@ -157,7 +162,7 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 ### V8 · 27/11/2026 · as datas ao meio da caixa no painel
 
 - **Publicada:** 27/11/2026, às 00h19 (hora de Lisboa), com o «Lança» do Diogo de 26/11: deploy do site n.º 30 (o n.º 29 foi o ensaio
-  a seco), commit `07b8b6d`, **etiqueta `novo-v8`**. É a que está no ar em `novo.`. Face à V7 mudaram 2 ficheiros
+  a seco), commit `07b8b6d`, **etiqueta `novo-v8`**. Esteve no ar em `novo.` de 27/11 a 2/12/2026. Face à V7 mudaram 2 ficheiros
   (`versao.json`, `assets/css/site.css`); nada entrou nem saiu, e as fotografias ficaram como estavam. Testes «Capturas» n.º 83
   (`033fe5d`, a versão 8), n.º 84 (`e69c8e5`, a data de 26/11) e n.º 85 (`07b8b6d`, a data de 27/11) verdes, com a geometria no
   Chromium e no WebKit. O «Lança» veio a 26/11 e o envio passou da meia-noite: a data foi acertada duas vezes, pela regra de a data

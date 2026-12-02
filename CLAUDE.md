@@ -1692,3 +1692,31 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   de partilha do Google Maps · ligações da ecopista e da N2 · originais das quatro frases traduzidas · melhoria de
   `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3) · portas #189–#192 e `SITE_CHAVE` ·
   EN · repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
+
+- **2/12/2026 (10h15, hora de Lisboa) · «Lança» · A VERSÃO 9 ESTÁ NO AR EM `novo.montecasabranca.pt` (deploy n.º 33, commit
+  `101bcf7`, etiqueta `novo-v9`).** Não havia notas registadas por fazer (as respostas de 2/12 estavam todas na versão). **Antes do
+  envio:** a data da versão (2/12) era a do dia; `main` = `101bcf7`, com `site/` igual ao do ensaio a seco n.º 32; «Capturas» n.º 92
+  verde para esse commit. **Envio a sério n.º 33** (run 46859222385, 10h15): pré-voos, «Capturas» e sintaxe verdes; a lista do rsync
+  igual à do ensaio (`<fcst` em `conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php` e
+  `partes/nacional2.php`; 126 ficheiros novos; nenhum apagado; 78 620 429 bytes no total, 35,9 MB enviados); `config.php` ficou
+  como estava; HTTP 200 à primeira; previsão, conta (`fonte: site`) e médias do tempo (à primeira tentativa) OK; `noindex`,
+  `robots.txt` de bloqueio e «Ensaio · versão 9» confirmados; **etiqueta `novo-v9` criada pelo próprio deploy**. **«Verificar o
+  site (só lê)», corrida n.º 8** (run 46859493374): página HTTP 200 em 1,4 s (189 474 bytes), «Ensaio · versão 9 · 02/12/2026»,
+  `noindex`, `robots.txt` de bloqueio e sem ligações para as plataformas; **as 314 fotografias da página respondem todas** (157,
+  cada uma nos dois tamanhos; a 158.ª, `quartos/quarto.jpg`, está no servidor mas a página não a usa); previsão, conta, calendário
+  e médias em cerca de 0,4 s cada; o arquivo do Open-Meteo, pedido do GitHub, em 14,6 s e 3,8 s (1 826 dias, sem valores em falta).
+  **Registo:** ficha da V9 «Publicada» com a verificação; a V8 esteve no ar de 27/11 a 2/12; `versoes.json` com o commit completo
+  (`101bcf7bc0ffd40409b315d48a9fa3bcf57584c8`) e a etiqueta. **A partir daqui qualquer mudança em `site/` é a versão 10:** subir o
+  número em `site/versao.json` e abrir a ficha `### V10 · …` (o deploy recusa a V9 com outro conteúdo).
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  **33 real**.
+  **Por dizer pelo Diogo (a V9 no iPhone, parte a parte; coluna do REGISTO):** se as faixas andam fluidas com tantas fotografias
+  e se a velocidade nova lhe serve · se a régua do fecho não fica com caixas por desenhar · o tempo que a página leva a abrir · a
+  Nacional 2 com as duas fotografias, uma por cima da outra · as fotografias grandes inteiras no telemóvel («menos zoom»). **Para
+  depois, quando ele quiser:** as fotografias do Instagram para a régua («no fim») · `V1` e `Interior` dos anúncios, que não foram
+  vistas. **Em aberto, de antes:** se as datas ficam ao meio no iPhone (V8) · se as frases de «Quem já ficou» deixam de esperar com
+  o rato · as sete do Zenfolio de Montemor e as oito de A Quinta que ainda faltam · alta resolução do Rodrigo · versão de 2 400 px ·
+  `creditos.md` · a ideia do menu (nota 6a) · ligação de partilha do Google Maps · ligações da ecopista e da N2 · originais das
+  quatro frases traduzidas · melhoria de `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3) ·
+  portas #189–#192 e `SITE_CHAVE` · EN · repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
