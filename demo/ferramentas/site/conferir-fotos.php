@@ -88,6 +88,12 @@ foreach ($C['momentos'] as $m) {
     if (!is_int($m['frente']) || $m['frente'] < 1 || $m['frente'] > $n - 2) $erros[] = "capítulo {$m['palavra']}: 'frente' tem de ser um número entre 1 e " . ($n - 2) . " (a faixa tem $n fotografias)";
     else printf("  %-34s %3d à frente, %d ao acaso\n", 'capítulo ' . $m['palavra'], $m['frente'], $n - $m['frente']);
 }
+// A fila do fecho também (Diogo, 3/12/2026, à pergunta se a piscina ia à frente também aqui: «Sim também»).
+if (isset($C['regua']['frente'])) {
+    $n = count($C['regua']['fotos']); $f = $C['regua']['frente'];
+    if (!is_int($f) || $f < 1 || $f > $n - 2) $erros[] = "fila do fecho: 'frente' tem de ser um número entre 1 e " . ($n - 2) . " (a fila tem $n fotografias)";
+    else printf("  %-34s %3d à frente, %d ao acaso\n", 'fila do fecho', $f, $n - $f);
+}
 
 // O inglês (versão 10): as mesmas fotografias e a mesma estrutura, com as palavras de conteudo.en.php.
 $EN = mcb_ingles();

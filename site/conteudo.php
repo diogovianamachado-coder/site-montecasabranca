@@ -168,10 +168,20 @@ return [
     // tens previstas, por exemplo a da lareira») e oito das que cá estavam e ele não levou para outro separador. Saíram duas, quase
     // iguais a duas que ele pôs em «Por fora»: a casa vista do campo ao fim da tarde e o pôr do sol na piscina. As do Instagram
     // ficam para o fim («olhamos para estas no fim»).
+    // Versão 10 (Diogo, 3/12/2026): a piscina à frente também aqui («Sim também», à pergunta se a regra de «Por fora» valia para
+    // esta faixa): as cinco em que se vê a piscina abrem sempre a faixa, por esta ordem (do dia para a noite); as outras 31 vêm a
+    // seguir, numa ordem diferente em cada visita, como sempre. 'frente' diz quantas são as da frente.
     'regua' => [
         'titulo' => 'Há mais casa para descobrir',
         'ligacao' => ['Passear pelo Monte', '#galeria'],
+        'frente' => 5,
         'fotos' => [
+            // a piscina, sempre à frente (versão 10)
+            ['src' => 'exterior/casa-piscina-relvado.jpg', 'alt' => 'A casa, a piscina e o relvado num dia de verão', 'pos' => '50% 22%'],
+            ['src' => 'exterior/piscina-chapeu-cao.jpg', 'alt' => 'A piscina, o chapéu-de-sol e um cão a passear na borda'],
+            ['src' => 'exterior/casa-tronco-oliveira.jpg', 'alt' => 'A casa e a piscina por entre a oliveira'],
+            ['src' => 'exterior/piscina-vista-do-alpendre.jpg', 'alt' => 'A piscina vista do alpendre, com o pinheiro ao fundo', 'pos' => '50% 40%'],
+            ['src' => 'exterior/piscina-noite.jpg', 'alt' => 'A piscina iluminada, à noite'],
             // dos anúncios (pasta «8.»)
             ['src' => 'interior/cozinha-sala.jpg', 'alt' => 'A cozinha com a ilha e a sala ao fundo, cheias de luz'],
             ['src' => 'interior/sala-sofa-tv.jpg', 'alt' => 'A zona de estar com a televisão'],
@@ -182,19 +192,16 @@ return [
             ['src' => 'interior/corredor-luz.jpg', 'alt' => 'O corredor com a luz do fim do dia'],
             ['src' => 'interior/cozinha-ilha.jpg', 'alt' => 'A ilha da cozinha e a porta para o pátio'],
             // do telemóvel do Diogo (pasta «8.»)
-            ['src' => 'exterior/casa-piscina-relvado.jpg', 'alt' => 'A casa, a piscina e o relvado num dia de verão', 'pos' => '50% 22%'],
             ['src' => 'exterior/casa-arvore-ceu-azul.jpg', 'alt' => 'A casa branca e azul sob o céu limpo, com uma árvore sem folhas à frente', 'pos' => '50% 34%'],
             ['src' => 'exterior/espreguicadeiras-pinheiros.jpg', 'alt' => 'Espreguiçadeiras e uma poltrona branca, com os pinheiros ao fundo'],
             ['src' => 'quartos/quarto-comoda-porta.jpg', 'alt' => 'Um quarto com cómoda e porta para o alpendre', 'pos' => '50% 68%'],
             ['src' => 'exterior/casa-relvado-pinheiros.jpg', 'alt' => 'A casa vista do relvado, ao lado dos pinheiros'],
-            ['src' => 'exterior/piscina-chapeu-cao.jpg', 'alt' => 'A piscina, o chapéu-de-sol e um cão a passear na borda'],
             ['src' => 'exterior/pateo-espreguicadeiras.jpg', 'alt' => 'Duas espreguiçadeiras no pátio, em frente às portas de vidro'],
             ['src' => 'exterior/alpendre-sofas-anoitecer.jpg', 'alt' => 'Os sofás do alpendre, com as luzes acesas ao anoitecer'],
             ['src' => 'interior/sala-caes-lareira.jpg', 'alt' => 'Dois cães deitados no tapete da sala, com a lareira acesa', 'pos' => '50% 95%'],
             ['src' => 'quinta/ovelhas-pinheiros-casa.jpg', 'alt' => 'Ovelhas à sombra dos pinheiros, com a casa ao fundo'],
             ['src' => 'exterior/arvore-em-flor-chamine.jpg', 'alt' => 'Uma árvore em flor junto à casa, com a chaminé ao fundo', 'pos' => '50% 60%'],
             ['src' => 'exterior/relvado-olival-fim-tarde.jpg', 'alt' => 'O relvado e o olival ao fim da tarde', 'pos' => '50% 35%'],
-            ['src' => 'exterior/piscina-vista-do-alpendre.jpg', 'alt' => 'A piscina vista do alpendre, com o pinheiro ao fundo', 'pos' => '50% 40%'],
             ['src' => 'exterior/alpendres-pinheiro.jpg', 'alt' => 'Os alpendres da casa, com a mesa de fora e o pinheiro', 'pos' => '50% 45%'],
             ['src' => 'exterior/garrafa-azeite.jpg', 'alt' => 'Uma garrafa de azeite gravada com o nome Monte Casa Branca', 'pos' => '50% 100%'],
             ['src' => 'exterior/casa-sebe-nuvens.jpg', 'alt' => 'A casa por trás da sebe, sob um céu de nuvens', 'pos' => '50% 80%'],
@@ -205,11 +212,9 @@ return [
             // das que cá estavam («completa com as que já tens previstas»)
             ['src' => 'interior/lareira-acesa.jpg', 'alt' => 'A lareira acesa, no inverno', 'pos' => '50% 56%'],
             ['src' => 'quartos/quarto-casal-comoda.jpg', 'alt' => 'Quarto de casal, com cómoda e cadeira de baloiço'],
-            ['src' => 'exterior/piscina-noite.jpg', 'alt' => 'A piscina iluminada, à noite'],
             ['src' => 'quinta/olival.jpg', 'alt' => 'O olival'],
             ['src' => 'interior/sala-mesa.jpg', 'alt' => 'A mesa de refeições na sala'],
             ['src' => 'quinta/cao-campo.jpg', 'alt' => 'Um cão à solta no campo'],
-            ['src' => 'exterior/casa-tronco-oliveira.jpg', 'alt' => 'A casa e a piscina por entre a oliveira'],
             ['src' => 'exterior/casa-lua.jpg', 'alt' => 'A casa sob a lua'],
         ],
     ],
@@ -471,7 +476,8 @@ return [
         // até às 18h»): a frase da saída passou a dizer-se como no painel das datas.
         ['A que horas podemos chegar?', 'A entrada é a partir das 16h, sem receção e sem pressa: o Diogo envia antes as indicações para entrarem sozinhos. A saída é até às 11h. Se ninguém entrar nesse dia, podem ficar até às {saida_tardia} e aproveitar o dia até ao fim.'],
         ['Qual é a estadia mínima?', 'Duas noites, quase todo o ano. De 18 de julho a 31 de agosto, sete noites, de sábado a sábado.'],
-        ['Os animais também podem vir?', 'Podem, são bem-vindos. Digam-nos só quem vem, para deixarmos tudo combinado.'],
+        // Diogo, 3/12/2026, depois de ver as versões anteriores desta resposta: «Opção c para os animais» (a de outubro).
+        ['Os animais também podem vir?', 'Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.'],
         ['Como podemos pedir as nossas datas?', 'Escolham as datas no calendário e falem connosco por WhatsApp ou email. O pedido só fica confirmado depois de falarem com o Diogo.'],
     ],
 

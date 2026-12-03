@@ -1,8 +1,9 @@
 # Notas do Diogo sobre a versão 9 (3/12/2026, de madrugada, no iPhone)
 
-**Estado: feitas na versão 10, em `main`, por publicar** (ficha em `docs/versoes/REGISTO.md`). Nada foi para o servidor: **a V9
-(`101bcf7`, etiqueta `novo-v9`) continua no ar em `novo.`** até ao «Lança». A nota 4 (a resposta dos animais) fica à espera da
-escolha dele; o texto não mudou.
+**Estado: feitas na versão 10** (ficha em `docs/versoes/REGISTO.md`). O rascunho foi-lhe mostrado na madrugada de 3/12; ele
+respondeu de manhã às três perguntas que ficaram: **«1. Opção c para os animais. 2. Sim também. 3. Lanca»** → a resposta C dos
+animais (nota 4), a piscina à frente também na fila do fecho (nota 1) e o «Lança». O envio e a verificação ficam escritos na
+ficha da V10.
 
 O Diogo viu a versão 9 no iPhone na noite de 2 para 3 de dezembro e mandou oito notas com oito capturas (riscos a vermelho).
 Não disse «regista só»: é para fazer.
@@ -11,8 +12,9 @@ Não disse «regista só»: é para fazer.
 `diogo-2a-` e `diogo-2b-ecopista-foto-repetida.jpg` · `diogo-3-hora-de-chegada-texto-coxo.jpg` · `diogo-4-animais.jpg` ·
 `diogo-5a-` e `diogo-5b-galeria-sem-menu.jpg` · `diogo-6-rodape-registo.jpg`.
 
-**Folhas para ele ver de relance** (na mesma pasta, feitas com a versão 10 por publicar): `1-o-que-mudou-telemovel.jpg` (as notas
-1, 2, 3, 5 e 6) · `2-o-ingles-no-telemovel.jpg` (a página inglesa, oito ecrãs).
+**Folhas para ele ver de relance** (na mesma pasta, feitas com o rascunho da versão 10, antes das respostas dele): `1-o-que-mudou-telemovel.jpg`
+(as notas 1, 2, 3, 5 e 6) · `2-o-ingles-no-telemovel.jpg` (a página inglesa, oito ecrãs). Mostram o rascunho: depois delas, a
+resposta dos animais passou à C e a piscina passou a abrir também a fila do fecho.
 
 ## 1. «Por fora»: a piscina à frente
 
@@ -25,8 +27,13 @@ Não disse «regista só»: é para fazer.
 - **Onde se mexe:** `site/conteudo.php` → `momentos` → «Por fora» → `'frente' => 7` (o número das que ficam à frente; a ordem
   delas é a da lista) · `site/inc/util.php` → `rolo()` (baralha o resto no servidor, em cada visita; a lista da fotografia aberta
   em grande segue a mesma ordem).
-- **Só em «Por fora».** A régua do fecho continua toda ao acaso (nota 8 de 15/11). Se ele quiser a piscina primeiro também aí, é
-  uma linha.
+- **E na fila do fecho também** («Há mais casa para descobrir»). No rascunho ficou só em «Por fora» e foi-lhe perguntado se a
+  regra valia para a fila do fecho; resposta (3/12, de manhã): **«Sim também»**. Das 36 fotografias da fila, vistas uma a uma, a
+  piscina vê-se em cinco, que passam a abrir sempre a fila, por esta ordem (do dia para a noite): a casa, a piscina e o relvado ·
+  a piscina com o chapéu-de-sol e o cão · a casa e a piscina por entre a oliveira · a piscina vista do alpendre · a piscina
+  iluminada, à noite. As outras 31 vêm depois, numa ordem diferente em cada visita, como sempre (`conteudo.php` → `'regua'` →
+  `'frente' => 5`; `partes/regua.php`; `inc/util.php` → `fila()` e `rolo()`: com `'frente'`, só as de trás se baralham). As
+  espreguiçadeiras junto à piscina, sem água à vista, ficaram com as outras.
 - **Decisão do Claude, dita ao Diogo:** quais são «as da piscina» foi visto por olho; a do alpendre com a piscina ao fundo conta.
 
 ## 2. Ecopista: uma fotografia repetida
@@ -46,12 +53,12 @@ Não disse «regista só»: é para fazer.
   A saída é até às 11h. **Se ninguém entrar nesse dia, podem ficar até às 18h e aproveitar o dia até ao fim.**»
 - **Onde:** `site/conteudo.php` → `perguntas` (vai também para os dados das perguntas que os motores de busca leem) e `site/llms.txt`.
 
-## 4. A resposta dos animais: versões anteriores, para ele escolher
+## 4. A resposta dos animais: versões anteriores e a escolha dele (a C)
 
 - **Palavras dele:** «Texto dos animais parece-me alterado de outros que já vimos e mais interessantes sobre esta resposta. Procura
   versões anteriores desta pergunta para vermos.»
-- **O texto não mudou na versão 10.** O que existiu, por ordem (procurado no repositório, no projeto do Lovable e no registo das
-  conversas; não há nenhuma versão mais rica do que estas):
+- **O que existiu, por ordem** (procurado no repositório, no projeto do Lovable e no registo das conversas; não há nenhuma
+  versão mais rica do que estas):
   1. **ChatGPT, 24/10** (`design/site`): «Podemos levar os nossos animais?» · «Os animais de companhia são bem-vindos. Falem com o
      Diogo antes da estadia para combinar os pormenores.»
   2. **ChatGPT, outra versão:** «Podemos levar animais de companhia?» · «Os animais de companhia são bem-vindos. Falem com o Diogo
@@ -65,7 +72,15 @@ Não disse «regista só»: é para fazer.
      traz desgaste acelerado à casa e ao exterior.»
 - **Uma hipótese nova, no tom do site, se nenhuma servir:** «Podem, e vão gostar: há campo para correr e sombra para a sesta.
   Digam-nos só quem vem, para deixarmos tudo combinado.»
-- **Por decidir por ele:** qual fica (o número, ou outra frase). A resposta inglesa segue a que ele escolher.
+- **Como lhe foram mostradas (só as respostas, em quatro letras):** A = a da V2 à V9 (n.º 5 da lista) · B = a da primeira versão
+  do site (n.º 4) · C = a do ChatGPT de outubro (n.º 1) · D = a hipótese nova.
+- **Decisão dele (3/12, de manhã): «Opção c para os animais».** Na versão 10: «Os animais também podem vir?» · «Os animais de
+  companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.» Em inglês: «Can we bring our pets?» ·
+  «Pets are welcome: the house is pet-friendly. Talk to Diogo before your stay to sort out the details.» As duas vão também nos
+  dados que os motores de busca e os assistentes leem (`FAQPage`).
+- **A pergunta ficou a que estava** («Os animais também podem vir?»): ele escolheu pela resposta, que foi o que viu. A pergunta que
+  vinha com a C era «Podemos levar os nossos animais?»; dito-lhe, para a trocar se preferir.
+- **Onde:** `site/conteudo.php` e `site/conteudo.en.php` → `perguntas`.
 
 ## 5. A galeria aberta em «Ver todas» perdia o menu
 

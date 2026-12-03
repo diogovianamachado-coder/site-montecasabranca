@@ -46,6 +46,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
       sobretituloGaleria: ((document.querySelector('#galeria .eyebrow') || {}).textContent || '').trim(),
       fila: Array.from(document.querySelectorAll('#fecho .rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/')),
       filaCopia: Array.from(document.querySelectorAll('#fecho .rolo-serie[aria-hidden] img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/')),
+      filaFrente: +((document.querySelector('#fecho [data-rolo]') || { getAttribute: () => 0 }).getAttribute('data-frente') || 0),
       filaGaleria: (() => { try { const g = JSON.parse(document.querySelector('#fecho [data-rolo]').getAttribute('data-galeria')); return (g.fotos || g).map(f => (f.src || '').split('/').slice(-2).join('/')); } catch (e) { return ['erro: ' + e.message]; } })(),
       porFora: (() => { const el = document.querySelector('#por-fora [data-rolo]'); return { frente: +(el.getAttribute('data-frente') || 0), fotos: Array.from(el.querySelectorAll('.rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/').replace('-m.', '.')) }; })(),
       rodape: Array.from(document.querySelectorAll('#contactos .rodape-linha')).map(e => ({ texto: e.textContent.trim().replace(/\s+/g, ' '), topo: Math.round(e.getBoundingClientRect().top + window.scrollY), registo: e.classList.contains('rodape-registo') })),
@@ -369,7 +370,16 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     }
     // Nota 8 do Diogo: as fotografias do fecho «a rolar random». Ordem diferente em cada visita, as mesmas fotografias, e avança sozinha.
     if (m.fila.length < 6) falhas.push(q + 'a fila do fecho tem poucas fotografias (' + m.fila.length + ')');
-    if (m.fila.join('|') === r.filaOutraVisita.join('|')) falhas.push(q + 'a fila do fecho veio na mesma ordem em duas visitas: tem de ser ao acaso');
+    if (m.fila.join('|') === r.filaOutraVisita.join('|')) falhas.push(q + 'a fila do fecho veio na mesma ordem em duas visitas: depois das da piscina tem de ser ao acaso');
+    // Versão 10 (Diogo, 3/12/2026, à pergunta se a piscina ia à frente também na faixa do fecho: «Sim também»): as primeiras
+    // (data-frente) são as mesmas, pela mesma ordem, nas duas visitas; só as outras mudam de ordem.
+    const ff = m.filaFrente;
+    if (!(ff >= 2) || !(ff < m.fila.length - 1)) falhas.push(q + 'a fila do fecho não diz quantas fotografias ficam sempre à frente (' + ff + ' de ' + m.fila.length + ')');
+    else {
+      if (m.fila.slice(0, ff).join('|') !== r.filaOutraVisita.slice(0, ff).join('|')) falhas.push(q + 'na fila do fecho as ' + ff + ' primeiras fotografias (as da piscina) não são as mesmas, pela mesma ordem, nas duas visitas');
+      if (m.fila.slice(ff).join('|') === r.filaOutraVisita.slice(ff).join('|')) falhas.push(q + 'na fila do fecho as fotografias a seguir às da piscina vieram pela mesma ordem nas duas visitas: têm de vir ao acaso');
+      if (!m.fila.slice(0, ff).some((x) => /piscina/.test(x))) falhas.push(q + 'as primeiras da fila do fecho não são as da piscina (' + m.fila.slice(0, ff).join(', ') + ')');
+    }
     if (m.fila.slice().sort().join('|') !== r.filaOutraVisita.slice().sort().join('|')) falhas.push(q + 'a fila do fecho não tem as mesmas fotografias nas duas visitas');
     if (m.fila.map((f) => f.replace('-m.', '.')).join('|') !== m.filaGaleria.join('|')) falhas.push(q + 'a ordem da fila do fecho não é a da lista da fotografia em grande (abriria outra fotografia)');
     // (versão 9: a segunda série só leva as primeiras fotografias, as que chegam a ver-se quando a volta acaba; têm de ser as mesmas, pela mesma ordem)

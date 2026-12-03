@@ -56,13 +56,18 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 - **O que mudou, nota a nota:**
   1. **«Manter sempre as fotos da piscina na frente. As restantes podem ser random e vêm depois».** Em «Por fora», as sete
      fotografias da piscina ficam sempre à frente, pela mesma ordem; as outras seis vêm depois, por ordem diferente em cada visita
-     (`conteudo.php` → «Por fora» → `'frente' => 7`). Só neste capítulo: a régua do fecho continua toda ao acaso.
+     (`conteudo.php` → «Por fora» → `'frente' => 7`). **E na fila do fecho também** (perguntado a 3/12; ele: «Sim também»): as
+     cinco em que se vê a piscina abrem sempre a fila, do dia para a noite, e as outras 31 vêm depois ao acaso
+     (`'regua' → 'frente' => 5`).
   2. **«Há repetição de foto … Usar a que tem mais dia e sombras e apagar a outra.»** Na ecopista havia duas fotografias da mesma
      trincheira; fica a que tem sol e sombras e a outra saiu do site (13 fotografias; a que saiu continua na galeria de origem).
   3. **«Texto é coxo. Podem ficar até às 18h».** «A que horas podemos chegar?» acaba agora: «A saída é até às 11h. Se ninguém
      entrar nesse dia, podem ficar até às 18h e aproveitar o dia até ao fim.»
-  4. **«Texto dos animais … Procura versões anteriores desta pergunta para vermos.»** O texto **não mudou**. As seis versões que
-     existiram (do ChatGPT, do Lovable, da V1 e a atual) e uma hipótese nova estão no documento das notas, para ele escolher.
+  4. **«Texto dos animais … Procura versões anteriores desta pergunta para vermos.»** Mostradas as versões que existiram (do
+     ChatGPT, do Lovable, da V1 e a da V9) e uma hipótese nova, ele escolheu: **«Opção c para os animais»** (a do ChatGPT, de
+     outubro). «Os animais também podem vir?» responde agora: «Os animais de companhia são bem-vindos. Falem com o Diogo antes da
+     estadia para combinar os pormenores.» (em inglês: «Pets are welcome: the house is pet-friendly. Talk to Diogo before your
+     stay to sort out the details.»). A pergunta ficou a que estava.
   5. **«A galeria perde o menu quando se pede para ver tudo. Deverá manter o menu. Sempre».** Com o álbum inteiro aberto («Ver
      todas as fotografias»), a barra de baixo (Menu · Contacto · Verificar disponibilidade) fica à vista, por cima; os quatro álbuns
      trocam-se ali mesmo; o menu e o painel das datas abrem por cima do álbum. A fotografia aberta em grande continua sem barra.
@@ -94,9 +99,11 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
   descrição em inglês de cada fotografia. A regra que proíbe andar de quadro em quadro no `site.js` passou a deixar um só sítio: o
   balanço de uma faixa nos segundos a seguir a largá-la.
 - **O que não se consegue ver daqui:** um iPhone a sério. A nota 8 só se prova no telemóvel do Diogo, depois do «Lança».
-- **Por dizer pelo Diogo:** a resposta dos animais (nota 4) · o que muda no inglês · se a piscina também vai à frente na régua do
-  fecho · os originais das frases do Airbnb que chegaram traduzidas, se os tiver (na página inglesa, nove das dez frases vão
-  marcadas «translated»; a do Vrbo de janeiro de 2024 vai com as palavras do próprio hóspede, em inglês).
+- **Respostas do Diogo ao rascunho (3/12, de manhã):** «1. Opção c para os animais. 2. Sim também. 3. Lanca» → a resposta C, a
+  piscina à frente também na fila do fecho, e o «Lança».
+- **Por dizer pelo Diogo:** o que muda no inglês (pelo PDF) · os originais das frases do Airbnb que chegaram traduzidas, se os
+  tiver (na página inglesa, nove das dez frases vão marcadas «translated»; a do Vrbo de janeiro de 2024 vai com as palavras do
+  próprio hóspede, em inglês) · se prefere a pergunta que vinha com a resposta C («Podemos levar os nossos animais?»).
 - **Capturas:** `docs/versoes/v10/` (a página portuguesa) e `docs/versoes/v10/en/` (a inglesa).
 - **Ordem da página:** a mesma da V9.
 
@@ -105,10 +112,10 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 | 1 Capa | A ligação «EN» no canto de cima (leva à página inglesa) | por dizer |
 | 2 A casa | Igual | por dizer |
 | 3 Os espaços | «Por fora»: as sete da piscina sempre à frente, as outras seis ao acaso em cada visita. As três faixas levam-se com o dedo sem arrasto e seguem com o balanço | por dizer |
-| 4 Fecho e régua | A régua leva-se com o dedo sem arrasto e segue com o balanço (a ordem continua ao acaso) | por dizer |
+| 4 Fecho e régua | As cinco da piscina abrem sempre a régua; as outras 31 continuam ao acaso. Leva-se com o dedo sem arrasto e segue com o balanço | por dizer |
 | 5 Montemor, N2 e onde estamos | Ecopista com 13 (saiu a fotografia repetida da trincheira) | por dizer |
 | 6 A galeria | Em «Ver todas as fotografias»: a barra de baixo à vista e os álbuns a trocarem-se lá dentro | por dizer |
-| 7 Antes de chegar | «A que horas podemos chegar?»: «… podem ficar até às 18h e aproveitar o dia até ao fim.» A resposta dos animais espera a escolha dele | por dizer |
+| 7 Antes de chegar | «A que horas podemos chegar?»: «… podem ficar até às 18h e aproveitar o dia até ao fim.» Animais: a resposta C, escolhida por ele («Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.») | por dizer |
 | 8 Quem já ficou | Igual | por dizer |
 | 9 Contactos e rodapé | O registo numa linha só dele; a ligação «English» (no ensaio, «Ensaio · versão 10 · 3/12/2026») | por dizer |
 | 10 Menu completo | A ligação «English» no fundo; abre por cima do álbum inteiro | por dizer |

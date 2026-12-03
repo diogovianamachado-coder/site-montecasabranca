@@ -111,7 +111,7 @@ return [
             ['Can we come in winter?', 'You can, and it is well worth it: there is air conditioning in every room and a fireplace in the library.'],
             ['What time can we arrive?', 'It is self check-in from 4 pm, with no reception and no rush: Diogo sends the instructions ahead so you can let yourselves in. Check-out is by 11 am. If no one is arriving that day, you can stay until {saida_tardia} and enjoy the day to the end.'],
             ['What is the minimum stay?', 'Two nights for most of the year. From 18 July to 31 August, seven nights, Saturday to Saturday.'],
-            ['Can we bring our pets?', 'Yes, the house is pet-friendly. Just tell us who is coming, so we can have everything ready.'],
+            ['Can we bring our pets?', 'Pets are welcome: the house is pet-friendly. Talk to Diogo before your stay to sort out the details.'],
             ['How do we book our dates?', 'Pick your dates on the calendar and get in touch by WhatsApp or email. You book direct with Diogo, your host, and a request is only confirmed once you have spoken to him.'],
         ],
 

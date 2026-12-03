@@ -237,18 +237,18 @@ function foto_caixa(array $f, bool $legenda = false, bool $lazy = true, bool $pe
  * Quem pede «reduzir movimento» ao aparelho fica com a velocidade calma de sempre, tenha a faixa as fotografias que tiver.
  * Versão 10 (Diogo, 3/12/2026, sobre a faixa de «Por fora»: «Manter sempre as fotos da piscina na frente. As restantes podem ser
  * random e vêm depois»): 'frente' => N deixa as primeiras N sempre à frente, pela ordem do conteudo.php, e baralha as outras em
- * cada visita (aqui, no servidor, como no 'acaso': a lista da fotografia em grande segue a mesma ordem).
+ * cada visita (aqui, no servidor, como no 'acaso': a lista da fotografia em grande segue a mesma ordem). Vale também para a faixa
+ * do fecho (ele, no mesmo dia: «Sim também»): com 'frente', o 'acaso' só baralha as que vêm depois.
  */
 function rolo(string $nome, array $fotos, array $op = []): string
 {
     $fotos = array_values($fotos);
-    if (!empty($op['acaso'])) shuffle($fotos);
     $frente = (int)($op['frente'] ?? 0);
-    if ($frente > 0 && $frente < count($fotos)) {
+    if ($frente > 0 && $frente < count($fotos)) {            // as da frente ficam; só as outras se baralham (mesmo com 'acaso')
         $resto = array_slice($fotos, $frente);
         shuffle($resto);
         $fotos = array_merge(array_slice($fotos, 0, $frente), $resto);
-    }
+    } elseif (!empty($op['acaso'])) shuffle($fotos);
     $tipo = in_array($op['tipo'] ?? 'seq', ['seq', 'fila', 'mini'], true) ? (string)($op['tipo'] ?? 'seq') : 'seq';
     $fila = $tipo !== 'seq';
     // Segundos que cada fotografia leva a passar numa faixa com poucas: [telemóvel, computador] (perto de 29 px por segundo no
@@ -327,10 +327,12 @@ function sequencia(string $nome, array $fotos, int $frente = 0): string
     return rolo($nome, $fotos, ['tipo' => 'seq', 'frente' => $frente]);
 }
 
-/** As fotografias mais pequenas do fecho da casa («as fotos em régua … a rolar random», nota 8 do Diogo) e da vila de Montemor: um rolo, com $op['acaso']. */
+/** As fotografias mais pequenas do fecho da casa («as fotos em régua … a rolar random», nota 8 do Diogo) e da vila de Montemor: um rolo,
+ * com $op['acaso']. Com $op['frente'] => N (versão 10: a piscina à frente também na faixa do fecho), as primeiras N ficam sempre à
+ * frente, por ordem, e só as outras se baralham. */
 function fila(string $nome, array $fotos, array $op = []): string
 {
-    return rolo($nome, $fotos, ['tipo' => 'fila', 'acaso' => !empty($op['acaso'])]);
+    return rolo($nome, $fotos, ['tipo' => 'fila', 'acaso' => !empty($op['acaso']), 'frente' => (int)($op['frente'] ?? 0)]);
 }
 
 /** A régua pequena de uma parte de apoio (a ecopista; versão 6): fotografias mais pequenas, repetidas na pista se forem poucas. */
