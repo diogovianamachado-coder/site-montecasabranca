@@ -1847,3 +1847,59 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   ligação de partilha do Google Maps · ligações da ecopista e da N2 · melhoria de `tempo_clima()` · cópia do FACTOS (secção 11)
   para a app · «sim» à passagem do GPT (v1.3, que passa a ter de dizer também «PT e EN») · portas #189–#192 e `SITE_CHAVE` ·
   repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
+
+- **3/12/2026 (09h17, hora de Lisboa) · «1. Opção c para os animais. 2. Sim também. 3. Lanca» · A VERSÃO 10 ESTÁ NO AR EM
+  `novo.montecasabranca.pt`, EM PORTUGUÊS E EM INGLÊS (`/en/`) (deploy n.º 36, commit `1ffdb52`, etiqueta `novo-v10`).**
+  Respostas do Diogo, de manhã, às três perguntas que o rascunho da versão 10 deixava: a resposta dos animais, a piscina na
+  régua do fecho e o envio («Lanca» = «Lança»).
+  **(1) Animais: a opção C** (a do ChatGPT de 24/10): «Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia
+  para combinar os pormenores.»; em inglês, «Pets are welcome: the house is pet-friendly. Talk to Diogo before your stay to sort
+  out the details.» (`conteudo.php` e `conteudo.en.php` → `perguntas`; vai também no `FAQPage`). **A pergunta ficou a que estava**
+  («Os animais também podem vir?»); a que vinha com a resposta C era «Podemos levar os nossos animais?»: dito ao Diogo, troca-se
+  se ele preferir.
+  **(2) A piscina à frente também na régua do fecho** («Sim também»): `conteudo.php` → `'regua' → 'frente' => 5`: as cinco em que
+  se vê a piscina abrem sempre a fila, do dia para a noite (`exterior/casa-piscina-relvado` · `piscina-chapeu-cao` ·
+  `casa-tronco-oliveira` · `piscina-vista-do-alpendre` · `piscina-noite`), e as outras 31 continuam ao acaso em cada visita.
+  `inc/util.php`: em `rolo()`, com `frente`, só as de trás se baralham, mesmo com `acaso`; `fila()` passa o `frente`;
+  `partes/regua.php`. Escolha minha, dita ao Diogo: quais são «as da piscina» na régua e a ordem delas.
+  **(3) Testes e documentos:** `conferir-fotos.php` confere o `frente` da régua; `captura-site.cjs` confere, em duas visitas, que
+  as da frente são as mesmas e as outras mudam de ordem; PDF «inglês ao lado do português» refeito (a resposta dos animais é a
+  linha 61); capturas `docs/versoes/v10/` e `v10/en/` refeitas. As duas folhas de `revisao-2026-12-03/` mostram o rascunho de
+  antes destas respostas.
+  **(4) O envio.** Bateria local verde → commit `1ffdb52` → «Capturas» n.º 96 verde à primeira (Chromium e WebKit) → **ensaio a
+  seco n.º 35** (run 47074197574), lido de ponta a ponta: versão 10 nova em «novo»; mudam de conteúdo 20 ficheiros (os 19 do
+  ensaio n.º 34 e `partes/regua.php`), entram `conteudo.en.php` e `en/index.php`, saem as duas fotografias da trincheira da
+  ecopista; 77 487 289 bytes, igual ao byte à pasta `site/` → **envio a sério n.º 36** (run 47074431096), às 09h17: lista do
+  rsync igual à do ensaio; `config.php` ficou como estava; HTTP 200 à primeira; previsão, conta (`fonte: site`) e médias do tempo
+  (à primeira tentativa) OK; `/en/` responde em inglês; `conteudo.en.php` não se serve (HTTP 403); `noindex` nas duas páginas,
+  `robots.txt` de bloqueio e «Ensaio · versão 10» confirmados; **etiqueta `novo-v10` criada pelo próprio deploy**.
+  **(5) «Verificar o site (só lê)», corrida n.º 9** (run 47074625431): página portuguesa HTTP 200 em 0,75 s (192 464 bytes),
+  «Ensaio · versão 10 · 03/12/2026»; página inglesa em 0,76 s (196 926 bytes), em inglês, as duas a apontarem uma para a outra
+  (`hreflang`); `noindex`, `robots.txt` de bloqueio e sem ligações para as plataformas nas duas; `conteudo.php` e
+  `conteudo.en.php` não se servem (403); a conta responde em inglês à página inglesa («Check-in from 4 pm», «Check-out by 11
+  am»); **as 312 fotografias da página respondem todas** (156, cada uma nos dois tamanhos); previsão, conta, calendário e médias
+  em cerca de 0,3 s cada; o arquivo do Open-Meteo, pedido do GitHub, em 0,8 s e 0,65 s (1 826 dias, sem valores em falta).
+  **(6) Registo.** Ficha da V10 «Publicada» com a verificação; a V9 esteve no ar de 2/12 a 3/12; `versoes.json` com o commit
+  completo (`1ffdb52741d511f943dac0ab73b6ad868ed2ec8c`) e a etiqueta; documento das notas atualizado. **A partir daqui qualquer
+  mudança em `site/` é a versão 11:** subir o número em `site/versao.json` e abrir a ficha `### V11 · …` (o deploy recusa a V10
+  com outro conteúdo); **um texto que mude muda nas duas línguas** (`conteudo.php` e `conteudo.en.php`) e refaz-se o PDF.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · **36 real**.
+  **Lições:** (a) um guião de edição que procura uma linha pelo texto pode encontrá-la duas vezes (a mesma fotografia está na
+  régua e num álbum, com outra indentação): ancorar com a quebra de linha e a indentação, e não deixar um guião a meio (a parte
+  que já correu deixa de bater à segunda); (b) um comando que começa por um `sleep` comprido seguido de outros é recusado pela
+  sessão: esperar com os guiões de espera (`esperar_capturas.py`, `esperar_wf.py`) ou com um ciclo `until`; (c) o GitHub avisa que
+  as ações em Node.js 20 estão descontinuadas (`actions/checkout@v4` corre forçado em Node.js 24): hoje não muda nada; na próxima
+  mexida nos workflows, passar para a versão do `checkout` que já corre em Node.js 24.
+  **Por dizer pelo Diogo:** o que achou da V10 no iPhone, parte a parte (coluna do REGISTO): se o dedo leva as faixas sem
+  arrasto, a piscina à frente em «Por fora» e na régua do fecho, o álbum inteiro com a barra, a ecopista sem a repetida, o
+  rodapé, a resposta dos animais e a página inglesa (`novo.montecasabranca.pt/en/`) · o que muda no inglês (pelo PDF, pelo
+  número da linha) · se prefere a pergunta «Podemos levar os nossos animais?» · os originais em inglês das frases do Airbnb, se
+  os tiver. **Para depois, quando ele quiser:** as fotografias do Instagram para a régua · `V1` e `Interior` dos anúncios.
+  **Em aberto, de antes:** se as datas ficam ao meio no iPhone (V8) · se as frases de «Quem já ficou» deixam de esperar com o
+  rato · as sete do Zenfolio de Montemor e as oito de A Quinta que ainda faltam · alta resolução do Rodrigo · versão de 2 400 px ·
+  `creditos.md` · a ideia do menu (nota 6a) · ligação de partilha do Google Maps · ligações da ecopista e da N2 · melhoria de
+  `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3, com «PT e EN») · portas #189–#192 e
+  `SITE_CHAVE` (a página inglesa pede `lingua=en`) · repositório público · S31–S33 · as doze notas do GPT.
+  **Próxima sugestão: S37.**

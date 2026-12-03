@@ -2,8 +2,9 @@
 
 **Estado: feitas na versão 10** (ficha em `docs/versoes/REGISTO.md`). O rascunho foi-lhe mostrado na madrugada de 3/12; ele
 respondeu de manhã às três perguntas que ficaram: **«1. Opção c para os animais. 2. Sim também. 3. Lanca»** → a resposta C dos
-animais (nota 4), a piscina à frente também na fila do fecho (nota 1) e o «Lança». O envio e a verificação ficam escritos na
-ficha da V10.
+animais (nota 4), a piscina à frente também na fila do fecho (nota 1) e o «Lança». **A versão 10 foi publicada em
+`novo.montecasabranca.pt` a 3/12/2026, às 09h17** (deploy n.º 36, commit `1ffdb52`, etiqueta `novo-v10`); o envio e a verificação
+estão escritos na ficha da V10. Falta o que ele achar no iPhone.
 
 O Diogo viu a versão 9 no iPhone na noite de 2 para 3 de dezembro e mandou oito notas com oito capturas (riscos a vermelho).
 Não disse «regista só»: é para fazer.
@@ -66,7 +67,7 @@ resposta dos animais passou à C e a piscina passou a abrir também a fila do fe
   3. **ChatGPT, retoma-v2 (17/10):** «Os animais de companhia também são bem-vindos; combinem os pormenores com o Diogo.»
   4. **Demo r3 (25/10), Lovable (todas as versões) e site V1 (7/11):** «Podemos levar animais de companhia?» · «Sim, os animais de
      companhia são bem-vindos. Falem connosco para combinar os detalhes.»
-  5. **V2 a V9 (desde 15/11), a que está no ar:** «Os animais também podem vir?» · «Podem, são bem-vindos. Digam-nos só quem vem,
+  5. **V2 a V9 (de 15/11 a 3/12), a que estava no ar quando ele escreveu a nota:** «Os animais também podem vir?» · «Podem, são bem-vindos. Digam-nos só quem vem,
      para deixarmos tudo combinado.»
   6. **O brief dele de 16/10** (não é texto do site): «A casa recebe os animais de companhia dos hóspedes, mesmo sabendo que isso
      traz desgaste acelerado à casa e ao exterior.»
@@ -148,5 +149,5 @@ resposta dos animais passou à C e a piscina passou a abrir também a fila do fe
   - a velocidade sozinha não mudou (ele disse que está bem).
 - **Onde:** `site/assets/js/site.js`, bloco «Rolos» (`comecar`, `mover`, `acabar`, `lancar`, `porNaMao`, `devolver`).
 - **O que não se consegue ver daqui:** um iPhone a sério. Os testes confirmam, no motor do Chrome e no do Safari, que a faixa vai
-  colada ao dedo mesmo com o polegar a fugir, que cada movimento é prevenido e que segue com o balanço. A prova é o telemóvel dele
-  depois do «Lança».
+  colada ao dedo mesmo com o polegar a fugir, que cada movimento é prevenido e que segue com o balanço. A prova é o telemóvel dele,
+  agora que a versão 10 está no ar.

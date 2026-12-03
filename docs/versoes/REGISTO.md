@@ -46,10 +46,23 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V10 · 3/12/2026 · as oito notas do Diogo sobre a versão 9 e o site em inglês
 
-- **Por publicar.** Está em `main` (commit `6f0dfe1`) e espera o «Lança» do Diogo; a que está no ar em `novo.` é a V9. Testes do
-  GitHub («Capturas» n.º 94) verdes no Chromium e no WebKit, à segunda tentativa (na primeira a máquina do GitHub não conseguiu
-  instalar os browsers e os testes nem correram). Ensaio a seco do deploy n.º 34 lido: mudam de conteúdo 19 ficheiros, entram
-  `conteudo.en.php` e `en/index.php`, saem as duas fotografias da trincheira da ecopista; 77 486 075 bytes; nada foi enviado.
+- **Publicada:** 3/12/2026, às 09h17 (hora de Lisboa), com o «Lança» do Diogo dessa manhã: deploy do site n.º 36 (o n.º 35 foi o
+  ensaio a seco), commit `1ffdb52`, **etiqueta `novo-v10`**. É a que está no ar em `novo.`, em português
+  (`novo.montecasabranca.pt`) e em inglês (`novo.montecasabranca.pt/en/`). Face à V9 mudaram de conteúdo 20 ficheiros
+  (`.htaccess`, `conteudo.php`, `index.php`, `llms.txt`, `sitemap.xml`, `versao.json`, `api/prereserva.php`, `api/tarifa.php`,
+  `assets/css/site.css`, `assets/js/site.js`, `inc/tarifas.php`, `inc/util.php` e oito partes: `avaliacoes`, `contactos`, `dock`,
+  `galeria`, `inicio`, `momentos`, `nacional2`, `regua`), entraram `conteudo.en.php` e a pasta `en/` com o `index.php`, e saíram
+  as duas fotografias da trincheira da ecopista; 77 487 289 bytes; a lista do envio foi igual à do ensaio. Testes «Capturas»
+  n.º 96 (`1ffdb52`) verdes no Chromium e no WebKit. (Antes das respostas dele: commit `6f0dfe1`, «Capturas» n.º 94, verde à
+  segunda tentativa, porque na primeira a máquina do GitHub não conseguiu instalar os browsers e os testes nem correram, e
+  ensaio a seco n.º 34.)
+- **Verificação depois do envio:** a página responde (HTTP 200 à primeira) e mostra «Ensaio · versão 10 · 03/12/2026»; continua
+  fora dos motores de busca, nas duas línguas (`noindex` e `robots.txt` de bloqueio); o `config.php` do servidor ficou como
+  estava; a página inglesa responde em inglês e o ficheiro das palavras inglesas não se serve (HTTP 403). «Verificar o site (só
+  lê)», corrida n.º 9: a página portuguesa em 0,75 s (192 464 bytes) e a inglesa em 0,76 s (196 926 bytes), cada uma a apontar
+  para a outra, sem ligações para as plataformas; **as 312 fotografias da página existem no servidor** (156, cada uma nos dois
+  tamanhos); a conta responde em inglês à página inglesa («Check-in from 4 pm»); previsão, conta, calendário e médias do tempo
+  em cerca de 0,3 s cada; o arquivo do Open-Meteo responde (1 826 dias, sem valores em falta).
 - **De onde vem:** na noite de 2 para 3/12, com a V9 no iPhone, o Diogo mandou oito notas e oito capturas
   (`docs/integracao-app/revisao-2026-12-03/`). Registo completo, nota a nota, com as palavras dele e o que mudou:
   `docs/integracao-app/2026-12-03_notas_do_diogo_v9.md`.
@@ -86,8 +99,8 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
      largava); a faixa vai colada ao dedo; largada, segue com o balanço do gesto, como a rolagem do próprio telemóvel, e volta à
      sua velocidade. A velocidade sozinha não mudou.
 - **Onde está:** `conteudo.php` e `conteudo.en.php` (novo) · `en/index.php` (novo) · `index.php` · `inc/util.php` (as funções das
-  línguas; `rolo()` com `frente`) · `inc/tarifas.php` · `api/tarifa.php`, `api/prereserva.php` · `partes/` (`inicio`, `momentos`,
-  `nacional2`, `avaliacoes`, `galeria`, `contactos`, `dock`) · `assets/js/site.js` («Rolos», «Álbuns», os textos do painel por
+  línguas; `rolo()` e `fila()` com `frente`) · `inc/tarifas.php` · `api/tarifa.php`, `api/prereserva.php` · `partes/` (`inicio`,
+  `momentos`, `regua`, `nacional2`, `avaliacoes`, `galeria`, `contactos`, `dock`) · `assets/js/site.js` («Rolos», «Álbuns», os textos do painel por
   língua) · `assets/css/site.css` (a ligação da língua, o álbum inteiro com a barra, o rodapé, as aspas inglesas das frases dos
   hóspedes na página inglesa) · `.htaccess`, `sitemap.xml`,
   `llms.txt` · saiu `fotos/montemor/ecopista-trincheira.jpg` (e a variante de telemóvel).
@@ -98,10 +111,12 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
   nomes por traduzir, a conta e o pedido em inglês, as ligações entre as duas línguas); o `conferir-fotos.php` passou a exigir a
   descrição em inglês de cada fotografia. A regra que proíbe andar de quadro em quadro no `site.js` passou a deixar um só sítio: o
   balanço de uma faixa nos segundos a seguir a largá-la.
-- **O que não se consegue ver daqui:** um iPhone a sério. A nota 8 só se prova no telemóvel do Diogo, depois do «Lança».
+- **O que não se consegue ver daqui:** um iPhone a sério. A nota 8 (levar as faixas com o dedo) só se prova no telemóvel do
+  Diogo, agora que a versão está no ar.
 - **Respostas do Diogo ao rascunho (3/12, de manhã):** «1. Opção c para os animais. 2. Sim também. 3. Lanca» → a resposta C, a
-  piscina à frente também na fila do fecho, e o «Lança».
-- **Por dizer pelo Diogo:** o que muda no inglês (pelo PDF) · os originais das frases do Airbnb que chegaram traduzidas, se os
+  piscina à frente também na fila do fecho, e o «Lança» (feito na mesma manhã, às 09h17).
+- **Por dizer pelo Diogo:** o que achou no iPhone, parte a parte (o dedo nas faixas, a piscina à frente em «Por fora» e na fila do
+  fecho, o álbum inteiro com a barra, a página inglesa) · o que muda no inglês (pelo PDF) · os originais das frases do Airbnb que chegaram traduzidas, se os
   tiver (na página inglesa, nove das dez frases vão marcadas «translated»; a do Vrbo de janeiro de 2024 vai com as palavras do
   próprio hóspede, em inglês) · se prefere a pergunta que vinha com a resposta C («Podemos levar os nossos animais?»).
 - **Capturas:** `docs/versoes/v10/` (a página portuguesa) e `docs/versoes/v10/en/` (a inglesa).
@@ -126,7 +141,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 ### V9 · 2/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
 
 - **Publicada:** 2/12/2026, às 10h15 (hora de Lisboa), com o «Lança» do Diogo desse dia: deploy do site n.º 33 (o n.º 32 foi o
-  ensaio a seco), commit `101bcf7`, **etiqueta `novo-v9`**. É a que está no ar em `novo.`. Face à V8 mudaram 6 ficheiros
+  ensaio a seco), commit `101bcf7`, **etiqueta `novo-v9`**. Esteve no ar em `novo.` de 2/12 a 3/12/2026. Face à V8 mudaram 6 ficheiros
   (`conteudo.php`, `versao.json`, `assets/css/site.css`, `assets/js/site.js`, `inc/util.php`, `partes/nacional2.php`), entraram
   126 (as 63 fotografias novas, cada uma com a variante de telemóvel; pasta nova `fotos/evora/`) e não saiu nenhum; a lista do
   envio foi igual à do ensaio. Testes «Capturas» n.º 91 (`e899962`, a versão com os acertos de 2/12) e n.º 92 (`101bcf7`, só o
