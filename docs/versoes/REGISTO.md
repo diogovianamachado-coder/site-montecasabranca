@@ -46,7 +46,10 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V10 · 3/12/2026 · as oito notas do Diogo sobre a versão 9 e o site em inglês
 
-- **Por publicar.** Está em `main` e espera o «Lança» do Diogo; a que está no ar em `novo.` é a V9.
+- **Por publicar.** Está em `main` (commit `6f0dfe1`) e espera o «Lança» do Diogo; a que está no ar em `novo.` é a V9. Testes do
+  GitHub («Capturas» n.º 94) verdes no Chromium e no WebKit, à segunda tentativa (na primeira a máquina do GitHub não conseguiu
+  instalar os browsers e os testes nem correram). Ensaio a seco do deploy n.º 34 lido: mudam de conteúdo 19 ficheiros, entram
+  `conteudo.en.php` e `en/index.php`, saem as duas fotografias da trincheira da ecopista; 77 486 075 bytes; nada foi enviado.
 - **De onde vem:** na noite de 2 para 3/12, com a V9 no iPhone, o Diogo mandou oito notas e oito capturas
   (`docs/integracao-app/revisao-2026-12-03/`). Registo completo, nota a nota, com as palavras dele e o que mudou:
   `docs/integracao-app/2026-12-03_notas_do_diogo_v9.md`.

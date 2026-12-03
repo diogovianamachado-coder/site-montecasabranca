@@ -1720,3 +1720,130 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   `creditos.md` · a ideia do menu (nota 6a) · ligação de partilha do Google Maps · ligações da ecopista e da N2 · originais das
   quatro frases traduzidas · melhoria de `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3) ·
   portas #189–#192 e `SITE_CHAVE` · EN · repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
+
+- **3/12/2026 · O DIOGO VIU A V9 NO IPHONE: OITO NOTAS · VERSÃO 10 EM `main`, POR PUBLICAR (espera o «Lança») · O SITE EM INGLÊS (`/en/`).**
+  Na noite de 2 para 3/12 o Diogo mandou oito notas com oito capturas (sem «regista só»: é para fazer). Registo nota a nota, com as
+  palavras dele: **`docs/integracao-app/2026-12-03_notas_do_diogo_v9.md`**; capturas em `docs/integracao-app/revisao-2026-12-03/`;
+  ficha `### V10` em `docs/versoes/REGISTO.md`. **As oito, e o que ficou:**
+  **(1)** «Manter sempre as fotos da piscina na frente. As restantes podem ser random e vêm depois» → em «Por fora», as sete da
+  piscina sempre à frente, pela mesma ordem, e as outras seis baralhadas no servidor em cada visita: `conteudo.php` → «Por fora» →
+  `'frente' => 7`; `inc/util.php` → `rolo()` (`$op['frente']`, atributo `data-frente` para os testes); `partes/momentos.php` conta o
+  `frente` já sem a fotografia grande. Só «Por fora»: a régua do fecho continua toda ao acaso (perguntado ao Diogo).
+  **(2)** «Há repetição de foto … Usar a que tem mais dia e sombras e apagar a outra» → na ecopista saiu
+  `montemor/ecopista-trincheira.jpg` (apagada de `site/fotos/`, com a `-m`); fica a `ecopista-trincheira-sol.jpg`; 13 fotografias;
+  a regra saiu de `demo/ferramentas/fotos/site-albuns.tsv` (comentário); na galeria de origem continua.
+  **(3)** «Texto é coxo. Podem ficar até às 18h» → «… A saída é até às 11h. Se ninguém entrar nesse dia, podem ficar até às 18h e
+  aproveitar o dia até ao fim.» (`conteudo.php` → `perguntas`; `llms.txt`).
+  **(4)** «Texto dos animais … Procura versões anteriores desta pergunta para vermos» → **o texto não mudou**; as seis versões
+  que existiram (ChatGPT 24/10 e 17/10, demo r3, Lovable, V1, e a atual desde a V2) e uma hipótese nova («Podem, e vão gostar: há
+  campo para correr e sombra para a sesta. Digam-nos só quem vem, para deixarmos tudo combinado.») estão no documento das notas e
+  foram ditas ao Diogo; **espera a escolha dele** (a resposta inglesa segue a que ele escolher).
+  **(5)** «A galeria perde o menu quando se pede para ver tudo. Deverá manter o menu. Sempre» → com o álbum inteiro aberto a barra de
+  baixo fica à vista e por cima (`<html class="com-album">` posto pelo `aoMudarCamadas()`; `.com-album .dock` a 56; `.menu-ecra` e
+  `.painel-fundo` a 57; a fotografia em grande a 60), os álbuns trocam-se lá dentro (`#album-ecra-separadores`, cópias dos botões da
+  galeria feitas pelo `albuns()`), o menu e o painel abrem por cima, e uma ligação interna fecha o álbum. Lido das duas maneiras
+  («menu» = a barra; e os álbuns). A fotografia aberta em grande continua sem barra (dito ao Diogo).
+  **(6)** «Primeira linha não deve ser tudo de seguida. Registo vem para linha à parte. O resto mantém» → `contactos.rodape` =
+  «Monte Casa Branca · Montemor-o-Novo · Alentejo» e `contactos.rodape_registo` = «Registo {registo}» (segunda linha,
+  `.rodape-registo`).
+  **(7)** «Cria a versão em inglês para análise. Atenção a traduções de Monte Casa Branca etc. Manter o espírito próximo e fluido …
+  introduzir expressões próprias inglesas para ser capturado em LLM onde a busca é em inglês» → **o site em inglês, em `/en/`** (ver
+  abaixo).
+  **(8)** «A velocidade das fotos está ok quando não mexemos. Quando tocamos com o dedo para andar para o lado, parece que tem
+  arrasto e não é tão rápido» → os gestos das faixas refeitos (ver abaixo). A velocidade sozinha não mudou.
+  **O INGLÊS (como está feito, para não se desfazer):** português na raiz, inglês em `/en/` (`site/en/index.php`: define
+  `MCB_LINGUA = 'en'` e chama o `index.php`). `inc/util.php`: `mcb_lingua()` · `mcb_base()` ('' ou '../', à frente das fotografias, dos
+  ficheiros e das portas) · `mcb_conteudo($lingua)` e `mcb_factos($lingua)` (juntam `conteudo.en.php` por cima do `conteudo.php`:
+  `'textos'` pelas mesmas chaves, `'momentos'` pelo id, `'albuns'` pelo nome português, `'fotos'` = descrição por ficheiro,
+  `'factos'`) · `mcb_ingles()` **devolve o array do inglês, não um sim/não** (para «a página é inglesa?» usa-se `mcb_lingua() ===
+  'en'`) · `u('chave')` para os rótulos (`conteudo → 'ui'`). **A estrutura e as fotografias só existem no `conteudo.php`:** uma
+  fotografia nova fica nas duas línguas e falta só a descrição inglesa (o `conferir-fotos.php` falha e diz qual); um texto que mude
+  em português tem de mudar também no `conteudo.en.php`. O `site.js` recebe os textos, a língua e a base num `<script id="textos">`
+  (`conteudo → 'js'`: meses, formato das datas «14 May 2027», dos euros «€1,170», o pedido, o tempo) e pede as portas com
+  `lingua=en`; `inc/tarifas.php` (`TEXTOS`, `Tarifas::lingua()`), `api/tarifa.php` e `api/prereserva.php` (`$T`) respondem nas duas
+  línguas. Cabeça: `lang`, canónico por língua, `hreflang` pt-PT / en / x-default (→ `/en/`), `og:locale`, JSON-LD com `inLanguage`;
+  `sitemap.xml` com as duas; `llms.txt` com um bloco `## English`; o `.htaccess` nega também `conteudo.en.php`. Ligações de língua:
+  «EN»/«PT» no canto de cima da capa, no fundo do menu e no rodapé (`a.lingua`). **Como foi escrito:** inglês britânico, sem
+  tradução à letra; os nomes não se traduzem (Monte Casa Branca, Montemor-o-Novo, Alentejo, Évora, Ecopista do Montado; «the
+  Monte», «the N2»; só Lisboa → Lisbon); capa «A whole house · The Alentejo on your doorstep», cartaz «Outside · No rush · Inside»,
+  galeria «Walk around the Monte»; expressões de procura onde cabem («a whole house», «private pool», «sleeps 8», «holiday home»,
+  «pet-friendly», «self check-in», «book direct», «1 hour from Lisbon»). As frases de «Quem já ficou» vão marcadas «translated»
+  (nove das dez), menos a do Vrbo de janeiro de 2024, que vai com as palavras do hóspede (o original estava transcrito no registo
+  da conversa de 15/11); as aspas das frases são da folha de estilos: « » na portuguesa, “ ” na inglesa (`html[lang="en"] .citacao
+  blockquote`). **Para a análise do Diogo:** duas folhas em `docs/integracao-app/revisao-2026-12-03/`
+  (`1-o-que-mudou-telemovel.jpg`, `2-o-ingles-no-telemovel.jpg`; fazem-se com `folhas.cjs` e `folhas.py` da pasta de trabalho) e
+  `docs/conteudos/2026-12-03_ingles_ao_lado_do_portugues.pdf` (15 páginas, 313 linhas
+  numeradas: todos os textos lado a lado, com as expressões de procura a negrito, e em anexo as 156 descrições das fotografias;
+  gera-se com `php demo/ferramentas/site/ingles_lado_a_lado.php > folha.html` e `node demo/ferramentas/site/ingles_pdf.cjs
+  folha.html saída.pdf`; **refazer sempre que um texto mude**) e as capturas `docs/versoes/v10/en/`. Nos dados para os motores de
+  busca da página portuguesa entraram «Animais de companhia bem-vindos» e «Entrada autónoma, sem receção» (factos ✓; a inglesa já
+  os tinha). **Nota para as portas da app (#190–#192):** a página inglesa pede `lingua=en`; a porta da tarifa tem de aceitar a
+  língua, ou o site traduz as regras e os avisos que ela devolver.
+  **OS GESTOS DAS FAIXAS (nota 8; `site.js`, bloco «Rolos»).** Causas no iPhone: (a) o dedo era seguido por acontecimentos de
+  ponteiro com `touch-action: pan-y`; quando o polegar foge para cima ou para baixo o Safari toma o gesto por rolagem e manda
+  `pointercancel`: a faixa largava-se a meio; (b) o balanço era curto (velocidade dos dois últimos instantes, perdida em cerca de
+  0,25 s, com `setInterval`). **Agora:** o dedo trata-se por **acontecimentos de toque** (`touchstart` passivo; `touchmove` não
+  passivo no `.rolo`): decide-se aos 6 px; mais para o lado do que para cima ou para baixo (45 graus, a regra dos carrosséis) →
+  `'leva'` e cada `touchmove` leva `preventDefault()`; senão `'pagina'` e não se toca em nada. O rato e a caneta continuam por
+  ponteiro (`comToques = 'ontouchstart' in window`; os ponteiros do tipo «touch» ignoram-se quando há toques). Enquanto a faixa
+  está **«na mão»** (segura, levada ou a deslizar) a animação é cancelada e a posição escreve-se na pista em píxeis
+  (`porNaMao()`/`escrever()`); `devolver()` repõe a animação no sítio exato (`a.play(); a.currentTime = …`). O balanço (`lancar()`):
+  velocidade média dos últimos 100 ms, aproximação exponencial à velocidade natural com `TAU = 500` ms (a da rolagem do iPhone),
+  `VMAX = 6` px/ms, de quadro em quadro (`proximoQuadro` = `requestAnimationFrame`). **É o único sítio do `site.js` com
+  `requestAnimationFrame`:** a regra da bateria tira a linha `var proximoQuadro = …` e continua a proibir a palavra no resto. Um
+  toque que pára a faixa a deslizar não abre a fotografia (`r.cortou`).
+  **Testes novos ou mudados:** `captura-site.cjs` (ordem de «Por fora» em três visitas; rodapé; álbum inteiro com a barra, os
+  álbuns e o menu por cima; dedos a sério: para o lado com o polegar a fugir 60 px, em diagonal para cima, a meio do balanço; rato:
+  depois de largar volta à velocidade) · `geometria.cjs` (o «dedo» fabricado passa a ser de toques: acontecimentos simples com
+  `touches`/`changedTouches`; 180 px colada ao dedo, 10 de 10 movimentos prevenidos, balanço ≥ 60 px em 0,3 s, para baixo nenhum
+  prevenido; no computador o mesmo com o rato; **depois de largar lê a posição de quadro em quadro durante 4,8 s**: a faixa nunca
+  pode andar para trás nem dar um salto quando a animação volta a mandar, `recuo ≥ −2` e `salto ≤ 10` px) · **`ingles.cjs`** (novo,
+  nos motores de `MOTORES`: `/en/` sem erros nem ficheiros em falta, sem português à vista, nomes por traduzir, conta, tempo e
+  pedido em inglês, JSON-LD, ligações entre línguas, aspas de cada língua, onze larguras) · `conferir-fotos.php` (o `frente`; a
+  descrição inglesa de cada fotografia; textos compridos iguais nas duas línguas)
+  · `testar-site.sh` (a regra do balanço; «podem ficar até às 18h»; o registo em linha própria; `/en/` com e sem ensaio; a conta
+  em inglês) · `versao/fotografar.sh` e `.cjs` (fotografam também `/en/` para `v<N>/en/` e o álbum inteiro) · `deploy-site.yml` e
+  `verificar-site.yml` (conferem `/en/` e que `conteudo.en.php` não se serve).
+  **O que não se consegue ver daqui:** um iPhone a sério; a nota 8 só se prova no telemóvel do Diogo depois do «Lança».
+  **No GitHub:** commit `6f0dfe1` (a versão 10). «Capturas» n.º 94 **verde à segunda tentativa** (Chromium e WebKit): na primeira,
+  a instalação dos browsers ficou presa 28 minutos (o `apt` da máquina do GitHub pendurado numa ligação a `archive.ubuntu.com`) e o
+  passo foi cortado pelo limite, sem os testes correrem; relançada (`gh api -X POST …/actions/runs/<id>/rerun-failed-jobs`),
+  instalou em 50 s e os testes passaram em 13 minutos. No WebKit: a faixa colada ao dedo (180 px), 10 de 10 movimentos prevenidos,
+  balanço de 268 px, **nenhum recuo nem salto em 297 quadros** ao devolver a faixa à animação; a página inglesa sem falhas.
+  **Ensaio a seco do deploy n.º 34** (run 47021924675, `6f0dfe1`), lido de ponta a ponta: versão 10 nova em «novo»; `<fcst` em 19
+  ficheiros (`.htaccess`, `conteudo.php`, `index.php`, `llms.txt`, `sitemap.xml`, `versao.json`, `api/prereserva.php`,
+  `api/tarifa.php`, `assets/css/site.css`, `assets/js/site.js`, `inc/tarifas.php`, `inc/util.php` e sete partes: `avaliacoes`,
+  `contactos`, `dock`, `galeria`, `inicio`, `momentos`, `nacional2`); entram `conteudo.en.php` e `en/index.php`; saem as duas
+  fotografias da trincheira da ecopista; 77 486 075 bytes, igual ao byte à pasta `site/` (355 ficheiros); nada enviado. **O envio a
+  sério (será o n.º 35) espera o «Lança».** O commit que junta este parágrafo só mexe no registo, na memória e no `capturas.yml`:
+  `site/` fica igual ao do ensaio n.º 34. **`capturas.yml`, a instalação dos browsers com limites novos:** cada ligação do `apt` com
+  25 s e quatro tentativas, só por IPv4 (`/etc/apt/apt.conf.d/99-limites-do-site`); primeira tentativa 6 minutos, a segunda 9, já
+  com o espelho principal do Ubuntu escrito em `/etc/apt/apt-mirrors.txt` (é daí que a máquina do GitHub lê os espelhos; a troca
+  antiga, no `ubuntu.sources`, não mudava nada); o passo falha aos 17 minutos (eram 28) e relança-se a corrida.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34 ensaio.
+  **No dia do «Lança»:** acertar a data da versão 10 se já não for 3/12 (`site/versao.json`, o título da ficha `### V10 · …`,
+  `versoes.json`, e refazer as capturas do rodapé em `docs/versoes/v10/` e `v10/en/`) · «Capturas» verde do commit que estiver em
+  `main` · envio a sério para `novo.` · ler o registo · «Verificar o site (só lê)» (confere também `/en/`) · escrever na ficha e em
+  `versoes.json` a data, o n.º do deploy, o commit completo e a etiqueta `novo-v10` (a V9 passa a «esteve no ar de 2/12 a …») ·
+  pedir ao Diogo o iPhone: o dedo nas faixas, a piscina à frente, o álbum com a barra, e a página `novo.montecasabranca.pt/en/`.
+  **Lições:** (a) antes de dar um teste novo por certo, correr o guião isolado contra o servidor local (a bateria inteira leva um
+  quarto de hora e falhou primeiro numa verificação mal escrita: o `hreflang` sai do `SITE_URL` do `config.php`, não do cabeçalho
+  `Host`); (b) os originais das avaliações que o Diogo enviou em capturas a 15/11 estão transcritos no registo da conversa
+  (`.jsonl` da sessão): procura-se lá antes de lhe pedir outra vez; (c) num cenário com dedos a sério, a posição lê-se com o dedo
+  ainda no ecrã (depois de largar a faixa desliza) e espera-se o fim do balanço (3,5 s) antes do passo seguinte; (d) achado de
+  passagem: o projeto do Lovable tem uma edição de 1/11, 20h51 UTC («Adicionou régua de fotos e álbuns», `c3702ee`), que não estava
+  registada; não foi usada; (e) os campos de data do browser escrevem-se na língua do próprio browser, não na da página: nas
+  capturas saíam à americana («01/15/2027»); o `versao/fotografar.cjs` passa a lançar o Chromium com `--lang=pt-PT` ou `en-GB`
+  (num telemóvel a sério seguem a região do aparelho); (f) as aspas das frases estavam na folha de estilos (`content`), não no
+  texto: uma procura por ««» no PHP e no JavaScript não as encontra; (g) quando o «Capturas» falha na instalação dos browsers, não
+  é do site: lê-se o registo do passo (`gh api repos/…/actions/jobs/<id>/logs`) e relança-se.
+  **Por dizer pelo Diogo:** «Lança» da V10 · a resposta dos animais (nota 4) · o que muda no inglês (pelo PDF) · se a piscina vai
+  à frente também na régua do fecho · os originais em inglês das frases do Airbnb, se os tiver. **Para depois, quando ele
+  quiser:** as fotografias do Instagram para a régua · `V1` e `Interior` dos anúncios. **Em aberto, de antes:** se as datas ficam
+  ao meio no iPhone (V8) · se as frases de «Quem já ficou» deixam de esperar com o rato · as sete do Zenfolio de Montemor e as oito
+  de A Quinta que ainda faltam · alta resolução do Rodrigo · versão de 2 400 px · `creditos.md` · a ideia do menu (nota 6a) ·
+  ligação de partilha do Google Maps · ligações da ecopista e da N2 · melhoria de `tempo_clima()` · cópia do FACTOS (secção 11)
+  para a app · «sim» à passagem do GPT (v1.3, que passa a ter de dizer também «PT e EN») · portas #189–#192 e `SITE_CHAVE` ·
+  repositório público · S31–S33 · as doze notas do GPT. **Próxima sugestão: S37.**
