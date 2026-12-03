@@ -8,12 +8,15 @@ $cfg = mcb_config();
 $entrada = (string)($_GET['entrada'] ?? '');
 $saida   = (string)($_GET['saida'] ?? '');
 $pax     = max(1, min(20, (int)($_GET['pax'] ?? 2)));
+// A língua das mensagens (versão 10): a página inglesa (/en/) pede lingua=en.
+$lingua  = (($_GET['lingua'] ?? 'pt') === 'en') ? 'en' : 'pt';
+Tarifas::lingua($lingua);
 
 if (!Tarifas::isoValido($entrada) || !Tarifas::isoValido($saida)) {
-    json_saida(['ok' => false, 'erro' => 'datas', 'mensagem' => 'Escolham a data de entrada e a de saída.'], 422);
+    json_saida(['ok' => false, 'erro' => 'datas', 'mensagem' => Tarifas::t('datas')], 422);
 }
 
-$q = http_build_query(['entrada' => $entrada, 'saida' => $saida, 'pax' => $pax]);
+$q = http_build_query(['entrada' => $entrada, 'saida' => $saida, 'pax' => $pax, 'lingua' => $lingua]);
 [$cod, $corpo] = http_json(rtrim($cfg['APP_URL'], '/') . "/site_tarifa.php?$q", null, [], 5);
 $j = ($cod >= 200 && $cod < 500) ? json_decode($corpo, true) : null;
 

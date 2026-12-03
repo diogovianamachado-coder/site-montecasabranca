@@ -232,8 +232,13 @@ jobs:
                 if grep -q '"modo":"media"' <<<"$M"; then echo "médias do tempo OK"; break; fi
                 if [ "$t" = "3" ]; then echo "::warning::o tempo de uma estadia distante não devolveu as médias dos anos anteriores em três tentativas (o arquivo do Open-Meteo pode não estar a responder); confirma mais tarde com o workflow «Verificar o site (só lê)»"; else sleep 6; fi
               done
+              # A página em inglês (versão 10): /en/ responde em inglês e o ficheiro das palavras não se serve (só informa)
+              EN=$(curl -s $K -o /tmp/pagina-en.html --max-time 20 -w '%{http_code}' "$SITE_URL/en/")
+              if [ "$EN" = "200" ] && grep -q '<html lang="en">' /tmp/pagina-en.html && grep -q 'A whole house' /tmp/pagina-en.html; then echo "/en/ responde em inglês OK"; else echo "::warning::a página em inglês ($SITE_URL/en/) não respondeu como deve (HTTP $EN)"; fi
+              CE=$(curl -s $K -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/conteudo.en.php"); if [ "$CE" = "403" ] || [ "$CE" = "404" ]; then echo "conteudo.en.php não se serve (HTTP $CE) OK"; else echo "::warning::$SITE_URL/conteudo.en.php respondeu HTTP $CE: o .htaccess devia negá-lo"; fi
               # No ensaio (novo.*): a página tem de levar noindex e o robots.txt tem de bloquear tudo
               if [[ "$SITE_URL" == *"://novo."* ]]; then
+                if grep -q 'name="robots" content="noindex' /tmp/pagina-en.html; then echo "noindex na página inglesa do ensaio OK"; else echo "::warning::a página inglesa do ensaio não leva noindex"; fi
                 if grep -q 'name="robots" content="noindex' /tmp/pagina.html; then echo "noindex no ensaio OK"; else echo "::warning::a página do ensaio não leva noindex"; fi
                 if curl -s $K --max-time 20 "$SITE_URL/robots.txt" | grep -q '^Disallow: /$'; then echo "robots.txt do ensaio bloqueia tudo OK"; else echo "::warning::o robots.txt do ensaio não bloqueia tudo"; fi
                 if grep -q "Ensaio · versão $VERSAO" /tmp/pagina.html; then echo "o ensaio mostra «versão $VERSAO» no fundo da página OK"; else echo "::warning::o ensaio não mostra «versão $VERSAO» no fundo da página"; fi

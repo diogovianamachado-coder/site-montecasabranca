@@ -39,7 +39,79 @@ para cada uma, quando foi publicada, o que mudou em cada parte da página, onde 
 
 O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu bloco) e as fotografias em `fotos/`.
 
+Desde a versão 10 a página existe também **em inglês**, em `/en/`: são as mesmas doze partes e as mesmas fotografias, com as
+palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai nas duas línguas).
+
 ## Versões
+
+### V10 · 3/12/2026 · as oito notas do Diogo sobre a versão 9 e o site em inglês
+
+- **Por publicar.** Está em `main` e espera o «Lança» do Diogo; a que está no ar em `novo.` é a V9.
+- **De onde vem:** na noite de 2 para 3/12, com a V9 no iPhone, o Diogo mandou oito notas e oito capturas
+  (`docs/integracao-app/revisao-2026-12-03/`). Registo completo, nota a nota, com as palavras dele e o que mudou:
+  `docs/integracao-app/2026-12-03_notas_do_diogo_v9.md`.
+- **O que mudou, nota a nota:**
+  1. **«Manter sempre as fotos da piscina na frente. As restantes podem ser random e vêm depois».** Em «Por fora», as sete
+     fotografias da piscina ficam sempre à frente, pela mesma ordem; as outras seis vêm depois, por ordem diferente em cada visita
+     (`conteudo.php` → «Por fora» → `'frente' => 7`). Só neste capítulo: a régua do fecho continua toda ao acaso.
+  2. **«Há repetição de foto … Usar a que tem mais dia e sombras e apagar a outra.»** Na ecopista havia duas fotografias da mesma
+     trincheira; fica a que tem sol e sombras e a outra saiu do site (13 fotografias; a que saiu continua na galeria de origem).
+  3. **«Texto é coxo. Podem ficar até às 18h».** «A que horas podemos chegar?» acaba agora: «A saída é até às 11h. Se ninguém
+     entrar nesse dia, podem ficar até às 18h e aproveitar o dia até ao fim.»
+  4. **«Texto dos animais … Procura versões anteriores desta pergunta para vermos.»** O texto **não mudou**. As seis versões que
+     existiram (do ChatGPT, do Lovable, da V1 e a atual) e uma hipótese nova estão no documento das notas, para ele escolher.
+  5. **«A galeria perde o menu quando se pede para ver tudo. Deverá manter o menu. Sempre».** Com o álbum inteiro aberto («Ver
+     todas as fotografias»), a barra de baixo (Menu · Contacto · Verificar disponibilidade) fica à vista, por cima; os quatro álbuns
+     trocam-se ali mesmo; o menu e o painel das datas abrem por cima do álbum. A fotografia aberta em grande continua sem barra.
+  6. **«Primeira linha não deve ser tudo de seguida. Registo vem para linha à parte. O resto mantém».** No rodapé: «Monte Casa
+     Branca · Montemor-o-Novo · Alentejo» e, por baixo, «Registo 126450/AL». A firma e a morada ficam como estavam.
+  7. **«Cria a versão em inglês para análise …»** A página existe também em inglês, em **`/en/`**: as mesmas partes e as mesmas
+     fotografias, com as palavras de `site/conteudo.en.php`. Chega-se lá pelo «EN» da capa, pelo menu e pelo rodapé. Os nomes não se
+     traduzem (Monte Casa Branca, Montemor-o-Novo, Alentejo; «the Monte», «the N2»); não é tradução à letra; entram as expressões
+     por que se procura em inglês («a whole house», «private pool», «sleeps 8», «holiday home», «pet-friendly», «self check-in»,
+     «book direct», «1 hour from Lisbon»). A conta, o tempo, o pedido de datas e os textos para o WhatsApp e o email saem em
+     inglês («€1,170», «3 nights», «14 May 2027»). Cada página diz a sua língua e aponta para a outra; o `llms.txt` e o
+     `sitemap.xml` falam das duas. Todos os textos lado a lado: `docs/conteudos/2026-12-03_ingles_ao_lado_do_portugues.pdf`.
+  8. **«Quando tocamos com o dedo para andar para o lado, parece que tem arrasto e não é tão rápido.»** O dedo passa a ser
+     seguido por acontecimentos de toque: mal o gesto se mostra para o lado, cada movimento é «prevenido» e a página deixa de
+     poder ficar com ele a meio (no iPhone, o polegar foge sempre um pouco para cima ou para baixo, e era aí que a faixa se
+     largava); a faixa vai colada ao dedo; largada, segue com o balanço do gesto, como a rolagem do próprio telemóvel, e volta à
+     sua velocidade. A velocidade sozinha não mudou.
+- **Onde está:** `conteudo.php` e `conteudo.en.php` (novo) · `en/index.php` (novo) · `index.php` · `inc/util.php` (as funções das
+  línguas; `rolo()` com `frente`) · `inc/tarifas.php` · `api/tarifa.php`, `api/prereserva.php` · `partes/` (`inicio`, `momentos`,
+  `nacional2`, `avaliacoes`, `galeria`, `contactos`, `dock`) · `assets/js/site.js` («Rolos», «Álbuns», os textos do painel por
+  língua) · `assets/css/site.css` (a ligação da língua, o álbum inteiro com a barra, o rodapé, as aspas inglesas das frases dos
+  hóspedes na página inglesa) · `.htaccess`, `sitemap.xml`,
+  `llms.txt` · saiu `fotos/montemor/ecopista-trincheira.jpg` (e a variante de telemóvel).
+- **Testes novos:** o cenário das capturas confere a ordem de «Por fora» em três visitas, o rodapé, o álbum inteiro com a barra, os
+  álbuns e o menu por cima, e os gestos com dedos a sério (para o lado com o polegar a fugir, em diagonal, a meio do balanço); a
+  geometria (Chromium e WebKit) confere que a faixa vai colada ao dedo, que os dez movimentos são prevenidos e que segue com o
+  balanço; o guião novo `demo/ferramentas/site/ingles.cjs` confere a página inglesa nos mesmos motores (sem português à vista, os
+  nomes por traduzir, a conta e o pedido em inglês, as ligações entre as duas línguas); o `conferir-fotos.php` passou a exigir a
+  descrição em inglês de cada fotografia. A regra que proíbe andar de quadro em quadro no `site.js` passou a deixar um só sítio: o
+  balanço de uma faixa nos segundos a seguir a largá-la.
+- **O que não se consegue ver daqui:** um iPhone a sério. A nota 8 só se prova no telemóvel do Diogo, depois do «Lança».
+- **Por dizer pelo Diogo:** a resposta dos animais (nota 4) · o que muda no inglês · se a piscina também vai à frente na régua do
+  fecho · os originais das frases do Airbnb que chegaram traduzidas, se os tiver (na página inglesa, nove das dez frases vão
+  marcadas «translated»; a do Vrbo de janeiro de 2024 vai com as palavras do próprio hóspede, em inglês).
+- **Capturas:** `docs/versoes/v10/` (a página portuguesa) e `docs/versoes/v10/en/` (a inglesa).
+- **Ordem da página:** a mesma da V9.
+
+| Parte | O que mudou face à V9 | O que o Diogo achou |
+|---|---|---|
+| 1 Capa | A ligação «EN» no canto de cima (leva à página inglesa) | por dizer |
+| 2 A casa | Igual | por dizer |
+| 3 Os espaços | «Por fora»: as sete da piscina sempre à frente, as outras seis ao acaso em cada visita. As três faixas levam-se com o dedo sem arrasto e seguem com o balanço | por dizer |
+| 4 Fecho e régua | A régua leva-se com o dedo sem arrasto e segue com o balanço (a ordem continua ao acaso) | por dizer |
+| 5 Montemor, N2 e onde estamos | Ecopista com 13 (saiu a fotografia repetida da trincheira) | por dizer |
+| 6 A galeria | Em «Ver todas as fotografias»: a barra de baixo à vista e os álbuns a trocarem-se lá dentro | por dizer |
+| 7 Antes de chegar | «A que horas podemos chegar?»: «… podem ficar até às 18h e aproveitar o dia até ao fim.» A resposta dos animais espera a escolha dele | por dizer |
+| 8 Quem já ficou | Igual | por dizer |
+| 9 Contactos e rodapé | O registo numa linha só dele; a ligação «English» (no ensaio, «Ensaio · versão 10 · 3/12/2026») | por dizer |
+| 10 Menu completo | A ligação «English» no fundo; abre por cima do álbum inteiro | por dizer |
+| 11 Painel das datas | Igual em português; em inglês na página inglesa | por dizer |
+| 12 Barra de baixo | Fica à vista também com o álbum inteiro aberto | por dizer |
+| Nova: a página em inglês | `/en/`, com as mesmas doze partes | por dizer |
 
 ### V9 · 2/12/2026 · as fotografias escolhidas pelo Diogo, separador a separador
 
@@ -148,13 +220,13 @@ O desenho de todas as partes vive em `assets/css/site.css` (cada parte tem o seu
 |---|---|---|
 | 1 Capa | Igual | por dizer |
 | 2 A casa | Igual | por dizer |
-| 3 Os espaços | As fotografias escolhidas por ele: «Por fora» 13, «Sem pressa» 11, «Por dentro» 12; a fotografia grande de «Por dentro» passa a ser o salão de portas abertas; no telemóvel as três grandes vêem-se de um lado ao outro («menos zoom»); as faixas andam mais depressa (uma fotografia nova de 7 ou 8 em 8 segundos no telemóvel; eram 12) | Antes de publicar, sobre a fotografia grande de «Por fora» (as duas hipóteses lado a lado): «mantém a opção A … a outra entra no conjunto» (2/12). O resto, por dizer |
+| 3 Os espaços | As fotografias escolhidas por ele: «Por fora» 13, «Sem pressa» 11, «Por dentro» 12; a fotografia grande de «Por dentro» passa a ser o salão de portas abertas; no telemóvel as três grandes vêem-se de um lado ao outro («menos zoom»); as faixas andam mais depressa (uma fotografia nova de 7 ou 8 em 8 segundos no telemóvel; eram 12) | Antes de publicar, sobre a fotografia grande de «Por fora» (as duas hipóteses lado a lado): «mantém a opção A … a outra entra no conjunto» (2/12). No iPhone (3/12): «Manter sempre as fotos da piscina na frente. As restantes podem ser random e vêm depois» · «A velocidade das fotos está ok quando não mexemos. Quando tocamos com o dedo para andar para o lado, parece que tem arrasto e não é tão rápido» → V10 |
 | 4 Fecho e régua | A régua com 36 fotografias (eram 18): as 28 dele e oito das que lá estavam; anda mais depressa (uma nova de 6 em 6 segundos; eram 10,5) | por dizer |
-| 5 Montemor, N2 e onde estamos | Montemor com 8; a ecopista com 14, sem repetidas; na Nacional 2, duas fotografias: o baloiço do castelo e o templo romano de Évora | Antes de publicar, sobre o baloiço: «Deixa ficar nas 2» (2/12). O resto, por dizer |
-| 6 A galeria | Todos os anúncios: mais 23 fotografias no fim dos álbuns (62 · 14 · 21 · 20) | por dizer |
-| 7 Antes de chegar | Igual | por dizer |
+| 5 Montemor, N2 e onde estamos | Montemor com 8; a ecopista com 14, sem repetidas; na Nacional 2, duas fotografias: o baloiço do castelo e o templo romano de Évora | Antes de publicar, sobre o baloiço: «Deixa ficar nas 2» (2/12). No iPhone (3/12), sobre a ecopista: «Há repetição de foto. Não é a mesma foto mas é a mesma perspectiva. Usar a que tem mais dia e sombras e apagar a outra» → V10 |
+| 6 A galeria | Todos os anúncios: mais 23 fotografias no fim dos álbuns (62 · 14 · 21 · 20) | «A galeria perde o menu quando se pede para ver tudo. Deverá manter o menu. Sempre» (3/12) → V10 |
+| 7 Antes de chegar | Igual | Sobre a hora de chegada: «Texto é coxo. Podem ficar até às 18h». Sobre os animais: «parece-me alterado de outros que já vimos e mais interessantes … Procura versões anteriores desta pergunta para vermos» (3/12) → V10 |
 | 8 Quem já ficou | Igual | por dizer |
-| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 9 · 2/12/2026») | por dizer |
+| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 9 · 2/12/2026») | «Primeira linha não deve ser tudo de seguida. Registo vem para linha à parte. O resto mantém» (3/12) → V10 |
 | 10 Menu completo | Igual | por dizer |
 | 11 Painel das datas | Igual | por dizer |
 | 12 Barra de baixo | Igual | por dizer |

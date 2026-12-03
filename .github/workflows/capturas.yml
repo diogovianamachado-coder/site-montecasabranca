@@ -167,7 +167,7 @@ jobs:
             done
             npx playwright install --with-deps chromium webkit
           fi
-      - name: Testar o site (sintaxe · portas · capturas 390/1280 com e sem app · geometria em Chromium e WebKit)
+      - name: Testar o site (sintaxe · portas · capturas 390/1280 com e sem app · geometria e página em inglês em Chromium e WebKit)
         env:
           MOTORES: chromium webkit
         run: bash demo/ferramentas/site/testar-site.sh demo/_saida/capturas-site

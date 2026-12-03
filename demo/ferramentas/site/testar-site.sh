@@ -2,7 +2,8 @@
 # Teste do site em PHP (site/): sintaxe, regras de construção (o que não pode voltar à folha de estilos nem ao JavaScript, por causa do
 # iPhone), fotografias (todas as referidas existem, sem repetidas, com descrição), arranque com uma app de ensaio e cenário com capturas
 # a 390/1280 (com app e sem app): ligações internas, rolos de fotografias (o movimento e os gestos de dedo e de rato), painel das datas,
-# tempo, pedido, menu; e a geometria e o movimento da página em cada motor de MOTORES (por omissão só chromium; no GitHub, chromium e webkit).
+# tempo, pedido, menu; a geometria e o movimento da página em cada motor de MOTORES (por omissão só chromium; no GitHub, chromium e webkit);
+# e, desde a versão 10, a página em inglês (/en/) nos mesmos motores.
 # Uso: bash demo/ferramentas/site/testar-site.sh [pasta-saída]   (precisa de php 8.1+, node 22 e playwright instalado)
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"; SAIDA="${1:-$RAIZ/demo/_saida/capturas-site}"; mkdir -p "$SAIDA"
@@ -18,6 +19,10 @@ node --check site/assets/js/site.js && echo "site.js OK · $(find site -name '*.
 # Versão 4 (17/11/2026): o movimento das fotografias é da folha de estilos (@keyframes rolar na .rolo-pista, sem fim), para andar em
 # qualquer telemóvel sem depender do JavaScript. Na versão 3 dependia de temporizadores e de a página estar parada, e o Diogo viu no
 # iPhone «zero movimento». Se essa animação sair da folha de estilos, a bateria falha aqui (e o geometria.cjs confirma-o a correr).
+# Versão 10 (3/12/2026): o site.js passa a ter UM sítio que anda de quadro em quadro (requestAnimationFrame): o balanço de uma faixa
+# nos dois ou três segundos depois de o dedo a largar (Diogo: «parece que tem arrasto e não é tão rápido»). É a linha
+# «var proximoQuadro = …» e mais nenhuma: a regra tira essa linha e continua a proibir a palavra em todo o resto do ficheiro (o que
+# prendeu a versão 2 no iPhone foi andar de quadro em quadro o tempo todo, em cinco faixas, a mexer na rolagem).
 echo "== regras de construção"
 php -r '
 $css = preg_replace("#/\\*.*?\\*/#s", "", (string)file_get_contents("site/assets/css/site.css"));
@@ -26,7 +31,9 @@ $mau = [];
 foreach (["aspect-ratio", "cqw", "container-type", "backdrop-filter", "color-mix("] as $p) if (stripos($css, $p) !== false) $mau[] = "site.css usa «{$p}»";
 if (preg_match("#position:\\s*sticky#i", $css)) $mau[] = "site.css usa «position: sticky»";
 if (preg_match("#(?<![a-z-])scroll-behavior#i", $css)) $mau[] = "site.css usa «scroll-behavior»";
-foreach (["requestAnimationFrame", "sem-scroll", "body.style.overflow", "documentElement.style.overflow", "scrollLeft"] as $p) if (stripos($js, $p) !== false) $mau[] = "site.js usa «{$p}»";
+$js = preg_replace("#^[ \t]*var proximoQuadro = [^\n]*$#m", "", $js, 1, $balanco);
+if ($balanco !== 1) $mau[] = "site.js já não tem a linha do balanço das faixas («var proximoQuadro = …»): a regra do requestAnimationFrame tem de ser revista";
+foreach (["requestAnimationFrame", "sem-scroll", "body.style.overflow", "documentElement.style.overflow", "scrollLeft"] as $p) if (stripos($js, $p) !== false) $mau[] = "site.js usa «{$p}»" . ($p === "requestAnimationFrame" ? " fora da linha do balanço das faixas" : "");
 if (!preg_match("#@keyframes\\s+rolar\\s*\\{[^}]*translate3d\\(\\s*0#", $css) || !preg_match("#\\.rolo-pista\\s*\\{[^}]*animation-name:\\s*rolar[^}]*animation-iteration-count:\\s*infinite#", $css)) $mau[] = "site.css já não tem o movimento das fotografias (@keyframes rolar na .rolo-pista, sem fim)";
 foreach ($mau as $m) echo "FALHOU: $m\n";
 exit($mau ? 1 : 0);' || exit 1
@@ -91,6 +98,30 @@ echo "== sem ligações para as plataformas (Diogo, 15/11/2026): nem nas notas, 
 if grep -Eiq '<a [^>]*href="https?://[^"]*(airbnb|booking|vrbo)\.' <<<"$P"; then echo "FALHOU: a página tem uma ligação para uma plataforma (Airbnb, Booking ou Vrbo)"; exit 1; fi
 php -r '$p = stream_get_contents(STDIN); if (!preg_match("#<ul class=\"notas[ \"].*?</ul>#s", $p, $m)) exit(2); exit(stripos($m[0], "<a ") === false ? 0 : 1);' <<<"$P" || { echo "FALHOU: as três notas não podem ser ligações (ou a lista das notas não está na página)"; exit 1; }
 echo "sem ligações para as plataformas OK"
+# Versão 10 (as notas do Diogo de 3/12/2026 sobre a versão 9) que não podem voltar atrás sem se dar por isso:
+# · nota 3, «Texto é coxo. Podem ficar até às 18h»: a resposta da hora de chegada diz «podem ficar até às 18h»;
+# · nota 6, «Registo vem para linha à parte»: o registo tem a sua linha no rodapé (o cenário das capturas confere-a no ecrã);
+# · nota 7, a página em inglês (/en/): responde, diz que é inglesa, as duas apontam uma para a outra, sem ligações para as
+#   plataformas, a conta responde em inglês e o ficheiro das palavras inglesas não se serve (o .htaccess nega-o no servidor);
+#   e a página inglesa do ensaio também leva noindex.
+echo "== versão 10: a saída até às 18h, o registo em linha própria e a página em inglês"
+grep -q 'podem ficar até às 18h' <<<"$P" || { echo "FALHOU: a resposta «A que horas podemos chegar?» não diz «podem ficar até às 18h»"; exit 1; }
+if grep -q 'pode ficar para as 18h' <<<"$P"; then echo "FALHOU: voltou o texto antigo da saída («pode ficar para as 18h»)"; exit 1; fi
+grep -q 'class="rodape-linha rodape-registo">Registo [0-9]*/AL<' <<<"$P" || { echo "FALHOU: o registo não está numa linha só dele no rodapé"; exit 1; }
+grep -q '<html lang="pt-PT">' <<<"$P" && grep -q 'hreflang="en" href="[^"]*/en/"' <<<"$P" || { echo "FALHOU: a página portuguesa não diz a sua língua ou não aponta para a inglesa (hreflang)"; exit 1; }
+[ "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/en/)" = "200" ] || { echo "FALHOU: /en/ não respondeu 200"; exit 1; }
+E=$(curl -sS -H 'Host: montecasabranca.pt' http://127.0.0.1:8791/en/)
+grep -q '<html lang="en">' <<<"$E" && grep -q 'hreflang="pt-PT" href="http://127.0.0.1:8791/"' <<<"$E" && grep -q 'rel="canonical" href="[^"]*/en/"' <<<"$E" || { echo "FALHOU: a página inglesa não diz que é inglesa, ou não aponta para a portuguesa, ou o canónico não é /en/"; exit 1; }
+grep -q 'A whole house' <<<"$E" && grep -q 'Registration no. [0-9]*/AL' <<<"$E" && grep -q 'you can stay until 6 pm' <<<"$E" || { echo "FALHOU: a página inglesa não tem os textos esperados (capa, registo, saída até às 6 pm)"; exit 1; }
+if grep -Eiq '<a [^>]*href="https?://[^"]*(airbnb|booking|vrbo)\.' <<<"$E"; then echo "FALHOU: a página inglesa tem uma ligação para uma plataforma"; exit 1; fi
+if grep -q 'name="robots" content="noindex' <<<"$E"; then echo "FALHOU: a página inglesa leva noindex fora do ensaio"; exit 1; fi
+if grep -q 'versao-ensaio' <<<"$E"; then echo "FALHOU: o número da versão apareceu na página inglesa fora do ensaio"; exit 1; fi
+E=$(curl -sS -H 'Host: novo.montecasabranca.pt' http://127.0.0.1:8791/en/); grep -q 'name="robots" content="noindex' <<<"$E" || { echo "FALHOU: a página inglesa do ensaio não leva noindex"; exit 1; }
+curl -sS "http://127.0.0.1:8792/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6&lingua=en" | grep -q '"regras":\["Check-in from 4 pm","Check-out by 11 am"\]' || { echo "FALHOU: a conta do site não responde em inglês com lingua=en"; exit 1; }
+curl -sS "http://127.0.0.1:8792/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6" | grep -q '"regras":\["Entrada a partir das 16h","Saída até às 11h"\]' || { echo "FALHOU: a conta do site deixou de responder em português por omissão"; exit 1; }
+grep -q 'conteudo\\.en' site/.htaccess || { echo "FALHOU: o .htaccess não nega o ficheiro das palavras inglesas (conteudo.en.php)"; exit 1; }
+for f in site/sitemap.xml site/llms.txt; do grep -q '/en/' "$f" || { echo "FALHOU: $f não fala da página inglesa"; exit 1; }; done
+echo "saída até às 18h OK · registo em linha própria OK · /en/ responde, aponta para a portuguesa e fala inglês OK"
 echo "== capturas"; node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8791 "$SAIDA" app
 node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8792 "$SAIDA" semapp
 # Geometria (16/11/2026): o que o iPhone do Diogo mostrou e os testes em Chromium não viam (fotografias em caixas meio vazias, campos das
@@ -98,5 +129,10 @@ node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8792 "$SAIDA" semap
 # todos os browsers do iPhone). Na máquina da sessão só há Chromium. Corre os motores todos antes de falhar, para se ver cada resultado.
 echo "== geometria em: ${MOTORES:-chromium}"; GEO=0
 for M in ${MOTORES:-chromium}; do node demo/ferramentas/site/geometria.cjs http://127.0.0.1:8792 "$SAIDA" "$M" || GEO=1; done
+# A página em inglês (versão 10), nos mesmos motores: sem erros nem ficheiros em falta, sem português à vista, o painel e a conta em
+# inglês, as ligações entre as duas línguas. Contra o servidor sem app (é o site a fazer a conta e a responder, em inglês).
+echo "== a página em inglês em: ${MOTORES:-chromium}"; ING=0
+for M in ${MOTORES:-chromium}; do node demo/ferramentas/site/ingles.cjs http://127.0.0.1:8792 "$SAIDA" "$M" || ING=1; done
 echo "== avisos PHP nos registos"; if grep -hE 'Warning|Notice|Fatal|Deprecated' /tmp/site-app.log /tmp/site-semapp.log; then echo "FALHOU: avisos PHP"; exit 1; fi; echo "sem avisos PHP"
 [ "$GEO" = "0" ] || { echo "FALHOU: geometria (ver acima em que motor e porquê)"; exit 1; }
+[ "$ING" = "0" ] || { echo "FALHOU: a página em inglês (ver acima em que motor e porquê)"; exit 1; }

@@ -3,7 +3,7 @@ AddDefaultCharset UTF-8
 DirectoryIndex index.php
 Options -Indexes
 
-<FilesMatch "^(config\.php|config\.exemplo\.php|conteudo\.php|LEIA-ME\.md|\.gitignore)$">
+<FilesMatch "^(config\.php|config\.exemplo\.php|conteudo\.php|conteudo\.en\.php|LEIA-ME\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>

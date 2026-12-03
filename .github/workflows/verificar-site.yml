@@ -44,6 +44,18 @@ jobs:
           fi
           if grep -Eqi 'href="https?://[^"]*(airbnb|booking|vrbo)\.' /tmp/pagina.html; then echo "::warning::há ligações para as plataformas na página"; else echo "sem ligações para as plataformas OK"; fi
 
+      - name: A página em inglês responde? (/en/, desde a versão 10)
+        run: |
+          set +e; set -u   # o GitHub corre os passos com «bash -e»: aqui um pedido falhado não pára o passo, fica escrito
+          R=$(curl -s -o /tmp/pagina-en.html --max-time 30 -w '%{http_code} %{time_total}' "$SITE_URL/en/"); rc=$?
+          echo "/en/ → HTTP ${R% *} em ${R#* } s (curl $rc) · $(wc -c < /tmp/pagina-en.html) bytes"
+          if [ "${R% *}" = "200" ] && grep -q '<html lang="en">' /tmp/pagina-en.html && grep -q 'A whole house' /tmp/pagina-en.html; then echo "a página inglesa responde em inglês OK"; else echo "::warning::a página em inglês não respondeu como deve em $SITE_URL/en/ (antes da versão 10 não existe)"; fi
+          grep -q 'hreflang="pt-PT"' /tmp/pagina-en.html && grep -q 'hreflang="en" href="[^"]*/en/"' /tmp/pagina.html && echo "as duas páginas apontam uma para a outra (hreflang) OK" || echo "::warning::faltam as ligações entre as duas línguas (hreflang)"
+          if grep -Eqi 'href="https?://[^"]*(airbnb|booking|vrbo)\.' /tmp/pagina-en.html; then echo "::warning::há ligações para as plataformas na página inglesa"; else echo "sem ligações para as plataformas na página inglesa OK"; fi
+          if [[ "$SITE_URL" == *"://novo."* ]]; then grep -q 'name="robots" content="noindex' /tmp/pagina-en.html && echo "noindex na página inglesa do ensaio OK" || echo "::warning::a página inglesa do ensaio não leva noindex"; fi
+          for f in conteudo.php conteudo.en.php; do c=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/$f"); if [ "$c" = "403" ] || [ "$c" = "404" ]; then echo "$f não se serve (HTTP $c) OK"; else echo "::warning::$SITE_URL/$f respondeu HTTP $c: o .htaccess devia negá-lo"; fi; done
+          C=$(curl -s --max-time 30 "$SITE_URL/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6&lingua=en" | head -c 200); echo "conta em inglês → $C"
+
       - name: As fotografias da página existem todas no servidor?
         run: |
           set +e; set -u   # o GitHub corre os passos com «bash -e»: aqui um pedido falhado não pára o passo, fica escrito

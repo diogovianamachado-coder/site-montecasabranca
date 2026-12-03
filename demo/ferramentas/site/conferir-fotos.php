@@ -7,9 +7,13 @@
 // legenda; desde a versão 5 a legenda já não se escreve sobre a fotografia e, na versão 9, com as fotografias escolhidas pelo Diogo,
 // deixou de ser obrigatória: sem ela, a fotografia aberta em grande mostra a descrição, como nos álbuns.)
 // Avisa (sem falhar) dos ficheiros que ninguém usa.
+// Versão 10 (3/12/2026): confere também o inglês (site/conteudo.en.php). Falha se uma fotografia não tem descrição em inglês, se
+// falta o nome de um álbum ou o texto de um capítulo, ou se um texto comprido ficou igual ao português (por traduzir); e confere o
+// 'frente' dos capítulos (quantas fotografias ficam sempre à frente da faixa; as outras vêm ao acaso em cada visita).
 declare(strict_types=1);
 
 $raiz = dirname(__DIR__, 3) . '/site';
+require $raiz . '/inc/util.php';
 $C = require $raiz . '/conteudo.php';
 $erros = [];
 $avisos = [];
@@ -75,6 +79,44 @@ foreach (array_keys($referidas) as $src) {
     if (is_file("$raiz/fotos/$src") && !is_file("$raiz/fotos/$m")) $erros[] = "falta a variante de telemóvel: fotos/$m";
 }
 foreach ($C['inicio']['capas'] as $k => $c) if (!is_file("$raiz/fotos/" . $c['foto']['src'])) $erros[] = "capa $k: falta fotos/{$c['foto']['src']}";
+
+// 'frente' (versão 10; Diogo, 3/12/2026: «Manter sempre as fotos da piscina na frente. As restantes podem ser random e vêm depois»):
+// tem de deixar pelo menos duas fotografias atrás, senão não há nada para baralhar.
+foreach ($C['momentos'] as $m) {
+    if (!isset($m['frente'])) continue;
+    $n = count($semGrande($m['fotos'], $m['banda']));
+    if (!is_int($m['frente']) || $m['frente'] < 1 || $m['frente'] > $n - 2) $erros[] = "capítulo {$m['palavra']}: 'frente' tem de ser um número entre 1 e " . ($n - 2) . " (a faixa tem $n fotografias)";
+    else printf("  %-34s %3d à frente, %d ao acaso\n", 'capítulo ' . $m['palavra'], $m['frente'], $n - $m['frente']);
+}
+
+// O inglês (versão 10): as mesmas fotografias e a mesma estrutura, com as palavras de conteudo.en.php.
+$EN = mcb_ingles();
+$CE = mcb_conteudo('en');
+$semEn = [];
+// Textos que são mesmo iguais nas duas línguas: só nomes («Monte Casa Branca · Montemor-o-Novo · Alentejo») ou o nome interno da capa.
+$iguais = ['contactos → rodape', 'inicio → capas → 1 → nome'];
+$andar = function ($pt, $en, string $onde) use (&$andar, &$semEn, &$erros, $iguais): void {
+    if (!is_array($pt)) return;
+    if (isset($pt['src']) && is_string($pt['src'])) {
+        if (trim((string)($pt['alt'] ?? '')) !== '' && trim((string)($en['alt'] ?? '')) === '') $semEn[$pt['src']] = true;
+        if (trim((string)($pt['legenda'] ?? '')) !== '' && trim((string)($en['legenda'] ?? '')) === '') $erros[] = "inglês: {$pt['src']} tem legenda em português e não em inglês ($onde)";
+        return;
+    }
+    foreach ($pt as $k => $v) {
+        $e = is_array($en) ? ($en[$k] ?? null) : null;
+        if (is_array($v)) { $andar($v, $e, $onde === '' ? (string)$k : "$onde → $k"); continue; }
+        // Um texto comprido igual nas duas línguas ficou por traduzir (os nomes, os números e os endereços são curtos ou não têm espaços).
+        if (is_string($v) && is_string($e) && $v === $e && str_word_count($v) >= 4 && !preg_match('#^(https?:|/|\+?\d)#', $v) && !in_array($k, ['src', 'firma', 'rua'], true) && !in_array(($onde === '' ? '' : "$onde → ") . $k, $iguais, true)) $erros[] = "inglês: «" . mb_substr($v, 0, 70) . "…» está igual ao português ($onde → $k)";
+    }
+};
+$andar($C, $CE, '');
+foreach (array_keys($semEn) as $src) $erros[] = "inglês: falta a descrição de fotos/$src em conteudo.en.php → 'fotos'";
+foreach ($C['momentos'] as $m) { $t = $EN['momentos'][$m['id']] ?? []; foreach (['palavra', 'frase', 'texto'] as $k) if (trim((string)($t[$k] ?? '')) === '') $erros[] = "inglês: falta '$k' do capítulo {$m['id']} em conteudo.en.php → 'momentos'"; }
+foreach ($C['galeria']['albuns'] as $al) if (trim((string)($EN['albuns'][$al['nome']] ?? '')) === '') $erros[] = "inglês: falta o nome do álbum «{$al['nome']}» em conteudo.en.php → 'albuns'";
+foreach (array_keys($EN['fotos'] ?? []) as $src) if (!isset($referidas[$src])) $avisos[] = "conteudo.en.php descreve uma fotografia que a página já não usa: $src";
+if (count($C['perguntas']) !== count($CE['perguntas'])) $erros[] = 'inglês: «Antes de chegar» tem ' . count($CE['perguntas']) . ' perguntas e o português tem ' . count($C['perguntas']);
+if (count($C['avaliacoes']['frases'] ?? []) !== count($CE['avaliacoes']['frases'] ?? [])) $erros[] = 'inglês: «Quem já ficou» não tem as mesmas frases do português';
+printf("  %-34s %3d descrições · %d textos\n", 'inglês (conteudo.en.php)', count($EN['fotos'] ?? []), count($EN['textos'] ?? [], COUNT_RECURSIVE));
 
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$raiz/fotos", FilesystemIterator::SKIP_DOTS));
 $ficheiros = 0;

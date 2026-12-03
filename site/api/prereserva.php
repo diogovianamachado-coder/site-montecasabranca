@@ -19,6 +19,25 @@ $armadilha = (string)($in['armadilha'] ?? '');
 $segundos = isset($in['segundos_a_preencher']) ? (int)$in['segundos_a_preencher'] : null;
 $lingua = (string)($in['lingua'] ?? 'pt');
 if (!in_array($lingua, ['pt', 'en'], true)) $lingua = 'pt';
+// As respostas a quem pede, na língua da página (versão 10). O aviso por email ao Diogo é sempre em português.
+Tarifas::lingua($lingua);
+$T = [
+    'faltam'   => ['Faltam dados: {campos}.', 'Missing: {campos}.'],
+    'campos'   => ['nome' => ['nome', 'name'], 'email' => ['email', 'email'], 'datas' => ['datas', 'dates']],
+    'recebido' => ['Recebemos o vosso pedido.', 'We have received your request.'],
+    'recebido_para' => ['Recebemos o vosso pedido para {periodo}{codigo}. O Diogo responde em breve por WhatsApp ou email.', 'We have received your request for {periodo}{codigo}. Diogo will reply soon by WhatsApp or email.'],
+    'codigo'   => [' (n.º {n})', ' (no. {n})'],
+    'preco'    => ['O valor atualizado para estas datas é {valor}. Confirmam?', 'The updated price for these dates is {valor}. Do you confirm?'],
+    'ocupado'  => ['Estas datas deixaram de estar livres. Experimentem outras ou falem connosco.', 'These dates are no longer free. Try others or get in touch.'],
+    'limite'   => ['Recebemos vários pedidos deste endereço; tentem mais tarde ou falem connosco pelo WhatsApp.', 'We have received several requests from this address; try again later or talk to us on WhatsApp.'],
+    'falhou'   => ['Não foi possível registar o pedido.', 'We could not register your request.'],
+    'sem_app'  => ['Anotámos o pedido para {periodo}, mas não foi possível registá-lo na agenda.', 'We have noted your request for {periodo}, but could not add it to the calendar.'],
+];
+$t = function (string $k, array $v = []) use ($T, $lingua): string {
+    $s = $T[$k][$lingua === 'en' ? 1 : 0];
+    foreach ($v as $a => $b) $s = str_replace('{' . $a . '}', (string)$b, $s);
+    return $s;
+};
 // G: o pedido_id só é aceite se for um UUID; senão gera-se aqui.
 $pedidoId = (string)($in['pedido_id'] ?? '');
 if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $pedidoId)) $pedidoId = sprintf('%08x-%04x-4%03x-%04x-%012x', mt_rand(0, 0xffffffff), mt_rand(0, 0xffff), mt_rand(0, 0xfff), mt_rand(0x8000, 0xbfff), mt_rand(0, 0xffffffffffff));
@@ -27,10 +46,10 @@ $faltam = [];
 if ($nome === '') $faltam[] = 'nome';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $faltam[] = 'email';
 if (!Tarifas::isoValido($entrada) || !Tarifas::isoValido($saida) || $saida <= $entrada) $faltam[] = 'datas';
-if ($faltam) json_saida(['ok' => false, 'erro' => 'campos', 'campos' => $faltam, 'mensagem' => 'Faltam dados: ' . implode(', ', $faltam) . '.'], 422);
+if ($faltam) json_saida(['ok' => false, 'erro' => 'campos', 'campos' => $faltam, 'mensagem' => $t('faltam', ['campos' => implode(', ', array_map(fn($c) => $T['campos'][$c][$lingua === 'en' ? 1 : 0], $faltam))])], 422);
 
 // Robôs: campo escondido preenchido ou formulário submetido em menos de 5 s → resposta "ok" falsa, nada registado.
-if ($armadilha !== '' || ($segundos !== null && $segundos < 5)) json_saida(['ok' => true, 'estado' => 'pedido recebido', 'mensagem' => 'Recebemos o seu pedido.'], 200);
+if ($armadilha !== '' || ($segundos !== null && $segundos < 5)) json_saida(['ok' => true, 'estado' => 'pedido recebido', 'mensagem' => $t('recebido')], 200);
 
 $pedido = [
     'pedido_id' => $pedidoId,
@@ -42,7 +61,8 @@ $pedido = [
 ];
 if (!empty($in['confirmo_preco'])) $pedido['confirmo_preco'] = true;
 
-$periodo = (new DateTimeImmutable($entrada))->format('j/n') . '–' . (new DateTimeImmutable($saida))->format('j/n/Y');
+$periodoPt = (new DateTimeImmutable($entrada))->format('j/n') . '–' . (new DateTimeImmutable($saida))->format('j/n/Y');
+$periodo = $lingua === 'en' ? (new DateTimeImmutable($entrada))->format('j M') . ' – ' . (new DateTimeImmutable($saida))->format('j M Y') : $periodoPt;
 
 if (!empty($cfg['SITE_CHAVE'])) {
     [$cod, $corpo] = http_json(rtrim($cfg['APP_URL'], '/') . '/site_prereserva.php', $pedido, ['X-Site-Chave: ' . $cfg['SITE_CHAVE']], 5);
@@ -50,14 +70,14 @@ if (!empty($cfg['SITE_CHAVE'])) {
     if (is_array($j) && array_key_exists('ok', $j)) {
         if ($j['ok']) {
             json_saida(['ok' => true, 'codigo' => $j['codigo'] ?? null, 'estado' => $j['estado'] ?? 'pedido recebido', 'total' => $j['total'] ?? null,
-                'mensagem' => $j['mensagem'] ?? "Recebemos o seu pedido para $periodo" . (isset($j['codigo']) ? " (n.º {$j['codigo']})" : '') . '. O Diogo responde em breve por WhatsApp ou email.'], 200);
+                'mensagem' => (($lingua === 'pt' ? ($j['mensagem'] ?? null) : null) ?? $t('recebido_para', ['periodo' => $periodo, 'codigo' => isset($j['codigo']) ? $t('codigo', ['n' => $j['codigo']]) : ''])), ], 200);
         }
         $erro = (string)($j['erro'] ?? 'app');
         $msg = match ($erro) {
-            'preco'   => 'O valor atualizado para estas datas é ' . Tarifas::euros((float)($j['preco_app'] ?? 0)) . '. Confirmam?',
-            'ocupado' => 'Estas datas deixaram de estar livres. Experimentem outras ou falem connosco.',
-            'limite'  => 'Recebemos vários pedidos deste endereço; tentem mais tarde ou falem connosco pelo WhatsApp.',
-            default   => $j['mensagem'] ?? 'Não foi possível registar o pedido.',
+            'preco'   => $t('preco', ['valor' => Tarifas::euros((float)($j['preco_app'] ?? 0))]),
+            'ocupado' => $t('ocupado'),
+            'limite'  => $t('limite'),
+            default   => ($lingua === 'pt' ? ($j['mensagem'] ?? null) : null) ?? $t('falhou'),
         };
         json_saida(['ok' => false, 'erro' => $erro, 'mensagem' => $msg, 'preco_app' => $j['preco_app'] ?? null, 'preco_mostrado' => $j['preco_mostrado'] ?? null], 200);
     }
@@ -71,6 +91,6 @@ if (!is_file($dir . '/.htaccess')) @file_put_contents($dir . '/.htaccess', "Requ
 @file_put_contents($dir . '/pedidos.log', $linha, FILE_APPEND | LOCK_EX);
 // Avisar o anfitrião por email para o pedido não ficar esquecido (mail() da Amen; se falhar, fica só no log).
 $para = mcb_factos()['email'] ?? 'geral@montecasabranca.pt';
-$corpoMail = "Pedido pelo site (app sem resposta)\n\nNome: $nome\nEmail: $email\nTelefone: $telefone\nDatas: $entrada → $saida ($pax pessoas)\nValor mostrado: " . ($pedido['preco_mostrado'] ?? '—') . "\nMensagem: $mensagem\n";
-@mail($para, "Pedido de datas · $periodo · $nome", $corpoMail, "From: site@" . (parse_url($cfg['SITE_URL'], PHP_URL_HOST) ?: 'montecasabranca.pt') . "\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8");
-json_saida(['ok' => false, 'erro' => 'sem_app', 'mensagem' => "Anotámos o pedido para $periodo, mas não foi possível registá-lo na agenda."], 200);
+$corpoMail = "Pedido pelo site (app sem resposta)\n\nNome: $nome\nEmail: $email\nTelefone: $telefone\nDatas: $entrada → $saida ($pax pessoas)\nValor mostrado: " . ($pedido['preco_mostrado'] ?? '—') . "\nLíngua da página: $lingua\nMensagem: $mensagem\n";
+@mail($para, "Pedido de datas · $periodoPt · $nome", $corpoMail, "From: site@" . (parse_url($cfg['SITE_URL'], PHP_URL_HOST) ?: 'montecasabranca.pt') . "\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8");
+json_saida(['ok' => false, 'erro' => 'sem_app', 'mensagem' => $t('sem_app', ['periodo' => $periodo])], 200);

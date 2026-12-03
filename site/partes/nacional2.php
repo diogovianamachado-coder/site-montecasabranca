@@ -17,7 +17,7 @@
       <div class="n2-fotos" data-galeria="<?= galeria_json($N['titulo'], $N['fotos']) ?>">
         <?php foreach (array_values($N['fotos']) as $i => $f): // sem legenda por baixo (versão 5: «retirar as micro legendas das fotos»); a descrição fica no alt ?>
         <figure class="n2-foto" data-mexe data-entra>
-          <button type="button" class="foto-botao abrir-galeria" data-inicio="<?= $i ?>" aria-label="<?= e($f['alt'] . ' · abrir a fotografia') ?>"><span class="foto-mexe"><?= foto_img($f, ['draggable' => 'false'], true, false, true) ?></span></button>
+          <button type="button" class="foto-botao abrir-galeria" data-inicio="<?= $i ?>" aria-label="<?= e($f['alt'] . u('abrir_foto')) ?>"><span class="foto-mexe"><?= foto_img($f, ['draggable' => 'false'], true, false, true) ?></span></button>
         </figure>
         <?php endforeach; ?>
       </div>

@@ -10,6 +10,11 @@
 //   6. Movimento (versão 4, 17/11/2026: «As fotos estão estáticas … A régua das fotos não anda», Diogo, com a versão 3 no iPhone):
 //      cada rolo de fotografias, posto no ecrã, anda sozinho, SEM ESPERAR POR NADA; anda também com o JavaScript desligado e com
 //      «reduzir movimento» pedido ao sistema (mais devagar); o dedo parado segura-o e o dedo para o lado leva-o.
+//      Versão 10 (Diogo, 3/12/2026, com a versão 9 no iPhone: «Quando tocamos com o dedo para andar para o lado, parece que tem
+//      arrasto e não é tão rápido»): o dedo é seguido por acontecimentos de toque; para o lado, mesmo com o polegar a fugir para
+//      baixo, a faixa vai colada ao dedo e CADA movimento é «prevenido» (é o que impede o iPhone de ficar com o gesto a meio);
+//      para cima ou para baixo, nenhum é prevenido (a página rola); largada a meio do gesto, segue com o balanço e volta à sua
+//      velocidade. No computador o mesmo, com o rato.
 //   7. A capa: ao rolar, a fotografia fica para trás (telemóvel) ou presa ao ecrã (computador).
 //   9. As fotografias grandes que abrem os capítulos (versão 6) passam devagar ao rolar, sem deixar ver a borda; o cimo do painel das
 //      datas fica à vista quando o corpo rola.
@@ -264,25 +269,68 @@ async function medirRolo(page, k) {
     for (let k = 0; k < nRolos; k++) r.movimento.sozinhos.push(await medirRolo(page, k));
     if (nRolos) {
       await medirRolo(page, 0);
-      // Os gestos são acontecimentos de ponteiro fabricados dentro da página (um «dedo» com o número 71): servem em qualquer motor.
-      r.movimento.gesto = await page.evaluate(async (ler) => {
+      // Os gestos são acontecimentos fabricados dentro da página (um «dedo» com o número 71): servem em qualquer motor.
+      // No telemóvel o site segue o dedo por acontecimentos de toque sempre que o browser os tem ('ontouchstart' in window): são
+      // fabricados como acontecimentos simples com as listas «touches» e «changedTouches» (nem todos os motores deixam construir um
+      // Touch). Sem acontecimentos de toque, são de ponteiro; no computador é o rato (ponteiro do tipo «mouse»).
+      r.movimento.gesto = await page.evaluate(async ([ler, comoRato]) => {
         const lerRolo = new Function('return (' + ler + ')')();
         const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
-        const el = document.querySelector('[data-rolo]'), cx = el.getBoundingClientRect(), y = cx.top + Math.min(cx.height / 2, 150);
-        const ponteiro = (tipo, x) => el.dispatchEvent(new PointerEvent(tipo, { pointerId: 71, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+        const el = document.querySelector('[data-rolo]'), cx = el.getBoundingClientRect(), y0 = cx.top + Math.min(cx.height / 2, 150);
+        const alvo = el.querySelector('.rolo-serie .foto-botao') || el;
+        const porToques = !comoRato && 'ontouchstart' in window;
+        // Um acontecimento do «dedo»; devolve true se o site o preveniu.
+        const dedo = (fase, x, y) => {
+          let ev;
+          if (porToques) {
+            const t = { identifier: 71, target: alvo, clientX: x, clientY: y, pageX: x + window.scrollX, pageY: y + window.scrollY, screenX: x, screenY: y };
+            ev = new Event({ baixo: 'touchstart', move: 'touchmove', cima: 'touchend' }[fase], { bubbles: true, cancelable: true });
+            Object.defineProperty(ev, 'changedTouches', { value: [t] }); Object.defineProperty(ev, 'touches', { value: fase === 'cima' ? [] : [t] }); Object.defineProperty(ev, 'targetTouches', { value: fase === 'cima' ? [] : [t] });
+          } else ev = new PointerEvent({ baixo: 'pointerdown', move: 'pointermove', cima: 'pointerup' }[fase], { pointerId: 71, pointerType: comoRato ? 'mouse' : 'touch', isPrimary: true, button: fase === 'move' ? -1 : 0, buttons: fase === 'cima' ? 0 : 1, clientX: x, clientY: y, bubbles: true, cancelable: true });
+          alvo.dispatchEvent(ev); return ev.defaultPrevented;
+        };
         const dif = (a, b) => { let d = a.x - b.x; if (d < -a.volta / 2) d += a.volta; if (d > a.volta / 2) d -= a.volta; return Math.round(d * 10) / 10; };
         // Sonda (18/11/2026): que animação move a faixa e se o seu tempo se deixa mudar neste motor (para uma falha dizer porquê).
         const pista = el.querySelector('.rolo-pista'), an = pista.getAnimations ? pista.getAnimations() : [];
-        const sonda = { js: el.classList.contains('rolo-js'), animacoes: an.map((a) => (a.animationName || 'js') + ':' + a.playState).join(','), tipoTempo: an[0] ? typeof an[0].currentTime : '-' };
+        const sonda = { js: el.classList.contains('rolo-js'), porToques, animacoes: an.map((a) => (a.animationName || 'js') + ':' + a.playState).join(','), tipoTempo: an[0] ? typeof an[0].currentTime : '-' };
         try { sonda.duracao = an[0] ? String(an[0].effect.getComputedTiming().duration) : '-'; } catch (e) { sonda.duracao = 'erro: ' + e.message; }
-        ponteiro('pointerdown', 300); await esperar(150); const p1 = lerRolo(0); await esperar(900); const p2 = lerRolo(0);      // dedo parado: a faixa espera
-        sonda.depoisDoDedo = an.map((a) => a.playState).join(',');
-        for (let i = 1; i <= 10; i++) { ponteiro('pointermove', 300 - i * 20); await esperar(16); } const p3 = lerRolo(0);                // dedo 200 px para a esquerda: leva-a
-        ponteiro('pointerup', 100); await esperar(1300); const p4 = lerRolo(0); await esperar(1200); const p5 = lerRolo(0);                // largada: continua
-        // e, já largada, se mudar o tempo à mão move a faixa (o que o dedo faz por dentro)
+        dedo('baixo', 300, y0); await esperar(150); const p1 = lerRolo(0); await esperar(900); const p2 = lerRolo(0);                  // dedo parado: a faixa espera
+        sonda.comODedo = an.map((a) => a.playState).join(',');
+        // 200 px para a esquerda, com o polegar a fugir 30 px para baixo: a faixa vai colada ao dedo (pega nele no primeiro passo)
+        const levar = async () => { let prev = 0; for (let i = 1; i <= 10; i++) { if (dedo('move', 300 - i * 20, y0 + i * 3)) prev++; if (i < 10) await esperar(16); } return prev; };
+        let prevenidos = await levar(); const p3 = lerRolo(0);
+        sonda.naMao = el.classList.contains('na-mao') + ' ' + (pista.style.transform || 'sem transform escrito');
+        // Largada sem parar: segue com o balanço (em 0,3 s anda bem mais do que andaria sozinha), vai abrandando e a animação volta a
+        // pegar nela. Lê-se a posição DE QUADRO EM QUADRO durante 4,8 s: nunca recua, nunca dá um salto (a entrega da faixa à
+        // animação, no fim do balanço, é o sítio onde um motor podia mostrar um quadro fora do sítio) e acaba à sua velocidade.
+        const quadro = () => new Promise((ok) => (window.requestAnimationFrame ? window.requestAnimationFrame(() => ok()) : setTimeout(ok, 16)));
+        const largar = async () => {
+          dedo('cima', 100, y0 + 30);
+          const t0 = performance.now(), am = [[0, lerRolo(0)]];
+          while (performance.now() - t0 < 4800) { await quadro(); am.push([performance.now() - t0, lerRolo(0)]); }
+          const em = (ms) => am.find((x) => x[0] >= ms) || am[am.length - 1];
+          // a velocidade logo a seguir a largar (px por ms) é a maior que a faixa pode ter daí em diante
+          const v0 = Math.max(0.05, dif(am[0][1], em(120)[1]) / Math.max(1, em(120)[0]));
+          let recuo = 0, salto = 0;
+          for (let i = 1; i < am.length; i++) { const d = dif(am[i - 1][1], am[i][1]), dt = am[i][0] - am[i - 1][0]; recuo = Math.min(recuo, d); salto = Math.max(salto, d - (v0 * 1.3 + 0.05) * dt); }
+          return { balanco: dif(am[0][1], em(300)[1]), depois: dif(em(3600)[1], am[am.length - 1][1]), recuo: Math.round(recuo * 10) / 10, salto: Math.round(salto * 10) / 10, quadros: am.length, v0: Math.round(v0 * 100) / 100 };
+        };
+        let fim = await largar();
+        if (!(fim.balanco >= 60)) {                             // (um soluço da máquina entre os dois últimos movimentos tira o balanço: repete-se uma vez)
+          dedo('baixo', 300, y0); await esperar(60); await levar(); fim = await largar(); sonda.repetiu = true;
+        }
+        sonda.noFim = an.map((a) => a.playState).join(',') + (el.classList.contains('na-mao') ? ' ainda na mão' : '') + (pista.style.transform ? ' com transform escrito' : '');
+        // para baixo (só com toques): nenhum movimento é prevenido e a faixa não é levada
+        let vertical = null;
+        if (porToques) {
+          const v0 = lerRolo(0); dedo('baixo', 200, y0 - 40); let pv = 0; for (let i = 1; i <= 10; i++) { if (dedo('move', 200 + i * 2, y0 - 40 + i * 20)) pv++; await esperar(16); } const v1 = lerRolo(0);
+          dedo('cima', 220, y0 + 160); await esperar(200);
+          vertical = { prevenidos: pv, levou: dif(v0, v1), naMao: el.classList.contains('na-mao'), estado: an.map((a) => a.playState).join(',') };
+        }
+        // e, já largada, se mudar o tempo à mão move a faixa (o que a roda e a tecla Tab fazem por dentro)
         if (an[0]) { const a = an[0], q0 = lerRolo(0); try { a.pause(); a.currentTime = (+a.currentTime || 0) + 2000; await esperar(60); sonda.tempoAMao = dif(q0, lerRolo(0)); } catch (e) { sonda.tempoAMao = 'erro: ' + e.message; } try { a.play(); } catch (e) {} }
-        return { parado: dif(p1, p2), levou: dif(p2, p3), depois: dif(p4, p5), abriuFotografia: !document.getElementById('galeria-ecra').hidden, sonda };
-      }, lerRolo.toString());
+        return { parado: dif(p1, p2), levou: dif(p2, p3), prevenidos, balanco: fim.balanco, depois: fim.depois, recuo: fim.recuo, salto: fim.salto, quadros: fim.quadros, v0: fim.v0, vertical, abriuFotografia: !document.getElementById('galeria-ecra').hidden, sonda };
+      }, [lerRolo.toString(), nome === 'computador']);
     }
     r.erros = Array.from(new Set(erros)).slice(0, 6);
     res.push(r); await ctx.close();
@@ -328,8 +376,14 @@ async function medirRolo(page, k) {
     m.sozinhos.filter((s) => !(s.px >= 20)).forEach((s) => falhas.push(`${q}: as fotografias de «${s.rolo}» não andam sozinhas (${s.px} px em 1,5 s; têm de andar pelo menos 20)`));
     if (m.gesto) {
       if (Math.abs(m.gesto.parado) > 1) falhas.push(`${q}: com o dedo parado em cima, as fotografias continuaram a andar (${m.gesto.parado} px)`);
-      if (!(m.gesto.levou > 150 && m.gesto.levou < 260)) falhas.push(`${q}: o dedo 200 px para a esquerda não levou as fotografias (${m.gesto.levou} px; sonda ${JSON.stringify(m.gesto.sonda)})`);
-      if (!(m.gesto.depois >= 15)) falhas.push(`${q}: depois de largadas, as fotografias não continuaram a andar (${m.gesto.depois} px em 1,2 s)`);
+      // (a faixa pega no dedo no primeiro passo, de 20 px: dos 200 px do gesto vai colada a ele em 180)
+      if (!(m.gesto.levou > 150 && m.gesto.levou < 205)) falhas.push(`${q}: o dedo 200 px para a esquerda (a fugir 30 px para baixo) não levou as fotografias coladas a ele (${m.gesto.levou} px; sonda ${JSON.stringify(m.gesto.sonda)})`);
+      if (m.gesto.sonda.porToques && m.gesto.prevenidos !== 10) falhas.push(`${q}: com o dedo a levar as fotografias para o lado, só ${m.gesto.prevenidos} de 10 movimentos foram prevenidos: no iPhone a página ficava com o gesto a meio e a faixa largava-se («parece que tem arrasto»)`);
+      if (!(m.gesto.balanco >= 60)) falhas.push(`${q}: largadas a meio do gesto, as fotografias não seguiram com o balanço (${m.gesto.balanco} px em 0,3 s; sonda ${JSON.stringify(m.gesto.sonda)})`);
+      if (m.gesto.recuo < -2 || m.gesto.salto > 10) falhas.push(`${q}: depois de largadas, as fotografias deram um salto ou recuaram (recuo ${m.gesto.recuo} px, salto ${m.gesto.salto} px, em ${m.gesto.quadros} quadros): a entrega da faixa à animação não pode ver-se`);
+      if (!(m.gesto.depois >= 15 && m.gesto.depois <= 160)) falhas.push(`${q}: depois do balanço, as fotografias não voltaram a andar sozinhas à sua velocidade (${m.gesto.depois} px em 1,2 s; sonda ${JSON.stringify(m.gesto.sonda)})`);
+      if (m.gesto.sonda.js && !/^running$/.test(m.gesto.sonda.noFim)) falhas.push(`${q}: depois do gesto, a faixa não ficou entregue à sua animação (${m.gesto.sonda.noFim})`);
+      if (m.gesto.vertical && (m.gesto.vertical.prevenidos || Math.abs(m.gesto.vertical.levou) > 40 || m.gesto.vertical.naMao)) falhas.push(`${q}: o dedo para baixo, por cima das fotografias, foi tomado pela faixa (${JSON.stringify(m.gesto.vertical)}): tem de ficar para a página, que rola`);
       if (m.gesto.abriuFotografia) falhas.push(`${q}: levar as fotografias com o dedo abriu uma fotografia em grande`);
     }
   }
@@ -392,5 +446,5 @@ async function medirRolo(page, k) {
   fs.writeFileSync(`${out}/geometria-${motor}.json`, JSON.stringify(res, null, 1));
   console.log(JSON.stringify(res, null, 1));
   if (falhas.length) { console.error(`GEOMETRIA FALHOU (${motor}):\n  ` + falhas.join('\n  ')); process.exit(1); }
-  console.log(`geometria OK em ${motor}: sem rolagem horizontal, fotografias a encher as caixas e carregadas, painel dentro da largura, menu a levar ao destino, a fotografia da capa a ficar para trás ao rolar, fotografias a andar sozinhas (também sem JavaScript e com «reduzir movimento») e a deixarem-se levar, e a pílula de descer ao centro, nunca por cima de texto, a levar à secção seguinte e, no fim, ao topo`);
+  console.log(`geometria OK em ${motor}: sem rolagem horizontal, fotografias a encher as caixas e carregadas, painel dentro da largura, menu a levar ao destino, a fotografia da capa a ficar para trás ao rolar, fotografias a andar sozinhas (também sem JavaScript e com «reduzir movimento»), a irem coladas ao dedo e a seguirem com o balanço, e a pílula de descer ao centro, nunca por cima de texto, a levar à secção seguinte e, no fim, ao topo`);
 })().catch((e) => { console.error(e); process.exit(1); });

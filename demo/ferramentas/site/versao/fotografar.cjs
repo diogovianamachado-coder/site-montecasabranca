@@ -1,12 +1,14 @@
 // Fotografa uma versão do site PARTE A PARTE, no computador (1280) e no telemóvel (390), para o registo de versões (docs/versoes/).
-// Uso: node fotografar.cjs <base> <pasta de saída>          (chamado por fotografar.sh, que monta o servidor da versão pedida)
+// Uso: node fotografar.cjs <base> <pasta de saída> [caminho]   (chamado por fotografar.sh, que monta o servidor da versão pedida)
+//   [caminho]: a página a fotografar; por omissão «/» (a portuguesa); «/en/» fotografa a inglesa (desde a versão 10)
 // As partes têm o mesmo nome em todas as versões, para se poderem pôr lado a lado: capa, a casa, os espaços, o fecho, Montemor,
 // a galeria, antes de chegar, quem já ficou, contactos, o menu e o painel das datas. Cada parte tem uma lista de alternativas porque
 // os nomes no código mudaram de versão para versão (ex.: «#casa» na V1, «#a-casa» na V2).
 const { chromium } = require('playwright');
 const fs = require('fs');
-const [base, out] = process.argv.slice(2);
-if (!base || !out) { console.error('uso: node fotografar.cjs <base> <pasta de saída>'); process.exit(2); }
+const [base, out, caminho = '/'] = process.argv.slice(2);
+if (!base || !out) { console.error('uso: node fotografar.cjs <base> <pasta de saída> [caminho]'); process.exit(2); }
+const ingles = /\/en\//.test(caminho);
 fs.mkdirSync(out, { recursive: true });
 
 const PARTES = [
@@ -26,16 +28,19 @@ const PARTES = [
 const ALTURA_MAX = { '1280': 4600, '390': 6400 }; const ALTURA_GALERIA = { '1280': 1500, '390': 1900 };
 
 (async () => {
-  const browser = await chromium.launch();
+  // A língua do próprio browser (não só a da página): é ela que escreve os campos de data («15/01/2027», como num telemóvel
+  // português ou inglês; sem isto o browser das capturas escrevia-os à americana, «01/15/2027»).
+  const lingua = ingles ? 'en-GB' : 'pt-PT', regiao = lingua.replace('-', '_');
+  const browser = await chromium.launch({ args: ['--lang=' + lingua], env: Object.assign({}, process.env, { LANGUAGE: regiao, LC_ALL: regiao + '.UTF-8', LANG: regiao + '.UTF-8' }) });
   const indice = { base, partes: {}, erros: {} };
   for (const [nome, vp, movel, escala] of [['1280', { width: 1280, height: 800 }, false, 1], ['390', { width: 390, height: 844 }, true, 2]]) {
-    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: escala, locale: 'pt-PT', hasTouch: movel, isMobile: movel, reducedMotion: 'no-preference' });
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: escala, locale: ingles ? 'en-GB' : 'pt-PT', hasTouch: movel, isMobile: movel, reducedMotion: 'no-preference' });
     const page = await ctx.newPage(); const erros = [];
     page.on('pageerror', e => erros.push('pageerror: ' + e.message));
     const foto = (ficheiro, opcoes = {}) => page.screenshot(Object.assign({ path: `${out}/${ficheiro}-${nome}.jpg`, type: 'jpeg', quality: 68 }, opcoes));
     const registar = (parte) => { (indice.partes[parte] = indice.partes[parte] || []).push(nome); };
 
-    await page.goto(base + '/', { waitUntil: 'networkidle' }); await page.waitForTimeout(1500);
+    await page.goto(base + caminho, { waitUntil: 'networkidle' }); await page.waitForTimeout(1500);
     // No telemóvel: as partes fotografam-se com «fullPage» e, no Chromium, essa fotografia faz o telemóvel simulado responder como um
     // computador com rato («hover: hover», «pointer: fine»). Para as capturas saírem como num telemóvel a sério, tiram-se da folha de
     // estilos as regras que só valem com rato (por exemplo as setas das sequências, que num ecrã de toque não existem).
@@ -74,6 +79,15 @@ const ALTURA_MAX = { '1280': 4600, '390': 6400 }; const ALTURA_GALERIA = { '1280
       await foto(parte, { fullPage: true, clip: r }); registar(parte);
     }
     await semBarra.evaluate((e) => e.remove());
+    // 2b. O álbum inteiro («Ver todas as fotografias», desde a versão 6), com a barra de baixo como estiver nessa versão (na versão 10
+    //     passou a ficar à vista por cima do álbum: Diogo, 3/12/2026, «A galeria perde o menu quando se pede para ver tudo»)
+    try {
+      if (await page.$('#ver-todas')) {
+        await page.evaluate(() => { window.dispatchEvent(new Event('wheel')); document.getElementById('ver-todas').scrollIntoView({ block: 'center' }); }); await page.waitForTimeout(900);
+        await page.click('#ver-todas', { timeout: 4000 }); await page.waitForTimeout(900); await foto('06-galeria-ver-todas'); registar('06-galeria-ver-todas');
+        await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+      }
+    } catch (e) { erros.push('ver todas: ' + e.message.split('\n')[0]); }
     // 3. O menu completo e o painel das datas (com uma conta feita), com a barra de baixo à vista
     await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight * 1.6))); await page.waitForTimeout(900);
     try {

@@ -12,7 +12,7 @@
         <?php foreach ($A['citacoes'] as $i => [$texto, $plataforma, $quando, $traduzida]): ?>
         <li class="citacao<?= $i === 0 ? ' ativa' : '' ?>">
           <blockquote class="serif"><?= e($texto) ?></blockquote>
-          <p class="citacao-origem"><?= e($plataforma) ?> · <?= e($quando) ?><?= $traduzida ? ' · tradução' : '' ?></p>
+          <p class="citacao-origem"><?= e($plataforma) ?> · <?= e($quando) ?><?= $traduzida ? ' · ' . e(u('traducao')) : '' ?></p>
         </li>
         <?php endforeach; ?>
       </ul>

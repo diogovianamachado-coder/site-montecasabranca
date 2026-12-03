@@ -1,12 +1,18 @@
 <?php
 // Monte Casa Branca · página única. Os textos vêm de conteudo.php; os factos de inc/factos.php.
+// Versão 10 (3/12/2026): a mesma página serve as duas línguas. Na raiz é em português; /en/ (en/index.php) define MCB_LINGUA = 'en'
+// e chama este ficheiro: os textos passam a vir de conteudo.en.php e os endereços das fotografias, dos ficheiros e das portas
+// levam «../» à frente ($B). As fotografias e a estrutura são as mesmas.
 declare(strict_types=1);
 require __DIR__ . '/inc/util.php';
 
 $cfg = mcb_config();
+$LINGUA = mcb_lingua();          // 'pt' ou 'en'
+$B = mcb_base();                 // '' na raiz, '../' em /en/
 $F = mcb_factos();
 $C = mcb_conteudo();
 $SITE = rtrim($cfg['SITE_URL'], '/');
+$URL = ['pt' => $SITE . '/', 'en' => $SITE . '/en/'];   // o endereço da página em cada língua
 $versao = (string)max((int)@filemtime(__DIR__ . '/assets/css/site.css'), (int)@filemtime(__DIR__ . '/assets/js/site.js'));
 
 // Capa: a opção escolhida em conteudo.php (a 1, desde 15/11/2026). Se houver mais do que uma opção em 'capas', no ensaio
@@ -33,16 +39,16 @@ if (preg_match('/^(novo\.|127\.0\.0\.1|localhost)/i', $anfitriao)) {
 $PERGUNTAS = array_map(fn($p) => [$p[0], str_replace('{saida_tardia}', $F['saida_tardia'], $p[1])], $C['perguntas']);
 
 // JSON-LD (VacationRental + FAQPage), portado de lovable/src/lib/seo.ts
-$imagens = [$SITE . '/' . foto_url($C['imagem_partilha'])];
+$imagens = [foto_abs($SITE, $C['imagem_partilha'])];
 foreach ($C['galeria']['albuns'] as $al) {
     if (!empty($al['sem_schema'])) continue;   // Montemor-o-Novo não são fotografias da casa
-    foreach (array_slice($al['fotos'], 0, 3) as $f) $imagens[] = $SITE . '/' . foto_url($f['src']);
+    foreach (array_slice($al['fotos'], 0, 3) as $f) $imagens[] = foto_abs($SITE, $f['src']);
 }
 $imagens = array_values(array_unique($imagens));
 $m = $F['morada'];
 $jsonld = [
     ['@context' => 'https://schema.org', '@type' => ['VacationRental', 'LodgingBusiness'],
-        'name' => $F['nome'], 'url' => $SITE . '/', 'image' => $imagens, 'description' => $C['descricao'],
+        'name' => $F['nome'], 'url' => $URL[$LINGUA], 'image' => $imagens, 'description' => $C['descricao'],
         'telephone' => $F['telefone'], 'email' => $F['email'],
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => $m['rua'], 'addressLocality' => $m['localidade'] . ', ' . $m['concelho'], 'postalCode' => $m['codigo_postal'], 'addressRegion' => $m['regiao'], 'addressCountry' => $m['pais']],
         'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $F['coordenadas']['lat'], 'longitude' => $F['coordenadas']['lon']],
@@ -53,16 +59,16 @@ $jsonld = [
         'floorSize' => ['@type' => 'QuantitativeValue', 'value' => $F['area_m2'], 'unitCode' => 'MTK'],
         'petsAllowed' => true,
         'amenityFeature' => array_map(fn($n) => ['@type' => 'LocationFeatureSpecification', 'name' => $n, 'value' => true],
-            ['Piscina exterior ' . $F['piscina'], 'Ar condicionado em todas as divisões', 'Lareira na biblioteca', 'Cozinha equipada', 'Estacionamento']),
-        'identifier' => ['@type' => 'PropertyValue', 'name' => 'Registo de alojamento local', 'value' => $F['registo_al']],
+            array_map(fn($n) => str_replace('{piscina}', $F['piscina'], $n), $C['schema']['comodidades'])),
+        'identifier' => ['@type' => 'PropertyValue', 'name' => $C['schema']['registo'], 'value' => $F['registo_al']],
         'sameAs' => [$F['ligacoes']['airbnb'], $F['ligacoes']['booking'], $F['ligacoes']['vrbo'], $F['ligacoes']['instagram']],
-        'inLanguage' => 'pt-PT'],
-    ['@context' => 'https://schema.org', '@type' => 'FAQPage',
+        'inLanguage' => $C['lingua']['codigo']],
+    ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'inLanguage' => $C['lingua']['codigo'],
         'mainEntity' => array_map(fn($p) => ['@type' => 'Question', 'name' => $p[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $p[1]]], $PERGUNTAS)],
 ];
 ?>
 <!doctype html>
-<html lang="pt-PT">
+<html lang="<?= e($C['lingua']['codigo']) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -71,24 +77,29 @@ $jsonld = [
 <?php endif; ?>
 <title><?= e($C['titulo']) ?></title>
 <meta name="description" content="<?= e($C['descricao']) ?>">
-<link rel="canonical" href="<?= e($SITE) ?>/">
+<link rel="canonical" href="<?= e($URL[$LINGUA]) ?>">
+<?php // As duas línguas da mesma página, para os motores de busca e os assistentes (quem não lê português fica com a inglesa). ?>
+<link rel="alternate" hreflang="pt-PT" href="<?= e($URL['pt']) ?>">
+<link rel="alternate" hreflang="en" href="<?= e($URL['en']) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= e($URL['en']) ?>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($C['titulo']) ?>">
 <meta property="og:description" content="<?= e($C['descricao']) ?>">
-<meta property="og:image" content="<?= e($SITE . '/' . foto_url($C['imagem_partilha'])) ?>">
-<meta property="og:url" content="<?= e($SITE) ?>/">
-<meta property="og:locale" content="pt_PT">
+<meta property="og:image" content="<?= e(foto_abs($SITE, $C['imagem_partilha'])) ?>">
+<meta property="og:url" content="<?= e($URL[$LINGUA]) ?>">
+<meta property="og:locale" content="<?= e($C['lingua']['og']) ?>">
+<meta property="og:locale:alternate" content="<?= $LINGUA === 'en' ? 'pt_PT' : 'en_GB' ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f1ea">
-<link rel="icon" href="assets/img/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icone-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=2">
+<link rel="icon" href="<?= e($B) ?>assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= e($B) ?>assets/img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= e($B) ?>assets/img/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= e($B) ?>assets/img/icone-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= e($B) ?>assets/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=<?= e($versao) ?>">
+<link rel="stylesheet" href="<?= e($B) ?>assets/css/site.css?v=<?= e($versao) ?>">
 <?php if ($capaM): // a fotografia da capa: a variante de telemóvel até 767 px, a grande daí para cima ?>
 <link rel="preload" as="image" href="<?= e($capaM) ?>" media="(max-width: 767px)" fetchpriority="high">
 <link rel="preload" as="image" href="<?= e(foto_url($CAPA['foto']['src'])) ?>" media="(min-width: 768px)" fetchpriority="high">
@@ -100,7 +111,7 @@ $jsonld = [
 <?php endforeach; ?>
 </head>
 <body>
-<a class="saltar" href="#a-casa">Saltar para o conteúdo</a>
+<a class="saltar" href="#a-casa"><?= e(u('saltar')) ?></a>
 
 <?php require __DIR__ . '/partes/inicio.php'; ?>
 <main>
@@ -125,6 +136,6 @@ require __DIR__ . '/partes/contactos.php';
 require __DIR__ . '/partes/dock.php';
 ?>
 
-<script src="assets/js/site.js?v=<?= e($versao) ?>" defer></script>
+<script src="<?= e($B) ?>assets/js/site.js?v=<?= e($versao) ?>" defer></script>
 </body>
 </html>

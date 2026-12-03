@@ -1,12 +1,14 @@
-/* Monte Casa Branca · interação (JavaScript nativo, sem dependências). Versão 4, 17/11/2026; a pílula de descer na versão 6, 19/11/2026.
+/* Monte Casa Branca · interação (JavaScript nativo, sem dependências). Versão 4, 17/11/2026; a pílula de descer na versão 6, 19/11/2026;
+   as duas línguas, o dedo por toques nas faixas e a barra de baixo com o álbum inteiro aberto na versão 10, 3/12/2026.
    Blocos: ligações internas · a capa (a fotografia fica para trás ao rolar) · revelar ao rolar · barra de baixo · a pílula de descer · rolos de fotografias · camadas (menu, painel, fotografia) ·
    álbuns · fotografia em ecrã inteiro · frases de quem já ficou · painel das datas (calendário via api/ocupacao.php, conta via
    api/tarifa.php, tempo via api/tempo.php, pedido via api/prereserva.php).
    Regras, por causa do Safari do iPhone (na versão 2 a página prendia; na 3 as fotografias quase não se mexiam):
    · o movimento das fotografias é da folha de estilos (site.css, «Rolos»): uma animação que o browser corre sozinho. Aqui só se
-     trata do que a pessoa faz (parar, levar, abrir). Nada aqui mexe na rolagem da página nem empurra nada a cada instante; a única
-     coisa que acompanha a rolagem é a posição da fotografia da capa (a paralaxe da versão 2, só com o que a rolagem já mudou);
-     a pílula de descer só vê o que tem por baixo e muda de classe;
+     trata do que a pessoa faz (parar, levar, abrir). Nada aqui mexe na rolagem da página nem empurra nada a cada instante: só
+     enquanto um dedo leva uma faixa, e nos dois ou três segundos do balanço depois de a largar, é que a posição dela é escrita
+     aqui. A única coisa que acompanha a rolagem é a posição da fotografia da capa (a paralaxe da versão 2, só com o que a
+     rolagem já mudou); a pílula de descer só vê o que tem por baixo e muda de classe;
    · o menu, o painel e a fotografia em grande não bloqueiam a rolagem da página (nada de overflow: hidden no body);
    · ao escolher um destino no menu, o menu fecha e a página vai direta para lá, sem animação; a chegada é sempre conferida;
    · cada bloco arranca dentro de «seguro()»: se um falhar, os outros continuam a funcionar. */
@@ -17,8 +19,11 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var reduz = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var abertas = [];                                       // camadas abertas (menu, painel, fotografia)
-  var T = {}; try { T = JSON.parse(($('#textos') || {}).textContent || '{}'); } catch (e) { T = {}; }   // textos do painel (conteudo.php)
+  var T = {}; try { T = JSON.parse(($('#textos') || {}).textContent || '{}'); } catch (e) { T = {}; }   // textos da página (conteudo.php, na língua dela)
+  var BASE = typeof T.base === 'string' ? T.base : '', LINGUA = T.lingua === 'en' ? 'en' : 'pt';   // a raiz do site vista da página ('' ou '../') e a língua
   function txt(k, alt) { return T[k] || alt || ''; }
+  // Um texto com partes a trocar: tx('por_noite', '{valor} por noite', { valor: '330 €' })
+  function tx(k, alt, v) { var t = txt(k, alt), a; for (a in v) if (Object.prototype.hasOwnProperty.call(v, a)) t = t.split('{' + a + '}').join(String(v[a])); return t; }
   function dois(n) { return (n < 10 ? '0' : '') + n; }
   function seguro(nome, fn) { try { fn(); } catch (e) { if (window.console && console.error) console.error('site.js · ' + nome + ': ' + (e && e.message ? e.message : e)); } }
   function alturaRolada() { return window.pageYOffset || raiz.scrollTop || 0; }
@@ -26,7 +31,12 @@
   /* ---- Camadas (menu, painel, fotografia): abrir e fechar ----
      Abrir é só mostrar o elemento; fechar é só escondê-lo. Nada é posto nem tirado do <body>. Com uma camada aberta, as fotografias
      por trás ficam paradas (aoMudarCamadas → «Rolos»). */
-  function aoMudarCamadas() { for (var i = 0; i < rolos.length; i++) acertarRolo(rolos[i]); pilulaAcertar(); frasesAcertar(); voltarAcertar(); }
+  function aoMudarCamadas() {
+    for (var i = 0; i < rolos.length; i++) acertarRolo(rolos[i]);
+    // Com o álbum inteiro aberto, a barra de baixo fica à vista por cima dele (site.css, «com-album»; versão 10).
+    if (abertas.indexOf('album-ecra') >= 0) raiz.classList.add('com-album'); else raiz.classList.remove('com-album');
+    pilulaAcertar(); frasesAcertar(); voltarAcertar();
+  }
   var pilulaAcertar = function () {};                    // a pílula de descer (bloco «A pílula»); até ela arrancar, não faz nada
   var frasesAcertar = function () {};                    // as frases de quem já ficou param com uma camada aberta (bloco «Quem já ficou»)
   var voltarAcertar = function () {};                    // o botão «Voltar onde estava» esconde-se com uma camada aberta
@@ -75,6 +85,7 @@
       ev.preventDefault();
       var doMenu = !!a.closest('#menu');
       if (doMenu) fechar('menu', true);
+      fechar('album-ecra', true);                          // o álbum inteiro, se estava aberto por trás do menu, sai do caminho
       aoSaltar(alvo);
       irPara(alvo, !doMenu);
       if (ev.detail === 0) { if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1'); try { alvo.focus({ preventScroll: true }); } catch (e) {} }   // veio do teclado
@@ -296,7 +307,7 @@
       tVer = null;
       var alto = !!(dock && dock.classList.contains('visivel')), fim = noFim();
       if (alto !== p.classList.contains('alto')) { p.classList.toggle('alto', alto); setTimeout(acertar, 620); }   // depois de subir ou descer, ver outra vez
-      if (fim !== p.classList.contains('topo')) { p.classList.toggle('topo', fim); p.setAttribute('aria-label', fim ? 'Voltar ao topo' : 'Descer para a secção seguinte'); }
+      if (fim !== p.classList.contains('topo')) { p.classList.toggle('topo', fim); p.setAttribute('aria-label', fim ? (p.getAttribute('data-topo') || 'Voltar ao topo') : (p.getAttribute('data-descer') || 'Descer para a secção seguinte')); }
       var teclado = false; try { teclado = p.matches(':focus-visible'); } catch (e) {}
       var esconder = abertas.length > 0 || (!teclado && porCimaDeTexto());
       if (esconder) { clearTimeout(tMostrar); tMostrar = null; p.classList.add('apagada'); }
@@ -335,22 +346,39 @@
      mobile ou o rato, acelerar ou parar. Não precisa de dizer que tem fotos. A dinâmica do site mostra essa parte.»
      O movimento é sempre uma animação que o browser corre sozinho (só transform, sem temporizadores, sem esperar que a página
      pare). A folha de estilos tem uma (site.css, «Rolos»), que anda mesmo que este ficheiro não corra. Quando este ficheiro corre,
-     troca-a por uma igual criada aqui (element.animate), à mesma velocidade e no mesmo sítio: é a que o dedo e o rato conseguem
-     parar e levar em qualquer browser. (Na primeira versão pegava-se na animação da folha de estilos com getAnimations(); num
-     Chromium mais antigo, o dos testes do GitHub, o dedo e o rato deixaram de lhe conseguir tocar.) O que a pessoa faz:
+     troca-a por uma igual criada aqui (element.animate), à mesma velocidade e no mesmo sítio. O que a pessoa faz:
      · «parar»: enquanto o dedo ou o botão do rato estão carregados em cima da faixa, ela fica parada; ao largar, continua. O rato
-       por cima das fotografias, parado ou a mexer-se, não as pára (versão 7; Diogo, 19/11/2026: «quando o rato do pc está
-       estacionado em cima da foto a régua para. não deve parar. o rato deverá estar livre»);
-     · «acelerar»: arrastar para um lado ou para o outro leva a faixa (anda-se com o tempo da animação para a frente ou para trás);
-       ao largar, a faixa continua com o balanço do gesto até voltar à sua velocidade. O dedo para cima e para baixo rola a página
-       (touch-action: pan-y na folha de estilos); a roda ou o trackpad para os lados também levam a faixa;
+       por cima das fotografias, parado ou a mexer-se, não as pára (versão 7; Diogo, 19/11/2026: «o rato deverá estar livre»);
+     · «levar»: arrastar para um lado ou para o outro leva a faixa, colada ao dedo; ao largar, ela continua com o balanço do gesto,
+       como a rolagem do próprio telemóvel, e vai abrandando até voltar à sua velocidade. O dedo para cima e para baixo rola a
+       página; a roda ou o trackpad para os lados também levam a faixa;
      · um toque sem arrastar abre a fotografia em grande (bloco «Fotografia»);
      · as faixas afastadas do ecrã ficam paradas e sem camadas («longe»); ao aproximarem-se recomeçam na primeira fotografia, que é
        a principal do capítulo, e as fotografias que faltam começam logo a carregar;
      · com o menu, o painel ou uma fotografia abertos, as faixas por trás ficam paradas.
+     Versão 10 (Diogo, 3/12/2026, com a versão 9 no iPhone: «Quando tocamos com o dedo para andar para o lado, parece que tem
+     arrasto e não é tão rápido»). Até aqui o dedo era seguido por acontecimentos de ponteiro, e a faixa mexia-se andando com o
+     tempo da animação parada. Dois defeitos, os dois no iPhone: (1) num gesto para o lado, o polegar desvia-se sempre uns
+     milímetros para cima ou para baixo; o Safari tomava isso por rolagem da página, ficava com o gesto a meio e a faixa
+     largava-se sozinha; (2) o balanço depois de largar era curto (a velocidade media-se só nos dois últimos instantes e perdia-se
+     em menos de meio segundo). Agora:
+     · o dedo trata-se por acontecimentos de toque: mal o gesto se mostra para o lado (seis píxeis, e mais para o lado do que
+       para cima ou para baixo: a regra de sempre dos carrosséis, 45 graus), cada movimento é «prevenido» e a página não pode
+       ficar com ele; se for mais para cima ou para baixo, não se toca em nada e a página rola como sempre. O rato e a caneta
+       continuam por acontecimentos de ponteiro;
+     · enquanto a faixa está «na mão» (segura, levada ou a deslizar com o balanço), a posição é escrita diretamente na pista
+       (transform em píxeis, a maneira de todos os carrosséis) e a animação fica de fora; no fim a animação volta a pegar nela, no
+       sítio exato onde ficou;
+     · o balanço: a velocidade do dedo mede-se nos últimos 100 ms do gesto e a faixa vai-se chegando à sua velocidade de sempre
+       como a rolagem do telemóvel abranda (decaimento exponencial, TAU). É o único sítio deste ficheiro que anda de quadro em
+       quadro, dois ou três segundos depois de largar.
      Nos browsers sem element.animate fica a animação da folha de estilos e só o «parar» (classe «parado»). */
   var comRato = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var comToques = 'ontouchstart' in window;              // há acontecimentos de toque: o dedo trata-se por eles
   var rolos = [], ultimoTab = 0;
+  var TAU = 500, VMAX = 6;                                // o balanço: em quanto tempo se perde (ms; o da rolagem do iPhone) e a velocidade máxima (px por ms)
+  var proximoQuadro = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(f, 16); }, cancelarQuadro = window.cancelAnimationFrame ? function (q) { window.cancelAnimationFrame(q); } : function (q) { clearTimeout(q); };   // só para o balanço (a bateria confere que é o único sítio)
+  function agora() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
   d.addEventListener('keydown', function (ev) { if (ev.key === 'Tab') ultimoTab = Date.now(); }, true);
   function mod(a, n) { return ((a % n) + n) % n; }
   function duracaoCss(pista) {                            // a duração da volta na folha de estilos (com os tamanhos e o «reduzir movimento»), em ms
@@ -367,7 +395,7 @@
   function tempoDe(a) { try { return ms(a.currentTime); } catch (e) { return 0; } }
   function medidasDe(r, a) {                              // a duração de uma volta (ms) e o comprimento de uma série (px)
     var dur = r.dur || 0;                                 // a que se deu ao criar a animação (não depende do browser a saber dizer)
-    if (!(dur > 0)) { try { dur = ms(a.effect.getComputedTiming().duration); } catch (e) { dur = 0; } }
+    if (!(dur > 0) && a) { try { dur = ms(a.effect.getComputedTiming().duration); } catch (e) { dur = 0; } }
     var per = r.pista.scrollWidth / 2;
     if (!(per > 0)) { var s = $('.rolo-serie', r.pista); per = s ? s.getBoundingClientRect().width : 0; }
     return dur > 0 && per > 0 ? { dur: dur, per: per } : null;
@@ -388,67 +416,150 @@
     var anda = r.perto && !r.preso && !r.foco && !abertas.length, a = r.anim;
     // Sem animação criada aqui (browser antigo), o «parar» faz-se pela folha de estilos (classe «parado»).
     if (!a) { if (anda) r.el.classList.remove('parado'); else r.el.classList.add('parado'); return; }
+    if (r.mao) return;                                    // na mão de quem a leva (ou a deslizar com o balanço): a animação está de fora
     try {
       if (!r.perto) { if (a.playState !== 'idle') a.cancel(); return; }      // longe: sem animação; ao voltar, recomeça na primeira fotografia
       if (anda) { if (a.playState !== 'running') a.play(); }
       else if (a.playState !== 'paused') a.pause();
     } catch (e) {}
   }
-  function pararBalanco(r) { if (r.balanco) { clearInterval(r.balanco); r.balanco = null; } }
-  function soltar(r) { pararBalanco(r); r.preso = false; acertarRolo(r); }
-  function balanco(r) {                                   // depois de largar: a faixa continua com a velocidade do gesto e abranda
-    var dt = r.tb - r.ta, v = dt > 0 && dt < 120 ? (r.xb - r.xa) / dt : 0;   // px por ms; negativo = para a esquerda (o sentido da faixa)
-    var a = animacaoDe(r), m = a ? medidasDe(r, a) : null;
-    if (!m || Math.abs(v) < 0.25) { soltar(r); return; }
-    var natural = m.per / m.dur, ultimo = Date.now();
-    v = Math.max(-3.5, Math.min(3.5, v)); r.preso = true;
-    r.balanco = setInterval(function () {
-      var agora = Date.now(), passo = Math.min(48, agora - ultimo); ultimo = agora;
-      v *= Math.pow(0.94, passo / 16);
-      if ((v < 0 && -v <= natural * 1.2) || (v >= 0 && v < 0.02)) { soltar(r); return; }
-      try { a.currentTime = mod(tempoDe(a) - v * passo / m.per * m.dur, m.dur); } catch (e) { soltar(r); }
-    }, 16);
+  /* «Na mão»: a posição da faixa (r.x, os píxeis já andados para a esquerda, entre 0 e uma série) é escrita na pista e a animação
+     sai; «devolver» põe a animação outra vez a mandar, a partir desse sítio. As duas coisas acontecem no mesmo instante: não há salto. */
+  function escrever(r) { r.pista.style.transform = 'translate3d(' + (-Math.round(r.x * 10) / 10) + 'px, 0, 0)'; }
+  function porNaMao(r) {
+    if (r.mao) return true;
+    var a = r.anim, m = a ? medidasDe(r, a) : null; if (!m) return false;
+    r.per = m.per; r.x = mod(tempoDe(a) / m.dur, 1) * m.per;
+    escrever(r);
+    try { a.cancel(); } catch (e) {}
+    r.mao = true; r.el.classList.add('na-mao');
+    return true;
   }
+  function devolver(r) {
+    if (!r.mao) return;
+    var a = r.anim, m = a ? medidasDe(r, a) : null;
+    r.mao = false; r.el.classList.remove('na-mao');
+    if (a && m) { try { a.play(); a.currentTime = mod(r.x / m.per, 1) * m.dur; } catch (e) {} }
+    r.pista.style.transform = '';
+  }
+  function pararBalanco(r) { if (r.balanco) { cancelarQuadro(r.balanco); r.balanco = null; } }
+  function soltar(r) { pararBalanco(r); devolver(r); r.preso = false; acertarRolo(r); }
+  // A velocidade do dedo no fim do gesto (px por ms; positiva para a direita): a média dos últimos 100 ms. Se o dedo parou antes de
+  // largar, é zero.
+  function velocidadeDe(r, t) {
+    var am = r.amostras, n = am.length; if (n < 2) return 0;
+    var ult = am[n - 1]; if (t - ult[0] > 90) return 0;
+    var i = n - 1; while (i > 0 && ult[0] - am[i - 1][0] <= 100) i--;
+    var dt = ult[0] - am[i][0];
+    return dt > 0 ? (ult[1] - am[i][1]) / dt : 0;
+  }
+  // O balanço: depois de largar, a faixa segue com a velocidade do gesto e vai-se chegando à sua (para a esquerda, devagar), como a
+  // rolagem do telemóvel abranda. Um gesto para a direita abranda, pára e a faixa retoma o seu caminho, sem solavancos.
+  function lancar(r, t) {
+    var a = r.anim, m = a ? medidasDe(r, a) : null;
+    if (!m || !r.mao) { soltar(r); return; }
+    var natural = m.per / m.dur, v = Math.max(-VMAX, Math.min(VMAX, -velocidadeDe(r, t))), ultimo = agora();
+    if (Math.abs(v - natural) < 0.02) { soltar(r); return; }
+    r.per = m.per; r.preso = true;
+    var passo = function () {
+      var ag = agora(), dt = Math.max(0, Math.min(64, ag - ultimo)), k = Math.exp(-dt / TAU), antes = v; ultimo = ag;
+      v = natural + (antes - natural) * k;
+      r.x = mod(r.x + natural * dt + (antes - natural) * TAU * (1 - k), r.per);   // o caminho andado neste bocadinho (a conta exata)
+      escrever(r);
+      if (Math.abs(v - natural) < 0.006) { r.balanco = null; soltar(r); return; }
+      r.balanco = proximoQuadro(passo);
+    };
+    r.balanco = proximoQuadro(passo);
+  }
+  /* Um gesto, venha do dedo (toques) ou do rato (ponteiro): começar → mover → acabar.
+     r.fase: 'espera' (carregou e ainda não se sabe para onde vai; a faixa está parada debaixo do dedo) · 'leva' (vai para o lado: a
+     faixa segue-o) · 'pagina' (vai para cima ou para baixo: é a página que rola, a faixa já anda outra vez). */
+  function comecar(r, id, tipo, x, y, t) {
+    var deslizava = !!r.balanco;
+    pararBalanco(r);
+    r.id = id; r.tipo = tipo; r.fase = 'espera'; r.x0 = x; r.y0 = y; r.t0 = t; r.amostras = [[t, x]];
+    r.cortou = deslizava;                                 // um toque que pára a faixa a deslizar não abre a fotografia
+    r.preso = true; acertarRolo(r);
+  }
+  function mover(r, x, y, t) {                            // devolve true quando o gesto é da faixa (e a página não deve rolar)
+    if (r.fase !== 'espera' && r.fase !== 'leva') return false;
+    if (r.fase === 'espera') {
+      var dx = Math.abs(x - r.x0), dy = Math.abs(y - r.y0);
+      if (r.tipo === 'toque') {
+        if (dx < 6 && dy < 6) return false;               // ainda é cedo para saber
+        if (dx < dy) { r.fase = 'pagina'; soltar(r); return false; }   // mais para cima ou para baixo do que para o lado: é a página
+      } else if (dx < 6) return false;
+      if (!porNaMao(r)) { r.fase = 'pagina'; soltar(r); return false; }
+      r.fase = 'leva'; r.xd = x; r.xr = r.x; r.amostras = [[t, x]]; r.el.classList.add('a-levar');
+      return true;                                        // a faixa pega no sítio onde o dedo está: sem salto
+    }
+    r.x = mod(r.xr - (x - r.xd), r.per); escrever(r);
+    r.amostras.push([t, x]); if (r.amostras.length > 16) r.amostras.shift();
+    return true;
+  }
+  function acabar(r, t, cancelado) {
+    var fase = r.fase, demorou = t - r.t0 > 450, cortou = r.cortou;
+    r.id = null; r.fase = ''; r.cortou = false; r.el.classList.remove('a-levar');
+    // Depois de levar a faixa, de a segurar parada (um toque demorado) ou de a parar a meio do balanço, o toque não abre a fotografia.
+    if (fase === 'leva') { r.semClique = Date.now(); if (cancelado) soltar(r); else lancar(r, t); return; }
+    if (cortou || demorou) r.semClique = Date.now();
+    soltar(r);
+  }
+  function toqueDe(lista, id) { for (var i = 0; lista && i < lista.length; i++) if (lista[i].identifier === id) return lista[i]; return null; }
   function umRolo(el) {
     var pista = $('.rolo-pista', el); if (!pista) return;
-    var r = { el: el, pista: pista, anim: null, perto: true, preso: false, foco: false, levou: false,
-      id: null, toque: false, largar: null, x0: 0, t0: 0, m: null, xa: 0, xb: 0, ta: 0, tb: 0, ta0: 0, semClique: 0, balanco: null };
+    var r = { el: el, pista: pista, anim: null, dur: 0, perto: true, preso: false, foco: false,
+      mao: false, x: 0, per: 0,
+      id: null, tipo: '', fase: '', x0: 0, y0: 0, t0: 0, xd: 0, xr: 0, amostras: [], cortou: false, largar: null, semClique: 0, balanco: null };
     el._rolo = r; rolos.push(r);
     criarAnimacao(r);
-    var largar = function (ev) {
-      if (r.id === null || ev.pointerId !== r.id) return;
-      var levou = r.levou; r.id = null; r.levou = false; el.classList.remove('a-levar');
-      // Depois de levar a faixa, ou de a segurar parada (um toque demorado), o toque que sobra não abre a fotografia.
-      if (levou || ev.timeStamp - r.ta0 > 450) r.semClique = Date.now();
-      if (levou) balanco(r); else soltar(r);
+    // O dedo. O toque que começa e os movimentos que ainda não decidiram nada passam sem se lhes tocar (a página rola como sempre);
+    // quando o gesto é para o lado, cada movimento é prevenido, para a página não ficar com ele a meio.
+    el.addEventListener('touchstart', function (ev) {
+      var tq = ev.changedTouches && ev.changedTouches[0]; if (!tq) return;
+      if (r.id !== null && r.tipo === 'toque' && toqueDe(ev.touches, r.id)) return;      // já há um dedo na faixa: o segundo não conta
+      comecar(r, tq.identifier, 'toque', tq.clientX, tq.clientY, ev.timeStamp);
+    }, { passive: true });
+    el.addEventListener('touchmove', function (ev) {
+      if (r.id === null || r.tipo !== 'toque') return;
+      var tq = toqueDe(ev.changedTouches, r.id); if (!tq) return;
+      if (!mover(r, tq.clientX, tq.clientY, ev.timeStamp)) return;
+      if (ev.cancelable) ev.preventDefault();
+      else acabar(r, ev.timeStamp, false);                // o browser já ficou com o gesto: a faixa segue com o balanço que tinha
+    }, { passive: false });
+    var fimToque = function (ev) {
+      if (r.id === null || r.tipo !== 'toque' || !toqueDe(ev.changedTouches, r.id)) return;
+      acabar(r, ev.timeStamp, ev.type === 'touchcancel');
     };
-    r.largar = largar;
+    el.addEventListener('touchend', fimToque);
+    el.addEventListener('touchcancel', fimToque);
+    // O rato e a caneta (e o dedo, nos raros browsers com ponteiros mas sem acontecimentos de toque).
+    var doDedo = function (ev) { return ev.pointerType === 'touch' && comToques; };
     el.addEventListener('pointerdown', function (ev) {
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-      // Já havia um dedo (ou o rato) a segurar a faixa: um segundo dedo não conta. Mas se quem chega é o primeiro dedo, ou o rato,
-      // o toque anterior acabou sem o browser avisar: esquece-se, para a faixa nunca ficar presa a um toque que já não existe.
-      if (r.id !== null) { if (!ev.isPrimary) return; r.id = null; r.levou = false; el.classList.remove('a-levar'); }
-      pararBalanco(r);
-      var a = animacaoDe(r);
-      r.id = ev.pointerId; r.toque = ev.pointerType === 'touch'; r.x0 = ev.clientX; r.levou = false; r.preso = true;
-      r.t0 = a ? tempoDe(a) : 0; r.m = a ? medidasDe(r, a) : null;
-      r.xa = r.xb = ev.clientX; r.ta = r.tb = r.ta0 = ev.timeStamp;
-      acertarRolo(r);
+      if (doDedo(ev) || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+      // Já havia um ponteiro a segurar a faixa: um segundo não conta. Mas se quem chega é o primeiro, o anterior acabou sem o
+      // browser avisar: esquece-se, para a faixa nunca ficar presa a um toque que já não existe.
+      if (r.id !== null && !ev.isPrimary) return;
+      comecar(r, ev.pointerId, ev.pointerType === 'touch' ? 'toque' : 'rato', ev.clientX, ev.clientY, ev.timeStamp);
     });
     el.addEventListener('pointermove', function (ev) {
-      if (ev.pointerId !== r.id || !r.m) return;
-      var dx = ev.clientX - r.x0;
-      if (!r.levou) { if (Math.abs(dx) < 8) return; r.levou = true; el.classList.add('a-levar'); try { el.setPointerCapture(ev.pointerId); } catch (e) {} }
-      r.xa = r.xb; r.ta = r.tb; r.xb = ev.clientX; r.tb = ev.timeStamp;
-      var a = animacaoDe(r); if (!a) return;
-      try { a.currentTime = mod(r.t0 - dx / r.m.per * r.m.dur, r.m.dur); } catch (e) {}
+      if (doDedo(ev) || r.id === null || ev.pointerId !== r.id || (r.tipo === 'toque' && comToques)) return;
+      var antes = r.fase;
+      mover(r, ev.clientX, ev.clientY, ev.timeStamp);
+      if (antes === 'espera' && r.fase === 'leva') { try { el.setPointerCapture(ev.pointerId); } catch (e) {} }
     });
-    el.addEventListener('pointerup', largar);
-    el.addEventListener('pointercancel', largar);
+    var fimPonteiro = function (ev) {
+      if (doDedo(ev) || r.id === null || ev.pointerId !== r.id || (r.tipo === 'toque' && comToques)) return;
+      acabar(r, ev.timeStamp, ev.type === 'pointercancel');
+    };
+    r.largar = fimPonteiro;
+    el.addEventListener('pointerup', fimPonteiro);
+    el.addEventListener('pointercancel', fimPonteiro);
     el.addEventListener('click', function (ev) { if (Date.now() - r.semClique < 450) { ev.preventDefault(); ev.stopPropagation(); } }, true);
     el.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     el.addEventListener('wheel', function (ev) {
       if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) || Math.abs(ev.deltaX) < 2) return;
+      if (r.mao) soltar(r);
       var a = animacaoDe(r), m = a ? medidasDe(r, a) : null; if (!m) return;
       ev.preventDefault();
       try { a.currentTime = mod(tempoDe(a) + (ev.deltaMode === 1 ? ev.deltaX * 32 : ev.deltaX) / m.per * m.dur, m.dur); } catch (e) {}
@@ -458,6 +569,7 @@
     el.addEventListener('focusin', function (ev) {
       var b = ev.target;
       if (!b || !b.closest || Date.now() - ultimoTab > 700) return;
+      pararBalanco(r); devolver(r);
       r.foco = true; acertarRolo(r);
       var a = animacaoDe(r), m = a ? medidasDe(r, a) : null, item = b.closest('.rolo-item'); if (!m || !item) return;
       // (a primeira fotografia fica encostada à esquerda: com a margem de 16 px seria a sua cópia, na segunda série, a ficar à vista)
@@ -476,6 +588,7 @@
       largura = window.innerWidth;
       rolos.forEach(function (r) {
         var a = r.anim; if (!a) return;
+        if (r.mao) soltar(r);                             // as medidas mudaram: a animação volta a pegar na faixa
         var nova = duracaoCss(r.pista), velha = r.dur || 0;
         if (!(nova > 0) || !(velha > 0) || Math.abs(nova - velha) < 1) return;
         try { var p = a.currentTime === null ? null : tempoDe(a) / velha; a.effect.updateTiming({ duration: nova }); r.dur = nova; if (p !== null) a.currentTime = p * nova; } catch (e) {}
@@ -488,7 +601,11 @@
         var r = en.target._rolo; if (!r) return;
         r.perto = en.isIntersecting;
         if (r.perto) { r.el.classList.remove('longe'); r.el.classList.remove('parado'); }
-        else { pararBalanco(r); r.id = null; r.preso = false; r.levou = false; r.el.classList.remove('a-levar'); r.el.classList.add('longe'); }
+        else {
+          pararBalanco(r); r.id = null; r.fase = ''; r.preso = false;
+          if (r.mao) { r.mao = false; r.pista.style.transform = ''; r.el.classList.remove('na-mao'); }
+          r.el.classList.remove('a-levar'); r.el.classList.add('longe');
+        }
         acertarRolo(r);
         if (r.perto && r.continuar) { var c = r.continuar; r.continuar = null; c(); }   // as fotografias que ficaram por pedir (ver abaixo)
       });
@@ -528,15 +645,15 @@
   /* Uma faixa nunca fica presa: o rato pode largar o botão fora dela, e um telemóvel pode acabar um toque sem avisar a faixa
      (um gesto do sistema, uma chamada, a mudança de aplicação). Tudo o que acaba um toque, em qualquer sítio, larga-a. */
   function largarSempre() {
-    var desistir = function (r) {                         // o toque acabou sem aviso: larga, sem balanço
+    var desistir = function (r) {                         // o gesto acabou sem aviso: larga, sem balanço
       if (r.id === null) return;
-      if (r.levou) r.semClique = Date.now();
-      r.id = null; r.levou = false; r.el.classList.remove('a-levar'); soltar(r);
+      if (r.fase === 'leva') r.semClique = Date.now();
+      r.id = null; r.fase = ''; r.cortou = false; r.el.classList.remove('a-levar'); soltar(r);
     };
     var fim = function (ev) { rolos.forEach(function (r) { if (r.id !== null && r.id === ev.pointerId && r.largar) r.largar(ev); }); };
     window.addEventListener('pointerup', fim, true);
     window.addEventListener('pointercancel', fim, true);
-    var semDedos = function (ev) { if (!ev.touches || !ev.touches.length) rolos.forEach(function (r) { if (r.toque) desistir(r); }); };
+    var semDedos = function (ev) { if (!ev.touches || !ev.touches.length) rolos.forEach(function (r) { if (r.tipo === 'toque') desistir(r); }); };
     window.addEventListener('touchend', semDedos, { passive: true });
     window.addEventListener('touchcancel', semDedos, { passive: true });
     window.addEventListener('blur', function () { rolos.forEach(desistir); });
@@ -558,28 +675,37 @@
      Na página cada álbum mostra só as primeiras (versão 6); «Ver todas as fotografias» abre o álbum escolhido inteiro, por cima da
      página (#album-ecra, uma camada como o menu). Ao fechar, a página está onde estava. As fotografias abrem-se em grande como sempre. */
   function albuns() {
-    var seps = $$('.separador');
-    seps.forEach(function (sep) {
-      sep.addEventListener('click', function () {
-        seps.forEach(function (x) { x.classList.remove('ativo'); x.setAttribute('aria-selected', 'false'); });
-        $$('.passear .album').forEach(function (a) { a.classList.add('escondido'); });
-        sep.classList.add('ativo'); sep.setAttribute('aria-selected', 'true');
-        var alvo = d.getElementById(sep.getAttribute('aria-controls')); if (alvo) alvo.classList.remove('escondido');
-      });
-    });
-    var ver = $('#ver-todas'), ecra = $('#album-ecra'), lista = $('#album-ecra-lista'), titulo = $('#album-ecra-titulo');
+    var seps = $$('.passear .separador');
+    var escolher = function (sep) {
+      seps.forEach(function (x) { x.classList.remove('ativo'); x.setAttribute('aria-selected', 'false'); });
+      $$('.passear .album').forEach(function (a) { a.classList.add('escondido'); });
+      sep.classList.add('ativo'); sep.setAttribute('aria-selected', 'true');
+      var alvo = d.getElementById(sep.getAttribute('aria-controls')); if (alvo) alvo.classList.remove('escondido');
+    };
+    seps.forEach(function (sep) { sep.addEventListener('click', function () { escolher(sep); }); });
+    var ver = $('#ver-todas'), ecra = $('#album-ecra'), lista = $('#album-ecra-lista'), titulo = $('#album-ecra-titulo'), barraAlbuns = $('#album-ecra-separadores');
     if (!ver || !ecra || !lista) return;
-    ver.addEventListener('click', function () {
+    // O álbum escolhido, inteiro, dentro do álbum de ecrã inteiro.
+    var copias = [];
+    var mostrar = function () {
       var atual = $('.passear .album:not(.escondido)'); if (!atual) return;
       var copia = atual.cloneNode(true);
       ['id', 'role', 'aria-labelledby'].forEach(function (a) { copia.removeAttribute(a); });
       copia.classList.remove('album-curto', 'escondido');
       lista.innerHTML = ''; lista.appendChild(copia);
       var corpo = $('#album-ecra-corpo'); if (corpo) corpo.scrollTop = 0;
-      var sep = $('.separador.ativo');
+      var sep = $('.passear .separador.ativo');
       if (titulo && sep && sep.firstChild) titulo.textContent = (sep.firstChild.textContent || '').trim() || titulo.textContent;
-      abrir('album-ecra');
+      copias.forEach(function (b, i) { var on = seps[i] === sep; if (on) b.classList.add('ativo'); else b.classList.remove('ativo'); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    };
+    // Os álbuns também aqui dentro (versão 10; Diogo, 3/12/2026: «A galeria perde o menu quando se pede para ver tudo. Deverá manter o
+    // menu. Sempre»): os mesmos botões da galeria; trocar aqui troca também na página, para ao fechar estar tudo igual.
+    if (barraAlbuns) seps.forEach(function (sep) {
+      var b = sep.cloneNode(true); b.removeAttribute('id'); b.setAttribute('aria-controls', 'album-ecra-lista');
+      b.addEventListener('click', function () { escolher(sep); mostrar(); });
+      barraAlbuns.appendChild(b); copias.push(b);
     });
+    ver.addEventListener('click', function () { mostrar(); abrir('album-ecra'); });
   }
 
   /* ---- Fotografia em ecrã inteiro ----
@@ -625,10 +751,18 @@
   function deIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
   function addDias(x, n) { var y = new Date(x); y.setDate(y.getDate() + n); return y; }
   function hoje() { var h = new Date(); h.setHours(12, 0, 0, 0); return h; }
-  var MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-  var DIAS_CURTOS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-  function fmtData(s) { var x = deIso(s); return x.getDate() + ' de ' + MESES[x.getMonth()].toLowerCase() + ' de ' + x.getFullYear(); }
-  function euros(v) { var n = Math.round(v * 100) / 100; var s = (n === Math.floor(n) ? String(n) : n.toFixed(2).replace('.', ',')); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+  // Os nomes dos meses e dos dias, o formato das datas e o dos valores vêm com os textos da página, na língua dela (conteudo.php → 'js').
+  var MESES = T.meses || ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+  var DIAS_CURTOS = T.dias_curtos || ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+  var DIAS_LETRAS = T.dias_letras || ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+  function nomeMes(i) { var m = MESES[i] || ''; return T.mes_minusculas === false ? m : m.toLowerCase(); }
+  function fmtData(s) { var x = deIso(s); return tx('formato_data', '{dia} de {mes} de {ano}', { dia: x.getDate(), mes: nomeMes(x.getMonth()), ano: x.getFullYear() }); }
+  function euros(v) {                                      // «1 170 €» em português, «€1,170» em inglês
+    var E = T.euros || {}, n = Math.round(v * 100) / 100, inteiro = Math.floor(Math.abs(n)), cent = Math.round((Math.abs(n) - inteiro) * 100);
+    var t = String(inteiro).replace(/\B(?=(\d{3})+(?!\d))/g, typeof E.milhar === 'string' ? E.milhar : ' ');
+    if (cent) t += (E.decimal || ',') + dois(cent);
+    return (n < 0 ? '-' : '') + (E.antes || '') + t + (typeof E.depois === 'string' ? E.depois : ' €');
+  }
 
   /* ---- Quem já ficou: uma frase de cada vez ----
      As frases estão todas no HTML (conteudo.php); aqui só se troca a que está à vista. Por baixo, as setas e um traço por frase
@@ -674,14 +808,14 @@
     }
     frasesAcertar();
     arrancar();
-    if (window.fetch) fetch('api/avaliacoes.php').then(function (r) { return r.json(); }).then(function (j) {
+    if (window.fetch) fetch(BASE + 'api/avaliacoes.php' + (LINGUA === 'en' ? '?lingua=en' : '')).then(function (r) { return r.json(); }).then(function (j) {
       (j && j.avaliacoes || []).forEach(function (a) {
         var t = (a.texto || '').trim(); if (!t || t.length > 160) return;
         var li = d.createElement('li'); li.className = 'citacao';
         var bq = d.createElement('blockquote'); bq.className = 'serif'; bq.textContent = t.replace(/[.!\s]+$/, '');
         var p = d.createElement('p'); p.className = 'citacao-origem';
         var m = /^(\d{4})-(\d{2})/.exec(a.mes || '');
-        p.textContent = 'Quem ficou' + (m ? ' · ' + MESES[+m[2] - 1].toLowerCase() + ' de ' + m[1] : '');
+        p.textContent = txt('quem_ficou', 'Quem ficou') + (m ? ' · ' + tx('formato_mes', '{mes} de {ano}', { mes: nomeMes(+m[2] - 1), ano: m[1] }) : '');
         li.appendChild(bq); li.appendChild(p); lista.appendChild(li); cits.push(li);
         if (tracos) { var tr = d.createElement('li'); tr.appendChild(d.createElement('span')); tracos.appendChild(tr); }
       });
@@ -711,13 +845,13 @@
       if (arrancado) return; arrancado = true;
       var h = hoje(); elEntrada.min = iso(h); elSaida.min = iso(addDias(h, 1));
       desenharMeses();
-      fetch('api/ocupacao.php').then(function (r) { return r.json(); }).then(function (o) {
+      fetch(BASE + 'api/ocupacao.php').then(function (r) { return r.json(); }).then(function (o) {
         ocupadas = {}; (o.ocupado || []).forEach(function (iv) { var x = deIso(iv.de), fim = deIso(iv.ate); while (x < fim) { ocupadas[iso(x)] = true; x = addDias(x, 1); } });
         ocupacaoExemplo = !!o.exemplo; semApp = o.app === false && !o.exemplo;
         if (calNota) { if (o.exemplo) calNota.textContent = txt('nota_exemplo'); else if (semApp) calNota.textContent = txt('nota_sem_calendario'); }
         desenharMeses();
       }).catch(function () { semApp = true; if (calNota) calNota.textContent = txt('nota_sem_calendario'); desenharMeses(); });
-      fetch('api/tempo.php').then(function (r) { return r.json(); }).then(function (j) { tempoProximos = (j && j.dias) || []; if (!ultimaConta) mostrarProximos(); }).catch(function () {});
+      fetch(BASE + 'api/tempo.php').then(function (r) { return r.json(); }).then(function (j) { tempoProximos = (j && j.dias) || []; if (!ultimaConta) mostrarProximos(); }).catch(function () {});
     }
     if (bAbrir) bAbrir.addEventListener('click', function () { abrir('disponibilidade'); arrancar(); });
 
@@ -728,15 +862,15 @@
         var m = new Date(mesBase.getFullYear(), mesBase.getMonth() + k, 1);
         var bloco = d.createElement('div');
         var nome = d.createElement('p'); nome.className = 'mes-nome'; nome.textContent = MESES[m.getMonth()] + ' ' + m.getFullYear(); bloco.appendChild(nome);
-        var sem = d.createElement('div'); sem.className = 'semana'; ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].forEach(function (l) { var sp = d.createElement('span'); sp.textContent = l; sem.appendChild(sp); }); bloco.appendChild(sem);
+        var sem = d.createElement('div'); sem.className = 'semana'; DIAS_LETRAS.forEach(function (l) { var sp = d.createElement('span'); sp.textContent = l; sem.appendChild(sp); }); bloco.appendChild(sem);
         var dias = d.createElement('div'); dias.className = 'dias';
         var vazios = (m.getDay() + 6) % 7; for (var v = 0; v < vazios; v++) { var vz = d.createElement('span'); vz.className = 'vazio'; dias.appendChild(vz); }
         var n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
         for (var dia = 1; dia <= n; dia++) {
           var data = iso(new Date(m.getFullYear(), m.getMonth(), dia, 12)), b = d.createElement('button'); b.type = 'button'; b.textContent = String(dia); b.setAttribute('data-dia', data);
           if (data < h) { b.className = 'passado'; b.disabled = true; }
-          else if (ocupadas[data]) { b.className = 'ocupado'; b.setAttribute('aria-label', dia + ', ocupado'); b.disabled = true; }
-          else { b.setAttribute('aria-label', dia + (semApp ? ', por confirmar' : ', livre')); if (semApp) b.classList.add('incerto'); b.addEventListener('click', escolherDia); }
+          else if (ocupadas[data]) { b.className = 'ocupado'; b.setAttribute('aria-label', tx('dia_ocupado', '{dia}, ocupado', { dia: dia })); b.disabled = true; }
+          else { b.setAttribute('aria-label', semApp ? tx('dia_por_confirmar', '{dia}, por confirmar', { dia: dia }) : tx('dia_livre', '{dia}, livre', { dia: dia })); if (semApp) b.classList.add('incerto'); b.addEventListener('click', escolherDia); }
           if (data === e || data === s) b.classList.add('escolhido'); else if (e && s && data > e && data < s) b.classList.add('entre');
           dias.appendChild(b);
         }
@@ -774,19 +908,19 @@
       contaFrase(txt('conta_calcular', 'A fazer as contas…'));
       clearTimeout(temporizador);
       temporizador = setTimeout(function () {
-        fetch('api/tarifa.php?entrada=' + e + '&saida=' + s + (pax ? '&pax=' + pax : '')).then(function (r) { return r.json(); }).then(mostrarConta).catch(function () {
+        fetch(BASE + 'api/tarifa.php?entrada=' + e + '&saida=' + s + (pax ? '&pax=' + pax : '') + (LINGUA === 'en' ? '&lingua=en' : '')).then(function (r) { return r.json(); }).then(mostrarConta).catch(function () {
           contaFrase(txt('conta_falha', 'Não foi possível fazer as contas agora.'), true); formPedido.hidden = true;
         });
       }, 250);
     }
     function mostrarConta(R) {
       ultimaConta = R; elAvisos.innerHTML = '';
-      if (!R.ok) { contaFrase(R.mensagem || 'Estas datas não são possíveis.', true); formPedido.hidden = true; return; }
+      if (!R.ok) { contaFrase(R.mensagem || txt('datas_impossiveis', 'Estas datas não são possíveis.'), true); formPedido.hidden = true; return; }
       var livre = true, x = deIso(R.entrada), fim = deIso(R.saida); while (x < fim) { if (ocupadas[iso(x)]) livre = false; x = addDias(x, 1); }
       if (!livre && !ocupacaoExemplo) { contaFrase(txt('conta_ocupado', 'Estas datas já estão ocupadas.'), true); formPedido.hidden = true; return; }
-      var noites = R.noites + ' ' + (R.noites === 1 ? 'noite' : 'noites');
+      var noites = R.noites + ' ' + (R.noites === 1 ? txt('noite', 'noite') : txt('noites', 'noites'));
       var epocas = {}; (R.detalhe || []).forEach(function (q) { epocas[q.epoca] = true; });
-      var pormenor = noites + ' · ' + (R.mensal ? 'preço mensal' : (Object.keys(epocas).length <= 1 ? euros(R.noite) + ' por noite' : 'duas épocas'));
+      var pormenor = noites + ' · ' + (R.mensal ? txt('preco_mensal', 'preço mensal') : (Object.keys(epocas).length <= 1 ? tx('por_noite', '{valor} por noite', { valor: euros(R.noite) }) : txt('duas_epocas', 'duas épocas')));
       var dormidas = (typeof R.dormidas === 'number') ? R.dormidas : (R.total - R.limpeza);
       elConta.className = 'conta'; elConta.innerHTML = '';
       var dl = d.createElement('dl'); dl.className = 'conta-linhas';
@@ -806,10 +940,11 @@
     }
     function textoPedido(extra) {
       var R = ultimaConta; if (!R) return '';
-      var pessoas = elPax.value ? ', ' + elPax.value + ' ' + (elPax.value === '1' ? 'pessoa' : 'pessoas') : '';
-      var t = 'Olá Diogo, gostávamos de ficar no Monte Casa Branca de ' + fmtData(R.entrada) + ' a ' + fmtData(R.saida) + ' (' + R.noites + ' noites' + pessoas + ').';
-      if (R.total) t += ' Vi no site o valor de ' + euros(R.total) + '.';
-      if (extra.nome) t += ' Sou ' + extra.nome + '.';
+      var pessoas = elPax.value ? ', ' + elPax.value + ' ' + (elPax.value === '1' ? txt('pessoa', 'pessoa') : txt('pessoas', 'pessoas')) : '';
+      var t = tx('pedido_texto', 'Olá Diogo, gostávamos de ficar no Monte Casa Branca de {de} a {ate} ({noites}{pessoas}).',
+        { de: fmtData(R.entrada), ate: fmtData(R.saida), noites: R.noites + ' ' + (R.noites === 1 ? txt('noite', 'noite') : txt('noites', 'noites')), pessoas: pessoas });
+      if (R.total) t += tx('pedido_valor', ' Vi no site o valor de {valor}.', { valor: euros(R.total) });
+      if (extra.nome) t += tx('pedido_nome', ' Sou {nome}.', { nome: extra.nome });
       if (extra.mensagem) t += ' ' + extra.mensagem;
       return t;
     }
@@ -819,7 +954,7 @@
       var ctWa = $('#contactos a[href^="https://wa.me/"]'); if (ctWa) tel = ctWa.getAttribute('href').replace('https://wa.me/', '');
       var ctEm = $('#contactos a[href^="mailto:"]'); if (ctEm) mail = ctEm.getAttribute('href').replace('mailto:', '');
       if (wa) wa.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(t);
-      if (em) em.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Pedido de datas · ' + (R ? fmtData(R.entrada) + ' a ' + fmtData(R.saida) : '')) + '&body=' + encodeURIComponent(t);
+      if (em) em.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(R ? tx('pedido_assunto', 'Pedido de datas · {de} a {ate}', { de: fmtData(R.entrada), ate: fmtData(R.saida) }) : '') + '&body=' + encodeURIComponent(t);
     }
     ['change', 'input'].forEach(function (ev) { elEntrada.addEventListener(ev, calcular); elSaida.addEventListener(ev, calcular); elPax.addEventListener(ev, calcular); });
     formPedido.addEventListener('input', atualizarLigacoes);
@@ -829,26 +964,26 @@
       var R = ultimaConta, est = $('#pedido-estado'), btn = $('#enviar-pedido'); if (!R || !R.ok || !est || !btn) return;
       var f = formPedido;
       if (!elPax.value) { est.className = 'pedido-estado erro'; est.textContent = txt('falta_pessoas', 'Digam-nos quantas pessoas vêm.'); try { elPax.focus(); } catch (e) {} return; }
-      if (!f.nome.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { est.className = 'pedido-estado erro'; est.textContent = 'Digam-nos o vosso nome e um email válido.'; return; }
-      btn.disabled = true; est.className = 'pedido-estado'; est.textContent = 'A enviar…';
+      if (!f.nome.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { est.className = 'pedido-estado erro'; est.textContent = txt('falta_nome_email', 'Digam-nos o vosso nome e um email válido.'); return; }
+      btn.disabled = true; est.className = 'pedido-estado'; est.textContent = txt('a_enviar', 'A enviar…');
       var pedido = { nome: f.nome.value.trim(), email: f.email.value.trim(), telefone: f.telefone.value.trim() || undefined, mensagem: f.mensagem.value.trim() || undefined,
-        entrada: R.entrada, saida: R.saida, pax: +elPax.value, preco_mostrado: R.total, lingua: 'pt', origem: 'inicio',
+        entrada: R.entrada, saida: R.saida, pax: +elPax.value, preco_mostrado: R.total, lingua: LINGUA, origem: 'inicio',
         segundos_a_preencher: inicioPreenchimento ? Math.round((Date.now() - inicioPreenchimento) / 1000) : undefined, armadilha: f.armadilha.value || '' };
       if (confirmoPreco) pedido.confirmo_preco = true;
-      fetch('api/prereserva.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) })
+      fetch(BASE + 'api/prereserva.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pedido) })
         .then(function (r) { return r.json(); })
         .then(function (res) {
           btn.disabled = false;
-          if (res.ok) { est.className = 'pedido-estado ok'; est.textContent = res.mensagem || ('Pedido recebido' + (res.codigo ? ' (' + res.codigo + ')' : '') + '. O Diogo responde em breve, por email ou WhatsApp.'); btn.hidden = true; }
+          if (res.ok) { est.className = 'pedido-estado ok'; est.textContent = res.mensagem || tx('pedido_recebido', 'Pedido recebido{codigo}. O Diogo responde em breve, por email ou WhatsApp.', { codigo: res.codigo ? ' (' + res.codigo + ')' : '' }); btn.hidden = true; }
           else if (res.erro === 'preco' && res.preco_app) {
-            est.className = 'pedido-estado aviso'; est.textContent = res.mensagem || ('O valor atualizado é ' + euros(res.preco_app) + '. Confirmam?');
-            var conf = d.createElement('button'); conf.type = 'button'; conf.className = 'btn btn-primario pedido-confirmar'; conf.textContent = 'Confirmar ' + euros(res.preco_app);
+            est.className = 'pedido-estado aviso'; est.textContent = res.mensagem || tx('valor_atualizado', 'O valor atualizado é {valor}. Confirmam?', { valor: euros(res.preco_app) });
+            var conf = d.createElement('button'); conf.type = 'button'; conf.className = 'btn btn-primario pedido-confirmar'; conf.textContent = tx('confirmar', 'Confirmar {valor}', { valor: euros(res.preco_app) });
             conf.addEventListener('click', function () { ultimaConta.total = res.preco_app; if (conf.parentNode) conf.parentNode.removeChild(conf); enviarPedido(true); });
             est.appendChild(d.createElement('br')); est.appendChild(conf);
           }
-          else { est.className = 'pedido-estado erro'; est.textContent = (res.mensagem || 'Não foi possível registar o pedido.') + ' Podem enviar-nos as datas por WhatsApp ou email.'; }
+          else { est.className = 'pedido-estado erro'; est.textContent = (res.mensagem || txt('pedido_falhou', 'Não foi possível registar o pedido.')) + txt('pedido_falhou_mais', ' Podem enviar-nos as datas por WhatsApp ou email.'); }
         })
-        .catch(function () { btn.disabled = false; est.className = 'pedido-estado erro'; est.textContent = 'Não foi possível enviar agora. Usem o WhatsApp ou o email, por favor.'; });
+        .catch(function () { btn.disabled = false; est.className = 'pedido-estado erro'; est.textContent = txt('envio_falhou', 'Não foi possível enviar agora. Usem o WhatsApp ou o email, por favor.'); });
     }
 
     /* O tempo no Monte (Open-Meteo, pelo servidor).
@@ -865,7 +1000,7 @@
       neve: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/>',
       trovoada: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/>'
     };
-    var NOME_TEMPO = { sol: 'sol', 'pouco-nublado': 'sol e algumas nuvens', nublado: 'nublado', nevoeiro: 'nevoeiro', chuvisco: 'chuvisco', chuva: 'chuva', aguaceiros: 'aguaceiros', neve: 'neve', trovoada: 'trovoada' };
+    var NOME_TEMPO = T.tempo_nomes || { sol: 'sol', 'pouco-nublado': 'sol e algumas nuvens', nublado: 'nublado', nevoeiro: 'nevoeiro', chuvisco: 'chuvisco', chuva: 'chuva', aguaceiros: 'aguaceiros', neve: 'neve', trovoada: 'trovoada' };
     function classeTempo(c) { if (c === 0 || c === 1) return 'sol'; if (c === 2) return 'pouco-nublado'; if (c === 3) return 'nublado'; if (c <= 48) return 'nevoeiro'; if (c <= 57) return 'chuvisco'; if (c <= 67) return 'chuva'; if (c <= 77) return 'neve'; if (c <= 82) return 'aguaceiros'; if (c <= 86) return 'neve'; return 'trovoada'; }
     function desenharTempo(dias, comDia, nota) {
       var caixa = $('#tempo'), ul = $('#tempo-dias'), elNota = $('#tempo-nota'); if (!caixa || !ul) return;
@@ -885,7 +1020,7 @@
     function mostrarProximos() { desenharTempo(tempoProximos.slice(0, 7), false, txt('tempo_proximos')); }
     function tempoDaEstadia(e, s) {
       var meu = ++pedidoTempo;
-      fetch('api/tempo.php?de=' + e + '&ate=' + s).then(function (r) { return r.json(); }).then(function (j) {
+      fetch(BASE + 'api/tempo.php?de=' + e + '&ate=' + s).then(function (r) { return r.json(); }).then(function (j) {
         if (meu !== pedidoTempo) return;                       // entretanto escolheram outras datas
         var dias = (j && j.dias) || []; if (!dias.length) { mostrarProximos(); return; }
         var medias = dias.filter(function (q) { return q.tipo === 'media'; }).length;

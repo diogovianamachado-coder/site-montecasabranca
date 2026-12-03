@@ -87,20 +87,26 @@ return [
             'banda' => ['src' => 'exterior/piscina-pinheiro-manha.jpg', 'alt' => 'A piscina e o pinheiro grande, de manhã, com o sol a nascer por trás'],
             // Separador 3 (doze) e as duas do separador 2 que não ficaram na fotografia grande («as 2 que não usares, acrescenta
             // no separador 3»). A mesa de jantar do alpendre, que ele pôs também no separador 5, fica só lá.
+            // Versão 10 (Diogo, 3/12/2026, com a versão 9 no iPhone: «Manter sempre as fotos da piscina na frente. As restantes podem
+            // ser random e vêm depois»): as sete em que se vê a piscina vão à frente, sempre por esta ordem (do dia para o fim da
+            // tarde); as outras seis vêm a seguir, numa ordem diferente em cada visita. 'frente' diz quantas são as da frente.
+            'frente' => 7,
             'fotos' => [
+                // a piscina
                 ['src' => 'exterior/piscina-agua.jpg', 'alt' => 'A água da piscina em primeiro plano, com a casa e o chapéu-de-sol ao fundo', 'legenda' => 'A piscina, a casa e a luz do Alentejo'],
                 ['src' => 'exterior/piscina-chapeu-sol.jpg', 'alt' => 'Espreguiçadeiras e chapéu-de-sol junto à piscina'],
-                ['src' => 'exterior/casa-alpendre-lateral.jpg', 'alt' => 'A fachada da casa com o alpendre e a barra azul'],
-                ['src' => 'exterior/alpendre-vista-pinheiros.jpg', 'alt' => 'Do alpendre para a piscina e os pinheiros'],
                 ['src' => 'exterior/piscina-sobreiro.jpg', 'alt' => 'A piscina e o pinheiro grande, com o sol por trás', 'legenda' => 'Ficar até a luz mudar'],
+                ['src' => 'exterior/alpendre-vista-pinheiros.jpg', 'alt' => 'Do alpendre para a piscina e os pinheiros'],
+                ['src' => 'exterior/casa-piscina-relvado-tarde.jpg', 'alt' => 'A casa e a piscina vistas do relvado, ao fim da tarde'],
+                ['src' => 'exterior/piscina-reflexo-entardecer.jpg', 'alt' => 'O pinheiro refletido na piscina, ao entardecer', 'pos_m' => '55% 50%'],
+                ['src' => 'exterior/por-do-sol-piscina-cao.jpg', 'alt' => 'O pôr do sol e um cão refletidos na piscina', 'pos' => '50% 30%'],
+                // o resto (ao acaso, depois)
+                ['src' => 'exterior/casa-alpendre-lateral.jpg', 'alt' => 'A fachada da casa com o alpendre e a barra azul'],
                 ['src' => 'exterior/sombra-arvore-parede.jpg', 'alt' => 'A sombra da árvore na parede branca e azul'],
                 ['src' => 'exterior/fachada-lateral-chamine.jpg', 'alt' => 'O branco e o azul da casa, com a chaminé ao fundo'],
                 ['src' => 'exterior/chamine-arvore.jpg', 'alt' => 'A chaminé entre as árvores'],
                 ['src' => 'quinta/casa-ervas-altas.jpg', 'alt' => 'A casa vista do campo, por entre as ervas altas'],
-                ['src' => 'exterior/casa-piscina-relvado-tarde.jpg', 'alt' => 'A casa e a piscina vistas do relvado, ao fim da tarde'],
                 ['src' => 'exterior/fachada-folhas-entardecer.jpg', 'alt' => 'A casa ao fim da tarde, vista por entre as folhas'],
-                ['src' => 'exterior/piscina-reflexo-entardecer.jpg', 'alt' => 'O pinheiro refletido na piscina, ao entardecer', 'pos_m' => '55% 50%'],
-                ['src' => 'exterior/por-do-sol-piscina-cao.jpg', 'alt' => 'O pôr do sol e um cão refletidos na piscina', 'pos' => '50% 30%'],
             ],
         ],
         [
@@ -221,6 +227,8 @@ return [
         // grande»). Versão 9 (1/12/2026), separador 11: as catorze que o Diogo pôs na pasta (três dos anúncios e onze do telemóvel),
         // a começar pela da bicicleta no túnel de árvores; cada uma aparece uma vez («apaga as repetidas»: com três, a faixa
         // repetia-as para encher o ecrã). A árvore vista de baixo veio deitada do telemóvel e foi endireitada.
+        // Versão 10 (Diogo, 3/12/2026: «Há repetição de foto. Não é a mesma foto mas é a mesma perspectiva. Usar a que tem mais dia
+        // e sombras e apagar a outra»): das duas da trincheira ficou a do céu azul; a do dia cinzento saiu (ficam treze).
         'ecopista' => [
             'titulo' => 'Ecopista do Montado',
             'texto' => 'A Ecopista do Montado passa à nossa porta: a antiga linha de comboio, hoje caminho entre sobreiros, para fazer a pé ou de bicicleta',
@@ -236,7 +244,6 @@ return [
                 ['src' => 'montemor/ecopista-arvores.jpg', 'alt' => 'A ecopista à sombra das árvores, com a vila ao fundo', 'pos' => '50% 57%'],
                 ['src' => 'montemor/castelo-torre-encosta.jpg', 'alt' => 'A torre e as ruínas do castelo de Montemor-o-Novo, no alto da encosta'],
                 ['src' => 'montemor/ecopista-arvore-ceu.jpg', 'alt' => 'Uma árvore grande contra o céu azul, à beira da ecopista'],
-                ['src' => 'montemor/ecopista-trincheira.jpg', 'alt' => 'A ecopista a passar entre paredes de rocha', 'pos' => '50% 55%'],
                 ['src' => 'montemor/castelo-encosta-casas.jpg', 'alt' => 'O castelo no alto, com as casas brancas da vila em baixo'],
                 ['src' => 'montemor/ecopista-ponte-fim-tarde.jpg', 'alt' => 'A ponte da ecopista ao fim da tarde', 'pos' => '50% 45%'],
                 ['src' => 'montemor/castelo-vila-caminho.jpg', 'alt' => 'O castelo no cimo do monte, visto de um caminho de terra', 'pos' => '50% 27%'],
@@ -460,7 +467,9 @@ return [
         ['A casa é só para nós?', 'Sim. A estadia é sempre de casa inteira: até oito pessoas, quatro quartos e a piscina de 10 × 5 m só para o vosso grupo.'],
         ['Como estão distribuídos os quartos?', 'Dois quartos de casal e dois twin. Se preferirem, um dos twin passa a casal e a casa fica com três quartos de casal e um twin. Há duas casas de banho, uma delas privativa, e ainda um WC social.'],
         ['Podemos ir no inverno?', 'Podem, e vale a pena: há ar condicionado em todas as divisões e lareira na biblioteca.'],
-        ['A que horas podemos chegar?', 'A entrada é a partir das 16h, sem receção e sem pressa: o Diogo envia antes as indicações para entrarem sozinhos. A saída é até às 11h; quando ninguém entra no mesmo dia, pode ficar para as {saida_tardia}, para aproveitarem o dia até ao fim.'],
+        // Versão 10 (Diogo, 3/12/2026, sobre «quando ninguém entra no mesmo dia, pode ficar para as 18h»: «Texto é coxo. Podem ficar
+        // até às 18h»): a frase da saída passou a dizer-se como no painel das datas.
+        ['A que horas podemos chegar?', 'A entrada é a partir das 16h, sem receção e sem pressa: o Diogo envia antes as indicações para entrarem sozinhos. A saída é até às 11h. Se ninguém entrar nesse dia, podem ficar até às {saida_tardia} e aproveitar o dia até ao fim.'],
         ['Qual é a estadia mínima?', 'Duas noites, quase todo o ano. De 18 de julho a 31 de agosto, sete noites, de sábado a sábado.'],
         ['Os animais também podem vir?', 'Podem, são bem-vindos. Digam-nos só quem vem, para deixarmos tudo combinado.'],
         ['Como podemos pedir as nossas datas?', 'Escolham as datas no calendário e falem connosco por WhatsApp ou email. O pedido só fica confirmado depois de falarem com o Diogo.'],
@@ -499,7 +508,10 @@ return [
         'eyebrow' => 'Falamos?',
         'titulo' => 'Contem-nos os vossos planos',
         'texto' => 'Falem com o Diogo sobre as vossas datas, por WhatsApp ou email',
-        'rodape' => 'Monte Casa Branca · Montemor-o-Novo · Alentejo · Registo 126450/AL',
+        // O registo vai numa linha só dele, por baixo (versão 10; Diogo, 3/12/2026: «Primeira linha não deve ser tudo de seguida.
+        // Registo vem para linha à parte. O resto mantém»). O número vem de inc/factos.php → 'registo_al'.
+        'rodape' => 'Monte Casa Branca · Montemor-o-Novo · Alentejo',
+        'rodape_registo' => 'Registo {registo}',
     ],
 
     // ---- 10. Painel «Verificar disponibilidade» --------------------------------------------
@@ -551,5 +563,83 @@ return [
         'menu' => 'Menu',
         'contacto' => 'Contacto',
         'disponibilidade' => 'Verificar disponibilidade',
+    ],
+
+    // ---- Línguas (versão 10, 3/12/2026) ----------------------------------------------------
+    // O site existe em português (a raiz) e em inglês (/en/). Os textos em inglês estão em conteudo.en.php, com as mesmas chaves
+    // deste ficheiro; as fotografias são as mesmas nas duas línguas. 'outra' é a ligação para a outra língua: o que se lê, o nome
+    // por extenso (para leitores de ecrã) e a pasta.
+    'lingua' => ['codigo' => 'pt-PT', 'og' => 'pt_PT', 'outra' => ['EN', 'English', 'en/', 'en']],
+
+    // ---- Textos pequenos da página (rótulos de botões e nomes para os leitores de ecrã) ---------
+    'ui' => [
+        'saltar' => 'Saltar para o conteúdo',
+        'seccoes' => 'Secções',
+        'pilula_descer' => 'Descer para a secção seguinte',
+        'pilula_topo' => 'Voltar ao topo',
+        'rolo' => '{nome}: fotografias',
+        'abrir_foto' => ' · abrir a fotografia',
+        'albuns' => 'Álbuns',
+        'traducao' => 'tradução',
+        'abrir_menu' => 'Abrir menu',
+        'fechar_menu' => 'Fechar menu',
+        'menu' => 'Menu',
+        'falar_whatsapp' => 'Falar no WhatsApp',
+        'fechar' => 'Fechar',
+        'meses_antes' => 'Meses anteriores',
+        'meses_depois' => 'Meses seguintes',
+        'nome' => 'Nome',
+        'email' => 'Email',
+        'telefone' => 'Telefone',
+        'mensagem' => 'Mensagem',
+        'opcional' => '(opcional)',
+        'fotografia' => 'Fotografia',
+        'foto_anterior' => 'Fotografia anterior',
+        'foto_seguinte' => 'Próxima fotografia',
+    ],
+
+    // ---- Dados estruturados (o que os motores de busca e os assistentes leem da casa) ------------
+    // {piscina} é trocado pela medida de inc/factos.php.
+    'schema' => [
+        'comodidades' => ['Piscina exterior {piscina}', 'Ar condicionado em todas as divisões', 'Lareira na biblioteca', 'Cozinha equipada', 'Estacionamento', 'Animais de companhia bem-vindos', 'Entrada autónoma, sem receção'],
+        'registo' => 'Registo de alojamento local',
+    ],
+
+    // ---- O que o site.js escreve: datas, valores, a conta, o pedido e o tempo ------------------------
+    // {de}, {ate}, {valor}… são trocados pelo site.js. As mensagens da conta que vêm do servidor estão em inc/tarifas.php.
+    'js' => [
+        'meses' => ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+        'dias_curtos' => ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+        'dias_letras' => ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+        'formato_data' => '{dia} de {mes} de {ano}',          // 18 de junho de 2027 (o mês em minúsculas)
+        'formato_mes' => '{mes} de {ano}',
+        'mes_minusculas' => true,
+        'euros' => ['antes' => '', 'depois' => ' €', 'milhar' => ' ', 'decimal' => ','],
+        'dia_ocupado' => '{dia}, ocupado',
+        'dia_livre' => '{dia}, livre',
+        'dia_por_confirmar' => '{dia}, por confirmar',
+        'noite' => 'noite',
+        'noites' => 'noites',
+        'pessoa' => 'pessoa',
+        'pessoas' => 'pessoas',
+        'por_noite' => '{valor} por noite',
+        'preco_mensal' => 'preço mensal',
+        'duas_epocas' => 'duas épocas',
+        'datas_impossiveis' => 'Estas datas não são possíveis.',
+        'pedido_texto' => 'Olá Diogo, gostávamos de ficar no Monte Casa Branca de {de} a {ate} ({noites}{pessoas}).',
+        'pedido_valor' => ' Vi no site o valor de {valor}.',
+        'pedido_nome' => ' Sou {nome}.',
+        'pedido_assunto' => 'Pedido de datas · {de} a {ate}',
+        'falta_nome_email' => 'Digam-nos o vosso nome e um email válido.',
+        'a_enviar' => 'A enviar…',
+        'pedido_recebido' => 'Pedido recebido{codigo}. O Diogo responde em breve, por email ou WhatsApp.',
+        'valor_atualizado' => 'O valor atualizado é {valor}. Confirmam?',
+        'confirmar' => 'Confirmar {valor}',
+        'pedido_falhou' => 'Não foi possível registar o pedido.',
+        'pedido_falhou_mais' => ' Podem enviar-nos as datas por WhatsApp ou email.',
+        'envio_falhou' => 'Não foi possível enviar agora. Usem o WhatsApp ou o email, por favor.',
+        'quem_ficou' => 'Quem ficou',
+        'tempo_nomes' => ['sol' => 'sol', 'pouco-nublado' => 'sol e algumas nuvens', 'nublado' => 'nublado', 'nevoeiro' => 'nevoeiro', 'chuvisco' => 'chuvisco',
+            'chuva' => 'chuva', 'aguaceiros' => 'aguaceiros', 'neve' => 'neve', 'trovoada' => 'trovoada'],
     ],
 ];
