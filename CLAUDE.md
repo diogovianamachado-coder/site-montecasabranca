@@ -1903,3 +1903,78 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à passagem do GPT (v1.3, com «PT e EN») · portas #189–#192 e
   `SITE_CHAVE` (a página inglesa pede `lingua=en`) · repositório público · S31–S33 · as doze notas do GPT.
   **Próxima sugestão: S37.**
+
+- **6/12/2026 (20h09, hora de Lisboa) · O DIOGO VIU A V10 NO IPHONE: TRÊS NOTAS · «Estão todas. Vamos avançar com a versão final em
+  pt e deixar inglês como está agora. Lanca» · A VERSÃO 11 ESTÁ NO AR EM `novo.montecasabranca.pt` (deploy n.º 38, commit `577a603`,
+  etiqueta `novo-v11`).**
+  **(0) Antes das notas:** «Onde é que ficámos no site?» → respondido em poucas linhas (a V10 no ar desde 3/12, em português e em
+  inglês; à espera do olho dele no iPhone e do que muda no inglês).
+  **(1) As três notas, com as palavras dele** (registo completo em `docs/integracao-app/2026-12-06_notas_do_diogo_v10.md`; as quatro
+  capturas dele e as duas folhas de opções em `docs/integracao-app/revisao-2026-12-06/`):
+  · **«Por dentro»:** «A foto com os sofás e a outra têm de fazer parte das 2 primeiras que aparecem sempre no separador por dentro.
+  Terão de ser as primeiras. Retira de outras zonas se estiver em duplicado. Ou seja, o que fizemos com as da piscina fazemos com
+  esta agora. Não faças nada que tenho mais mensagens para passar antes de trabalhares» → nada foi tocado até ele dizer «Estão
+  todas»; só lhe foi dita a leitura (a dos sofás = `interior/sala-mesa.jpg`, que estava na faixa do fecho; «a outra» =
+  `interior/salao-tecto-madeira.jpg`, a bancada da cozinha por baixo das vigas, que já era a primeira de «Por dentro»; as restantes
+  ao acaso; «outras zonas» = as outras faixas de destaque, não a galeria). Não corrigiu.
+  · **«Sem pressa»:** «A foto grande do sem pressa está muito parecida com a foto grande do por fora. Que outras sugestões tens
+  aqui?» (a captura que veio com a mensagem mostrava a fotografia grande de «Por dentro»; vale o que ele escreveu). Mostradas
+  quatro opções, montadas na página a sério ao lado da de «Por fora», no telemóvel e no computador: A a mesa posta ao pôr do sol ·
+  B os dois copos à sombra do alpendre (a minha escolha) · C a mesa vista da porta · D os sofás do alpendre ao anoitecer. **Ele
+  escolheu a A**: rodeou-a a vermelho e escreveu «Está» (= «Esta»).
+  · **Animais:** «A pergunta sobre animais passa para podemos levar os nossos animais?» (era a pergunta que ficara em aberto a 3/12).
+  **(2) A versão 11 (só conteúdo; o código da página é o da V10).** `site/conteudo.php`: «Por dentro» com `'frente' => 2` (a dos
+  sofás e a da bancada sempre à frente, por esta ordem; as outras onze ao acaso em cada visita; 13 ao todo) · a dos sofás saiu da
+  `regua`, que fica com 35 (as cinco da piscina à frente e 30 ao acaso) · «Sem pressa» com `banda` =
+  `exterior/alpendre-por-do-sol.jpg`; essa fotografia saiu da faixa do capítulo, que fica com dez e abre com
+  `exterior/alpendre.jpg` (os dois copos; escolha minha, dita ao Diogo); a fotografia grande que lá estava
+  (`exterior/alpendre-pinheiro.jpg`) fica só na galeria · `perguntas`: «Podemos levar os nossos animais?», com a resposta C de
+  3/12. `site/versao.json` = 11 (6/12/2026). **«Deixar inglês como está agora»: `site/conteudo.en.php` não foi tocado** (a pergunta
+  já era «Can we bring our pets?»; as fotografias são comuns às duas línguas, por isso a página inglesa acompanha-as).
+  **(3) Testes e documentos.** `captura-site.cjs`: em três visitas, as duas primeiras de «Por dentro» são sempre a dos sofás e a
+  da bancada, as outras mudam de ordem, e a dos sofás já não está na fila do fecho · `testar-site.sh`, bloco «versão 11»: a
+  pergunta nova (e não a antiga), a resposta C, a pergunta inglesa e as fotografias grandes de «Sem pressa» e de «Por fora» ·
+  bateria local verde · capturas `docs/versoes/v11/` e `v11/en/` · PDF «inglês ao lado do português» refeito (a pergunta é a
+  linha 60) · `site/LEIA-ME.md` (o `'frente'` dos três sítios).
+  **(4) O envio.** Commit `577a603` → «Capturas» n.º 98 verde à primeira (Chromium e WebKit) → **ensaio a seco n.º 37** (run
+  47695655978), lido de ponta a ponta: versão 11 nova em «novo»; mudam de conteúdo só `conteudo.php` e `versao.json`; os outros 353
+  ficheiros só pela data; nada entra nem sai; 77 488 695 bytes, igual ao byte à pasta `site/` → **envio a sério n.º 38** (run
+  47695744149), às 20h09: lista igual à do ensaio; `config.php` ficou como estava; HTTP 200 à primeira; previsão, conta
+  (`fonte: site`) e médias do tempo (à primeira tentativa) OK; `/en/` responde em inglês; `conteudo.en.php` não se serve (HTTP
+  403); `noindex` nas duas páginas, `robots.txt` de bloqueio e «Ensaio · versão 11» confirmados; **etiqueta `novo-v11` criada pelo
+  próprio deploy**. **«Verificar o site (só lê)», corrida n.º 10** (run 47695864225): página portuguesa HTTP 200 em 1,06 s
+  (191 986 bytes), «Ensaio · versão 11 · 06/12/2026»; página inglesa em 0,67 s (196 471 bytes), as duas a apontarem uma para a
+  outra; sem ligações para as plataformas; **as 312 fotografias da página respondem todas**; previsão, conta, calendário e médias
+  em cerca de 0,3 s cada; o arquivo do Open-Meteo, pedido do GitHub, em 0,6 s (1 826 dias, sem valores em falta).
+  **(5) Registo.** Ficha da V11 «Publicada» com a verificação; a V10 esteve no ar de 3/12 a 6/12; `versoes.json` com o commit
+  completo (`577a603f141c27dc1ec3c79da5586f72338f20e6`) e a etiqueta. **A partir daqui qualquer mudança em `site/` é a versão 12:**
+  subir o número em `site/versao.json` e abrir a ficha `### V12 · …` (o deploy recusa a V11 com outro conteúdo); um texto que mude
+  muda nas duas línguas, a não ser que o Diogo diga, como desta vez, para deixar o inglês.
+  **(6) «Versão final» e «Lança»: lido como sempre, o ensaio.** Nada foi para `montecasabranca.pt`, que continua a abrir o
+  Linktree; dito ao Diogo numa linha, para ele corrigir se queria outra coisa. Para o endereço a sério falta decidir e fazer: o
+  calendário a sério (porta #189 na app; hoje o ensaio mostra períodos ocupados inventados) e os pedidos a entrarem na app (porta
+  #191 e `SITE_CHAVE`; hoje chegam por email ao `geral@`), a pasta da raiz no workflow (`/www`, a confirmar no servidor), o
+  go/no-go do Linktree, e a autoria das fotografias no `creditos.md`.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · 36 real · 37 ensaio · **38 real**.
+  **Lições:** (a) uma captura que vem com uma nota pode mostrar outra parte da página: vale o que ele escreve, e diz-se numa linha
+  o que se percebeu; (b) para mostrar opções de fotografia «na página a sério» monta-se uma cópia do site na pasta de trabalho, com
+  a fotografia trocada pelo endereço (`?b=`), nunca no repositório; antes de fotografar esconde-se a pílula de descer, e o
+  recorte acaba no fim de uma linha de texto; (c) um `cd` dentro de um comando fica para os seguintes: começar cada comando por
+  `cd /home/user/site-montecasabranca` ou usar caminhos inteiros; (d) uma espera de mais de dez minutos numa só chamada é cortada
+  pela sessão: esperar por uma corrida do GitHub com um ciclo `until` sobre `gh api …/actions/runs/<id> --jq .status`, com o limite
+  da chamada abaixo dos dez minutos, ou com os guiões de espera em segundo plano; (e) o `ler_deploy.py` não mostra a linha «o
+  ensaio mostra «versão N»»: procura-se no registo com o `grep`.
+  **Por dizer pelo Diogo:** o que achou da V11 no iPhone (as duas à frente em «Por dentro», a fotografia grande de «Sem pressa», a
+  pergunta dos animais) · se a fotografia grande de «Por dentro» e a dos sofás logo por baixo lhe parecem a mesma sala repetida ·
+  se «versão final» queria dizer passar para `montecasabranca.pt`, e quando · o que muda no inglês (pelo PDF, pelo número da
+  linha), quando quiser · o que achou da V10 que ainda não disse (o dedo nas faixas, o álbum inteiro com a barra, a página
+  inglesa) · os originais em inglês das frases do Airbnb, se os tiver. **Para depois, quando ele quiser:** as fotografias do
+  Instagram para a régua · `V1` e `Interior` dos anúncios. **Em aberto, de antes:** se as datas ficam ao meio no iPhone (V8) · se
+  as frases de «Quem já ficou» deixam de esperar com o rato · as sete do Zenfolio de Montemor e as oito de A Quinta que ainda
+  faltam · alta resolução do Rodrigo · versão de 2 400 px · `creditos.md` · a ideia do menu (nota 6a) · ligação de partilha do
+  Google Maps · ligações da ecopista e da N2 · melhoria de `tempo_clima()` · cópia do FACTOS (secção 11) para a app · «sim» à
+  passagem do GPT (v1.3, com «PT e EN») · portas #189–#192 e `SITE_CHAVE` (a página inglesa pede `lingua=en`) · repositório
+  público · S31–S33 · as doze notas do GPT · passar o `actions/checkout` para a versão que corre em Node.js 24, na próxima mexida
+  nos workflows. **Próxima sugestão: S37.**

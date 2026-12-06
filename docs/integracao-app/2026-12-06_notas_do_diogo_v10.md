@@ -1,8 +1,9 @@
 # Notas do Diogo sobre a versão 10 (6/12/2026, ao fim da tarde, no iPhone)
 
-**Estado: feitas na versão 11** (ficha em `docs/versoes/REGISTO.md`). O Diogo viu a versão 10 no iPhone a 6/12 e mandou três
+**Estado: feitas na versão 11, que está no ar em `novo.montecasabranca.pt` desde 6/12/2026, às 20h09** (deploy n.º 38, commit
+`577a603`, etiqueta `novo-v11`; ficha em `docs/versoes/REGISTO.md`). O Diogo viu a versão 10 no iPhone a 6/12 e mandou três
 notas em mensagens seguidas, com a ordem «Não faças nada que tenho mais mensagens para passar antes de trabalhares». No fim:
-**«Estão todas. Vamos avançar com a versão final em pt e deixar inglês como está agora. Lanca»**. O envio e a verificação ficam
+**«Estão todas. Vamos avançar com a versão final em pt e deixar inglês como está agora. Lanca»**. O envio e a verificação estão
 escritos na ficha da V11.
 
 **Capturas dele** em `docs/integracao-app/revisao-2026-12-06/`: `diogo-1a-por-dentro-a-dos-sofas.jpg` ·

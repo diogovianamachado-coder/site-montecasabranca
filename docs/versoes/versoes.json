@@ -8,6 +8,6 @@
   "7": {"data": "19/11/2026", "estado": "esteve no ar em novo. de 19/11 a 27/11/2026", "commit": "6e4f945322c96fcefaa64f677cbe4059c493920d", "etiqueta": "novo-v7"},
   "8": {"data": "27/11/2026", "estado": "esteve no ar em novo. de 27/11 a 2/12/2026", "commit": "07b8b6d12834e566b371210a288e646f1022c331", "etiqueta": "novo-v8"},
   "9": {"data": "2/12/2026", "estado": "esteve no ar em novo. de 2/12 a 3/12/2026", "commit": "101bcf7bc0ffd40409b315d48a9fa3bcf57584c8", "etiqueta": "novo-v9"},
-  "10": {"data": "3/12/2026", "estado": "a que está no ar em novo.", "commit": "1ffdb52741d511f943dac0ab73b6ad868ed2ec8c", "etiqueta": "novo-v10"},
-  "11": {"data": "6/12/2026", "estado": "por publicar (em main; com o «Lança» de 6/12)", "commit": "", "etiqueta": ""}
+  "10": {"data": "3/12/2026", "estado": "esteve no ar em novo. de 3/12 a 6/12/2026", "commit": "1ffdb52741d511f943dac0ab73b6ad868ed2ec8c", "etiqueta": "novo-v10"},
+  "11": {"data": "6/12/2026", "estado": "a que está no ar em novo.", "commit": "577a603f141c27dc1ec3c79da5586f72338f20e6", "etiqueta": "novo-v11"}
 }

@@ -46,8 +46,20 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V11 · 6/12/2026 · as três notas do Diogo sobre a versão 10
 
-- **Por publicar.** Está em `main` e vai para o ar com o «Lança» do Diogo de 6/12, depois dos testes do GitHub e do ensaio a
-  seco; a que está no ar em `novo.` é a V10.
+- **Publicada:** 6/12/2026, às 20h09 (hora de Lisboa), com o «Lança» do Diogo desse dia: deploy do site n.º 38 (o n.º 37 foi o
+  ensaio a seco), commit `577a603`, **etiqueta `novo-v11`**. É a que está no ar em `novo.`, em português
+  (`novo.montecasabranca.pt`) e em inglês (`novo.montecasabranca.pt/en/`). Face à V10 mudaram de conteúdo só 2 ficheiros
+  (`conteudo.php` e `versao.json`); nada entrou nem saiu; 77 488 695 bytes; a lista do envio foi igual à do ensaio. Testes
+  «Capturas» n.º 98 (`577a603`) verdes à primeira no Chromium e no WebKit.
+- **Verificação depois do envio:** a página responde (HTTP 200 à primeira) e mostra «Ensaio · versão 11 · 06/12/2026»; continua
+  fora dos motores de busca, nas duas línguas (`noindex` e `robots.txt` de bloqueio); o `config.php` do servidor ficou como
+  estava; a página inglesa responde em inglês e o ficheiro das palavras inglesas não se serve (HTTP 403). «Verificar o site (só
+  lê)», corrida n.º 10: a página portuguesa em 1,06 s (191 986 bytes) e a inglesa em 0,67 s (196 471 bytes), cada uma a apontar
+  para a outra, sem ligações para as plataformas; **as 312 fotografias da página existem no servidor** (156, cada uma nos dois
+  tamanhos); a conta responde em inglês à página inglesa; previsão, conta, calendário e médias do tempo em cerca de 0,3 s cada;
+  o arquivo do Open-Meteo responde (1 826 dias, sem valores em falta).
+- **«Versão final» e «Lança»:** lido como sempre, publicar no ensaio (`novo.`). Passar para `montecasabranca.pt` é outro passo,
+  que não se faz sem o Diogo o dizer: no ensaio o calendário é de exemplo e os pedidos de datas ainda não entram na app.
 - **De onde vem:** a 6/12, com a V10 no iPhone, o Diogo mandou três notas e quatro capturas
   (`docs/integracao-app/revisao-2026-12-06/`) e, no fim: «Estão todas. Vamos avançar com a versão final em pt e deixar inglês
   como está agora. Lanca». Registo, nota a nota, com as palavras dele: `docs/integracao-app/2026-12-06_notas_do_diogo_v10.md`.
@@ -96,8 +108,8 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 ### V10 · 3/12/2026 · as oito notas do Diogo sobre a versão 9 e o site em inglês
 
 - **Publicada:** 3/12/2026, às 09h17 (hora de Lisboa), com o «Lança» do Diogo dessa manhã: deploy do site n.º 36 (o n.º 35 foi o
-  ensaio a seco), commit `1ffdb52`, **etiqueta `novo-v10`**. É a que está no ar em `novo.`, em português
-  (`novo.montecasabranca.pt`) e em inglês (`novo.montecasabranca.pt/en/`). Face à V9 mudaram de conteúdo 20 ficheiros
+  ensaio a seco), commit `1ffdb52`, **etiqueta `novo-v10`**. Esteve no ar em `novo.` de 3/12 a 6/12/2026, em português e em
+  inglês (`/en/`); foi a primeira versão com a página inglesa. Face à V9 mudaram de conteúdo 20 ficheiros
   (`.htaccess`, `conteudo.php`, `index.php`, `llms.txt`, `sitemap.xml`, `versao.json`, `api/prereserva.php`, `api/tarifa.php`,
   `assets/css/site.css`, `assets/js/site.js`, `inc/tarifas.php`, `inc/util.php` e oito partes: `avaliacoes`, `contactos`, `dock`,
   `galeria`, `inicio`, `momentos`, `nacional2`, `regua`), entraram `conteudo.en.php` e a pasta `en/` com o `index.php`, e saíram
