@@ -2,6 +2,11 @@
 // O site em inglês ao lado do português, linha a linha, para o Diogo analisar a tradução (versão 10, 3/12/2026).
 // Uso: php demo/ferramentas/site/ingles_lado_a_lado.php > folha.html
 //      node demo/ferramentas/site/ingles_pdf.cjs folha.html docs/conteudos/AAAA-MM-DD_ingles_ao_lado_do_portugues.pdf
+// O mesmo em Word, para se escrever por cima do inglês (pedido do Diogo, 6/12/2026: «um word para trabalho direto nessas mensagens»):
+//      php demo/ferramentas/site/ingles_lado_a_lado.php --json > linhas.json
+//      node demo/ferramentas/site/ingles_word.cjs linhas.json docs/conteudos/AAAA-MM-DD_ingles_ao_lado_do_portugues.docx
+//      python3 demo/ferramentas/site/ingles_do_word.py <o Word devolvido> linhas.json     (diz o que mudou, linha a linha)
+// Os números das linhas são os mesmos no PDF, no Word e no --json: saem todos daqui.
 // Lê os textos como a página os lê (site/conteudo.php e site/conteudo.en.php, pelas funções de site/inc/util.php): se um texto
 // mudar num dos ficheiros, volta-se a correr e o documento fica certo. Cada linha tem um número, para se poder dizer «linha 23: …».
 // A negrito, na coluna inglesa, as expressões por que se procura em inglês (para os motores de busca e os assistentes).
@@ -28,18 +33,22 @@ $ver = function (array $a, string $caminho) {
 $troca = fn(string $s, array $v): string => str_replace(array_map(fn($k) => '{' . $k . '}', array_keys($v)), array_values($v), $s);
 
 $n = 0; $html = '';
-$seccao = function (string $titulo, string $nota = '') use (&$html, $h): void {
+$linhas = []; $seccaoAtual = ['titulo' => '', 'nota' => ''];   // para o --json: cada linha com a sua secção
+$seccao = function (string $titulo, string $nota = '') use (&$html, $h, &$seccaoAtual): void {
+    $seccaoAtual = ['titulo' => $titulo, 'nota' => $nota];
     $html .= '</tbody></table><h2>' . $h($titulo) . '</h2>' . ($nota !== '' ? '<p class="nota">' . $h($nota) . '</p>' : '') . '<table><thead><tr><th class="n">n.º</th><th class="o">Onde</th><th>Português</th><th>English</th></tr></thead><tbody>';
 };
-$linha = function (string $onde, ?string $pt, ?string $en) use (&$html, &$n, $h, $negrito): void {
+$linha = function (string $onde, ?string $pt, ?string $en, ?string $chave = null) use (&$html, &$n, $h, $negrito, &$linhas, &$seccaoAtual): void {
     if (($pt === null || $pt === '') && ($en === null || $en === '')) return;
     $n++;
+    // «chave» é o caminho do texto em conteudo.php e conteudo.en.php, quando a linha é um texto só (ajuda a aplicar o que voltar do Word)
+    $linhas[] = ['n' => $n, 'seccao' => $seccaoAtual['titulo'], 'nota' => $seccaoAtual['nota'], 'onde' => $onde, 'pt' => (string)$pt, 'en' => (string)$en, 'chave' => $chave];
     $html .= '<tr><td class="n">' . $n . '</td><td class="o">' . $h($onde) . '</td><td>' . $h((string)$pt) . '</td><td' . (($en === null || $en === '') ? ' class="falta">(falta)' : '>' . $negrito($en)) . '</td></tr>';
 };
 // Uma linha por um caminho igual nos dois conteúdos
 $par = function (string $onde, string $caminho) use ($linha, $ver, $PT, $EN): void {
     $a = $ver($PT, $caminho); $b = $ver($EN, $caminho);
-    $linha($onde, is_string($a) ? $a : null, is_string($b) ? $b : null);
+    $linha($onde, is_string($a) ? $a : null, is_string($b) ? $b : null, $caminho);
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -170,6 +179,11 @@ foreach (['inicio', 'momentos', 'regua', 'montemor', 'n2', 'galeria'] as $k) $an
 
 $html = preg_replace('#^</tbody></table>#', '', $html) . '</tbody></table>';
 $data = DateTimeImmutable::createFromFormat('!Y-m-d', (string)($versao['data'] ?? '')) ?: new DateTimeImmutable();
+if (in_array('--json', $argv ?? [], true)) {
+    echo json_encode(['versao' => (int)($versao['versao'] ?? 0), 'data' => $data->format('d/m/Y'), 'total' => $n, 'procura' => $procura, 'linhas' => $linhas],
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), "\n";
+    exit;
+}
 ?>
 <!doctype html>
 <html lang="pt-PT">
