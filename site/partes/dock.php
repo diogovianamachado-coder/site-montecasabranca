@@ -124,6 +124,8 @@
         <a href="#" class="btn btn-contorno" id="pedido-whatsapp" target="_blank" rel="noopener noreferrer"><?= icone('whatsapp') ?>WhatsApp</a>
         <a href="#" class="btn btn-contorno" id="pedido-email"><?= icone('email') ?><?= e(u('email')) ?></a>
       </div>
+      <?php // A linha da privacidade, junto de onde se deixam os contactos (versão 12; Diogo, 6/12/2026: «Linha da privacidade sim»). ?>
+      <p class="nota-pequena pedido-privacidade" id="pedido-privacidade"><?= e($Dp['nota_privacidade']) ?></p>
     </form>
 
     <p class="nota-pequena painel-nota"><?= e($Dp['nota_preco']) ?></p>

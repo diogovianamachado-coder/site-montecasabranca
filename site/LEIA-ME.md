@@ -16,6 +16,8 @@ Página única em PHP + CSS + JavaScript nativo (sem Node, sem build, sem base d
 | `config.php` | Diogo (no servidor) | Endereços da app, chave `SITE_CHAVE`, pasta de cache. **Não vai para o GitHub.** Copiar de `config.exemplo.php`. |
 | `index.php`, `partes/`, `inc/util.php`, `assets/` | código | Estrutura, estilos (`assets/css/site.css`) e interacção (`assets/js/site.js`). |
 | `api/` | código | As portas do site para a app: `ocupacao.php` (#189), `tarifa.php` (#190), `prereserva.php` (#191, com a chave), `avaliacoes.php` (#192) e `tempo.php` (Open-Meteo: a previsão dos próximos 16 dias e, com `?de=…&ate=…`, o tempo de uma estadia — previsão para os dias que ela alcança, média dos últimos cinco anos para os outros). |
+| `inc/medida.php`, `api/medir.php` | código | **O contador do site** (versão 12, 7/12/2026): sem cookies, sem guardar o IP, sem serviços de fora. Conta as visitas, de onde vêm, por onde passam, quanto tempo ficam e o caminho até ao pedido; os robôs à parte. Um ficheiro por dia em `cache/medida/` (45 dias); de hora a hora os totais (só números) seguem para a app, onde se vêem em … → KPI → Site. Para um aparelho não ser contado: abrir uma vez o site com `?medir=nao`. Desenho e razões em `docs/integracao-app/2026-12-06_contador_do_site.md`. |
+| `assets/fontes/` | código | **As letras do site** (versão 12): Playfair Display e Source Sans 3, servidas daqui e já não pelo Google Fonts (a página não pede nada a outro sítio). Licença SIL OFL 1.1, ao lado. |
 | `cache/` | criada pelo PHP | Ocupação (5 min), tempo (1 h), médias do tempo por dia do ano (`clima.json`, 30 dias), avaliações (1 h) e `pedidos.log` quando a app não está contactável. Tem de ser gravável. |
 
 ## Editar conteúdo (sem tocar em código)
@@ -56,7 +58,7 @@ Página única em PHP + CSS + JavaScript nativo (sem Node, sem build, sem base d
 ## Pôr no servidor (Amen)
 
 1. Primeiro em **ensaio**: `novo.montecasabranca.pt` → apontar o subdomínio para uma pasta e enviar tudo por FTP (incluindo `.htaccess`).
-2. No servidor, copiar `config.exemplo.php` para `config.php` e preencher `SITE_URL`, `APP_URL`, `SITE_CHAVE` (a mesma que está na app). Para ensaio sem app: `OCUPACAO_EXEMPLO => true`.
+2. No servidor, copiar `config.exemplo.php` para `config.php` e preencher `SITE_URL` e `APP_URL`. Para ensaio sem app: `OCUPACAO_EXEMPLO => true`. **A `SITE_CHAVE` não se preenche à mão:** nasce na app e o envio do site (workflow «Deploy do site», passo «A chave dos pedidos») vai lê-la ao servidor e escreve-a aqui, sem ela passar por ninguém (`demo/ferramentas/site/chave-da-app.php`).
 3. Garantir que o PHP pode escrever em `cache/` (criar a pasta e dar permissão 775 se a Amen não deixar criar).
 4. Verificar: a página abre; `api/tempo.php` devolve JSON; `api/tarifa.php?entrada=2026-05-02&saida=2026-05-05&pax=4` devolve uma conta; `api/ocupacao.php` devolve `ok:true`.
 5. Só depois do «Lança» do Diogo: o mesmo conteúdo para a raiz de `montecasabranca.pt`, com `SITE_URL` e `sitemap.xml` a apontar para a raiz.
@@ -66,6 +68,7 @@ Requisitos: PHP 8.1 ou superior (usa `match`, `never`, `fn`), extensão cURL ou 
 ## Segurança
 
 - A `SITE_CHAVE` nunca sai do servidor; o browser só fala com `api/prereserva.php` no mesmo domínio.
-- `.htaccess` nega o acesso directo a `config.php`, `conteudo.php`, `conteudo.en.php`, `inc/`, `partes/`, `cache/`.
+- `.htaccess` nega o acesso directo a tudo o que comece por `config.`, a `conteudo.php`, `conteudo.en.php`, `inc/`, `partes/`, `cache/`; e leva `www.` para o endereço sem www. Prova-se num Apache a sério com `demo/ferramentas/site/provar-htaccess.sh` (um erro neste ficheiro deita o site inteiro abaixo).
 - O pedido de datas tem campo armadilha (`armadilha`) e tempo de preenchimento; a app aplica os limites por IP.
-- O site não acede à base de dados da app nem guarda dados pessoais além de `cache/pedidos.log` (só quando a app está em baixo; apagar depois de tratar).
+- O site não acede à base de dados da app nem guarda dados pessoais além de `cache/pedidos.log` (só quando a app está em baixo ou recusa o pedido; traz o motivo; apagar depois de tratar). Um pedido que a app aceita fica só na app, em Avisos → «Pedidos do site»: não é uma reserva e não segura datas.
+- A página não usa cookies nem pede nada a outros sítios (versão 12). O contador (`inc/medida.php`) não guarda o IP nem a identificação do browser; o número de visitante só vale um dia.

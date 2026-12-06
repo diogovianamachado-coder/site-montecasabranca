@@ -6,7 +6,13 @@ declare(strict_types=1);
 return [
     'nome' => 'Monte Casa Branca',
     'firma' => 'Ângulos Castiços, Unipessoal Lda',
+    // O NIF da firma vai na letra pequena do rodapé (versão 12; Diogo, 6/12/2026: «NIF sim»).
+    'nif' => '516499769',
     'registo_al' => '126450/AL',
+    // Livro de Reclamações eletrónico: a ligação está preparada no rodapé e DESLIGADA (Diogo, 6/12/2026: «deixa preparado mas não
+    // vamos colocar. Preciso perceber melhor se faz sentido»). Para a mostrar: 'mostrar' => true. O texto está em conteudo.php e
+    // conteudo.en.php → 'contactos' → 'livro_reclamacoes'.
+    'livro_reclamacoes' => ['mostrar' => false, 'url' => 'https://www.livroreclamacoes.pt/Inicio/'],
     'morada' => [
         'rua' => 'Fazenda da Casa Branca, Caminho 3',
         'localidade' => 'Reguengo',

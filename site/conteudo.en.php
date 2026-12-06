@@ -148,6 +148,9 @@ return [
             'texto' => 'Talk to Diogo about your dates, by WhatsApp or email',
             'rodape' => 'Monte Casa Branca · Montemor-o-Novo · Alentejo',
             'rodape_registo' => 'Registration no. {registo}',
+            'nif' => 'Tax no. (NIF) {nif}',
+            'livro_reclamacoes' => 'Complaints book (Livro de Reclamações)',
+            'sem_cookies' => 'This site uses no cookies. Visits are counted without identifying anyone.',
         ],
 
         // ---- 10. Painel «Check availability» ----
@@ -183,6 +186,7 @@ return [
             'pedir' => 'Request these dates',
             'mais_campos' => 'Add a phone number or a message',
             'nota_preco' => 'No instant booking and no payments here: Diogo confirms the dates and the price',
+            'nota_privacidade' => 'We only use your contact details to reply to you. We never pass them on, and we delete them whenever you ask.',
             'tempo' => 'The weather at the Monte',
             'tempo_proximos' => 'The next few days',
             'tempo_estadia' => 'Forecast for your days',

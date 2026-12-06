@@ -44,6 +44,57 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
+### V12 · 7/12/2026 · para o endereço a sério: letras do próprio site, NIF e privacidade, pedidos a entrarem na app e o contador de visitas
+
+- **Estado:** por publicar (em `main`; a seguir vai para o ensaio `novo.` e, com a app ligada, para a pasta do endereço a sério).
+- **De onde vem:** as respostas do Diogo de 6/12/2026 à lista «o que falta decidir para entrar em live»
+  (`docs/integracao-app/2026-12-06_live_o_que_falta.md`, secção 9): «1. Sim» (ligar o site à app antes do live) · «2. O Linktree
+  vai desaparecer depois deste processo. Pode co-existir mas depois é para acabar» · «3. NIF sim. Linha da privacidade sim. Ando
+  livro de reclamações online deixa preparado mas não vamos colocar. Preciso perceber melhor se faz sentido.» · «4. Sim está
+  confirmado.» (as fotografias) · «5. Ok» (repositório privado) · «6. Podes avançar quando estiver pronto. Não é necessário
+  esperar.» · «7. Colocar um contador de leeds do site. Quem vê, de onde, por onde, tempo de permanecia e outras kpi que
+  usualmente os especialistas querem ver num site. E coloca na app um novo kpi para medir o site».
+- **O que se vê de diferente na página (pouco, de propósito):**
+
+| N.º | Parte | O que mudou | O que o Diogo achou |
+|---|---|---|---|
+| 9 | Contactos e rodapé | Na letra pequena: «Ângulos Castiços, Unipessoal Lda · **NIF 516499769** · a morada» e, por baixo, uma linha nova: «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» O Livro de Reclamações está preparado e **desligado** (não aparece). | por dizer |
+| 11 | O painel das datas | Por baixo dos botões do pedido, a **linha da privacidade**: «Os vossos contactos servem só para vos respondermos. Não os passamos a ninguém e apagamo-los quando pedirem.» Um pedido aceite passa a responder «Recebemos o vosso pedido para … (n.º N). O Diogo responde em breve por WhatsApp ou email.» (é a app que o diz). | por dizer |
+| toda a página | As letras | São as mesmas (Playfair Display e Source Sans 3), mas servidas pelo próprio site: a página deixa de pedir seja o que for ao Google e as letras aparecem mais depressa. | por dizer |
+
+- **O que mudou e não se vê:**
+  1. **Os pedidos de datas entram na app.** O site entrega cada pedido à porta dos pedidos da app (#191): fica em Avisos →
+     «Pedidos do site», com aviso no telemóvel. Um pedido não é uma reserva nem segura datas (decisão escrita no contrato das
+     portas, v1.1). Se a app não responder, ou recusar a chave, o pedido não se perde: fica anotado no site com o motivo e segue por
+     email para o `geral@`. O calendário e a conta passam a vir da app logo que as portas dela estejam instaladas (#189 e #190);
+     até lá, tudo como na versão 11.
+  2. **A chave que liga o site à app nunca passa por ninguém.** Nasce na app; o envio do site vai lê-la ao servidor e escreve-a
+     na configuração do site (`demo/ferramentas/site/chave-da-app.php`, mandado pelo passo «A chave dos pedidos» do
+     `deploy-site.yml`). Não está no GitHub, não aparece em registos e ninguém a copia à mão.
+  3. **O contador do site** (`inc/medida.php`, `api/medir.php`, bloco «Medição» do `site.js`): sem cookies, sem nada guardado no
+     aparelho de quem visita e sem serviços de fora. Conta as visitas e os visitantes, de onde vêm (pesquisa, redes, assistentes
+     de IA, Linktree, direto, campanhas marcadas no endereço), o país (pelo fuso horário do browser, não pelo IP), o aparelho,
+     por onde passam na página, até onde descem, quanto tempo ficam, e o caminho até ao pedido (abrir as datas → ver um valor →
+     pedir; toques no WhatsApp, no email e no telefone; que meses procuram). O IP e a identificação do browser não ficam escritos;
+     o número de visitante só vale um dia. Os robôs (Google, Bing, ChatGPT, Claude, Perplexity, pré-visualizações do WhatsApp…)
+     contam-se à parte, pelo nome. De hora a hora os totais (só números) seguem para a app, onde o Diogo os vê em … → KPI → Site.
+     Quem pede ao browser para não ser seguido não é contado. **Para um aparelho deixar de contar (os do Diogo): abrir uma vez o
+     site com `?medir=nao` no fim do endereço.** Desenho e razões em `docs/integracao-app/2026-12-06_contador_do_site.md`.
+  4. **`www.` vai para o endereço sem www** (301, com o caminho inteiro), para o site ter um só endereço; os ficheiros de
+     configuração ficam todos fechados; as letras guardam-se um ano no browser (`.htaccess`).
+- **Decisões minhas, ditas ao Diogo:** a linha «sem cookies» no rodapé (não foi pedida; é a forma honesta de dizer que há um
+  contador) · o texto das duas linhas de privacidade, a confirmar com quem o aconselha · «Tax no. (NIF)» na página inglesa · o
+  contador respeita quem pede para não ser seguido (perde-se uma pequena parte das visitas).
+- **O inglês:** três linhas novas (o NIF, a privacidade do pedido e a linha «sem cookies»), escritas por mim; estão em
+  `docs/conteudos/2026-12-07_ingles_linhas_novas_v12.md`, fora do Word que o Diogo tem para rever (os números das linhas desse Word
+  não mudam).
+- **Testes novos:** o `.htaccess` provado num Apache a sério (`provar-htaccess.sh`, 36 verificações) · o contador com visitas
+  inventadas e os totais conferidos um a um (`provar-medida.php`, 120 verificações) · a versão 12 na página a correr, em cada
+  motor (`medida.cjs`: nada pedido a outros sítios, as letras chegam, NIF e linhas da privacidade nas duas línguas, sem cookies
+  nem nada guardado, o que o contador regista bate com o que se fez e não tem nada que identifique, os robôs à parte, os totais a
+  saírem para a app) · um pedido que a app não consegue receber fica anotado no site.
+- **Capturas:** `docs/versoes/v12/` (a página portuguesa) e `docs/versoes/v12/en/` (a inglesa).
+
 ### V11 · 6/12/2026 · as três notas do Diogo sobre a versão 10
 
 - **Publicada:** 6/12/2026, às 20h09 (hora de Lisboa), com o «Lança» do Diogo desse dia: deploy do site n.º 38 (o n.º 37 foi o

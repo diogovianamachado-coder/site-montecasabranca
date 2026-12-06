@@ -145,3 +145,27 @@ Corrida 47701278716, commit `017fcb6`, com os testes «Capturas» n.º 101 verde
 - A versão 11 é reconhecida como nova na raiz; a etiqueta `raiz-v11` nasceria no fim de um envio a sério.
 
 **Deploys do site:** … · 37 ensaio · 38 real (V11 no ensaio) · **39 ensaio a seco para a raiz**.
+
+## 9. As respostas do Diogo (6/12/2026, cerca das 22h) e o que se seguiu
+
+As palavras dele, pela ordem das decisões D1 a D6 da secção 4, mais um pedido novo:
+
+> 1. Sim
+> 2. O Linktree vai desaparecer depois deste processo. Pode co-existir mas depois é para acabar
+> 3. NIF sim. Linha da privacidade sim. Ando livro de reclamações online deixa preparado mas não vamos colocar. Preciso perceber
+>    melhor se faz sentido.
+> 4. Sim está confirmado.
+> 5. Ok
+> 6. Podes avançar quando estiver pronto. Não é necessário esperar.
+> 7. Colocar um contador de leeds do site. Quem vê, de onde, por onde, tempo de permanecia e outras kpi que usualmente os
+>    especialistas querem ver num site. E coloca na app um novo kpi para medir o site
+
+| N.º | Decisão | O que ficou |
+|---|---|---|
+| 1 (D1) | **Sim: ligar o site à app antes do live.** | Feito na app, a partir desta conversa, com o repositório da app junto com escrita: portas #189, #190 e #191 (commit `ebc9b50` da app) e a porta dos totais do contador, #201 (commit `dd75dcb`); contrato v1.2 em `contrato_portas_v1.md`. Testes da app verdes no GitHub; ensaio a seco do envio da app lido. Falta o «Lança» da app, que é dele, e depois … → Dados técnicos → Versão → «Aplicar 2 ficheiros». |
+| 2 (D2) | **O Linktree deixa de abrir no endereço; pode coexistir e depois acaba.** | Sem nada a fazer no site. O Linktree continua em `linktr.ee/monte_casa_branca` enquanto ele quiser; quando o endereço do site mudar, quem escrever `montecasabranca.pt` cai no site. |
+| 3 (D3) | **NIF: sim. Linha de privacidade: sim. Livro de Reclamações: preparado, mas não se põe.** | Versão 12 do site: NIF na linha legal do rodapé; uma linha de privacidade ao pé do pedido de datas; a ligação para o Livro de Reclamações fica escrita no código e desligada (`contactos.livro_reclamacoes`), à espera de ele perceber se faz sentido (explicado na conversa; a confirmar com o contabilista). |
+| 4 (D4) | **Sim, está confirmado:** pode usar no site todas as fotografias que lá estão. | Escrito em `docs/fotografia/creditos.md`, com a data. |
+| 5 (D5) | **Ok: o repositório do site volta a privado.** | A fazer depois de os workflows estarem preparados para isso (minutos e artefactos de um repositório privado). |
+| 6 (D6) | **Pode avançar quando estiver pronto, sem esperar por um dia.** | Lido como: o Claude envia a versão para o ensaio e, quando a cadeia estiver completa, para a pasta do endereço a sério, sem esperar por uma noite marcada. A mudança do endereço no painel da Amen continua a ser dele, e o «Lança» da app também. |
+| 7 (novo) | **Um contador do site** (quem vê, de onde, por onde, tempo de permanência e os indicadores habituais) **e um KPI novo na app** para medir o site. | Versão 12 do site: medição própria, sem cookies e sem serviços de fora. Na app (#201): os totais chegam de hora a hora e vêem-se em … → KPI → Site. Desenho em `docs/integracao-app/2026-12-06_contador_do_site.md`. |

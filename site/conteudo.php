@@ -528,6 +528,12 @@ return [
         // Registo vem para linha à parte. O resto mantém»). O número vem de inc/factos.php → 'registo_al'.
         'rodape' => 'Monte Casa Branca · Montemor-o-Novo · Alentejo',
         'rodape_registo' => 'Registo {registo}',
+        // A letra pequena (versão 12; Diogo, 6/12/2026: «NIF sim»). {nif} vem de inc/factos.php → 'nif'.
+        'nif' => 'NIF {nif}',
+        // Só aparece quando inc/factos.php → 'livro_reclamacoes' → 'mostrar' for true (está preparado e desligado).
+        'livro_reclamacoes' => 'Livro de Reclamações',
+        // O site conta as visitas sem cookies e sem saber quem as faz (inc/medida.php): diz-se aqui, em letra pequena.
+        'sem_cookies' => 'Este site não usa cookies. As visitas contam-se sem identificar ninguém.',
     ],
 
     // ---- 10. Painel «Verificar disponibilidade» --------------------------------------------
@@ -566,6 +572,8 @@ return [
         'pedir' => 'Pedir estas datas',
         'mais_campos' => 'Juntar telefone ou mensagem',   // no telemóvel, o que é opcional abre com um toque
         'nota_preco' => 'Sem reserva automática e sem pagamentos aqui: o Diogo confirma as datas e o valor',
+        // A linha da privacidade, por baixo dos botões do pedido (versão 12; Diogo, 6/12/2026: «Linha da privacidade sim»).
+        'nota_privacidade' => 'Os vossos contactos servem só para vos respondermos. Não os passamos a ninguém e apagamo-los quando pedirem.',
         'tempo' => 'O tempo no Monte',
         'tempo_proximos' => 'Os próximos dias',
         'tempo_estadia' => 'Previsão para os vossos dias',

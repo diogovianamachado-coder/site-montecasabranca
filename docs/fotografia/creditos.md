@@ -5,8 +5,12 @@ traz a origem, o nome no Canva e o autor; **ao ChatGPT fica preencher «ficheiro
 («uso público no site: sim · Diogo · AAAA-MM-DD»). As linhas sem «ficheiro no site» são inventário, não entram. O teste de fumo do site falha se houver
 imagem em `public/imagens/` sem linha preenchida aqui. Os originais ficam intocados no Dropbox (`/1. DVM/2. ANGULOS CASTIÇOS, LDA/5. Exploração AL/7. Fotos/`).
 
-**Autorização do autor, uma vez, para todas as da reportagem (DESCONHECIDO até o Diogo escrever):** «As fotografias do Rodrigo (reportagem de 2022,
-orçamento PHT de junho de 2022) podem ser usadas no site próprio do Monte Casa Branca: ______ (Diogo, data ____).»
+**Autorização, uma vez, para todas as fotografias que estão no site (Diogo, 6/12/2026).** Pergunta do Claude: «Confirmas por
+escrito que podes usar as fotografias no site (as do Rodrigo, as dos anúncios e as tuas)?» Resposta do Diogo, na conversa do site, a
+6/12/2026: **«Sim está confirmado.»** Vale para as fotografias da reportagem do Rodrigo (2022), para as das pastas dos anúncios
+(`3. anuncios/`), para as do telemóvel e da máquina do Diogo e para as que ele escolheu a 1/12/2026 (`7. Fotos/site/`), todas em
+`site/fotos/`. A tabela abaixo é o inventário de 13/10 (S18), que nunca chegou a ser preenchido linha a linha: a lista certa das
+fotografias em uso e a origem de cada uma está em `demo/ferramentas/fotos/site-albuns.tsv` e nos lotes de `demo/ferramentas/fotos/lotes/`.
 
 | ficheiro no site (`public/imagens/`) | origem (Dropbox `7. Fotos/`) | nome no Canva | nome original | zona | autor | autorização (quem · data) |
 |---|---|---|---|---|---|---|

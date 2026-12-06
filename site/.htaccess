@@ -3,11 +3,18 @@ AddDefaultCharset UTF-8
 DirectoryIndex index.php
 Options -Indexes
 
-<FilesMatch "^(config\.php|config\.exemplo\.php|conteudo\.php|conteudo\.en\.php|LEIA-ME\.md|\.gitignore)$">
+# (qualquer ficheiro começado por «config.» fica fechado: o config.php, o exemplo e uma cópia que alguém lá deixe)
+<FilesMatch "^(config\..*|conteudo\.php|conteudo\.en\.php|LEIA-ME\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # www. → sem www (versão 12, 6/12/2026): o site tem um só endereço, para os motores de busca e para as ligações antigas (o portal
+  # do município aponta para http://www.montecasabranca.pt/). A pasta .well-known fica de fora: é por lá que o alojamento renova o
+  # certificado de cada nome. Só vale para nomes começados por «www.»; o ensaio (novo.) e a raiz sem www não mudam.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
   RewriteRule ^(cache|inc|partes)(/|$) - [F]
   # Ensaio (novo.montecasabranca.pt): o robots.txt servido é o que bloqueia tudo; a raiz serve o robots.txt normal.
   RewriteCond %{HTTP_HOST} ^novo\. [NC]
@@ -19,12 +26,21 @@ Options -Indexes
   SetEnvIfNoCase Host ^novo\. ENSAIO=1
 </IfModule>
 
+# As letras do site (assets/fontes/, versão 12): o tipo certo, para os browsers as aceitarem.
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
+
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow" env=ENSAIO
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\.(jpe?g|png|webp|svg|css|js)$">
     Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # As letras nunca mudam com o mesmo nome: guardam-se um ano.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
 

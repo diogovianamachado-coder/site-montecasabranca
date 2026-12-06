@@ -12,6 +12,10 @@ $B = mcb_base();                 // '' na raiz, '../' em /en/
 $F = mcb_factos();
 $C = mcb_conteudo();
 $SITE = rtrim($cfg['SITE_URL'], '/');
+// O contador (versão 12; inc/medida.php): os robôs (motores de busca, assistentes de IA, pré-visualizações de uma ligação partilhada)
+// não correm o JavaScript da página. Contam-se aqui, só pelo nome, quando pedem a página; as pessoas contam-se pelo site.js («Medição»).
+require_once __DIR__ . '/inc/medida.php';
+Medida::roboNaPagina((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), $LINGUA);
 $URL = ['pt' => $SITE . '/', 'en' => $SITE . '/en/'];   // o endereço da página em cada língua
 $versao = (string)max((int)@filemtime(__DIR__ . '/assets/css/site.css'), (int)@filemtime(__DIR__ . '/assets/js/site.js'));
 
@@ -96,9 +100,10 @@ $jsonld = [
 <link rel="icon" type="image/png" sizes="16x16" href="<?= e($B) ?>assets/img/favicon-16.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="<?= e($B) ?>assets/img/icone-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= e($B) ?>assets/img/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
+<?php // As letras são do próprio site (assets/fontes/; versão 12): a página já não pede nada ao Google Fonts. As duas que o cimo da
+      // página usa (o título e o texto corrido) são pedidas logo; as outras, quando a folha de estilos as chamar. ?>
+<link rel="preload" as="font" type="font/woff2" href="<?= e($B) ?>assets/fontes/playfair-display-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<?= e($B) ?>assets/fontes/source-sans-3-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="<?= e($B) ?>assets/css/site.css?v=<?= e($versao) ?>">
 <?php if ($capaM): // a fotografia da capa: a variante de telemóvel até 767 px, a grande daí para cima ?>
 <link rel="preload" as="image" href="<?= e($capaM) ?>" media="(max-width: 767px)" fetchpriority="high">

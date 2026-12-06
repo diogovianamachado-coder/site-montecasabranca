@@ -3,7 +3,8 @@
 # iPhone), fotografias (todas as referidas existem, sem repetidas, com descrição), arranque com uma app de ensaio e cenário com capturas
 # a 390/1280 (com app e sem app): ligações internas, rolos de fotografias (o movimento e os gestos de dedo e de rato), painel das datas,
 # tempo, pedido, menu; a geometria e o movimento da página em cada motor de MOTORES (por omissão só chromium; no GitHub, chromium e webkit);
-# e, desde a versão 10, a página em inglês (/en/) nos mesmos motores.
+# e, desde a versão 10, a página em inglês (/en/) nos mesmos motores. Versão 12: o .htaccess num Apache a sério (se houver), o contador
+# do site (a prova com visitas inventadas e, no browser, o que fica contado) e o que mudou para o endereço a sério (medida.cjs).
 # Uso: bash demo/ferramentas/site/testar-site.sh [pasta-saída]   (precisa de php 8.1+, node 22 e playwright instalado)
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"; SAIDA="${1:-$RAIZ/demo/_saida/capturas-site}"; mkdir -p "$SAIDA"
@@ -53,12 +54,18 @@ if grep -rnE 'seq-conta|data-seq-atual|citacoes-conta|citacoes-atual|citacoes-to
 echo "sem contagens nas fotografias e nas frases, sem setas nas fotografias OK"
 echo "== fotografias"; php demo/ferramentas/site/conferir-fotos.php
 if python3 -c "import PIL" 2>/dev/null; then python3 demo/ferramentas/fotos/para_o_site.py --conferir; else echo "(sem Pillow nesta máquina: a comparação de site/fotos com a galeria fica para o computador de quem monta)"; fi
+# Versão 12: o .htaccess provado num Apache a sério (um erro nele deita o site inteiro abaixo; o servidor de ensaio do PHP não o lê).
+echo "== .htaccess"; bash demo/ferramentas/site/provar-htaccess.sh
 echo "== servidores"; rm -rf /tmp/site-ensaio-app /tmp/site-ensaio-semapp; cp -r site /tmp/site-ensaio-app; cp -r site /tmp/site-ensaio-semapp
 cp demo/ferramentas/site/config.ensaio.php /tmp/site-ensaio-app/config.php
 sed "s|'http://127.0.0.1:8799'|'http://127.0.0.1:8798'|; s|8791|8792|; s|site-ensaio-cache|site-ensaio-cache-semapp|" demo/ferramentas/site/config.ensaio.php > /tmp/site-ensaio-semapp/config.php
 # O tempo de ensaio (a máquina dos testes não chega ao Open-Meteo): 16 dias de «previsão» e as «médias dos últimos anos» por dia do ano.
 # Cada servidor (com app, sem app) tem a sua pasta de cache, para um não ler o que o outro guardou.
 for C in /tmp/site-ensaio-cache /tmp/site-ensaio-cache-semapp; do php demo/ferramentas/site/semear-tempo.php "$C"; done
+rm -f /tmp/app-ensaio-medidas.log /tmp/app-ensaio-pedidos.log /tmp/app-ensaio-chamadas.log
+# O contador começa do zero em cada bateria: duas baterias em menos de meia hora juntariam as visitas de ensaio numa só (mesmo aparelho,
+# mesma rede, mesmo dia = o mesmo visitante) e o teste da versão 12 contaria mal.
+rm -rf /tmp/site-ensaio-cache/medida /tmp/site-ensaio-cache-semapp/medida
 php -S 127.0.0.1:8799 demo/ferramentas/site/app-ensaio.php > /tmp/app-ensaio.log 2>&1 & P1=$!
 # Sem subshell («-t pasta» em vez de «cd pasta»): assim $! é o próprio php e o trap do fim pára-o mesmo (antes ficava a correr).
 php -S 127.0.0.1:8791 -t /tmp/site-ensaio-app > /tmp/site-app.log 2>&1 & P2=$!
@@ -136,6 +143,37 @@ php -r '$c = require "site/conteudo.php"; foreach ($c["momentos"] as $m) $b[$m["
   if ($b["sem-pressa"] !== "exterior/alpendre-por-do-sol.jpg") { echo "FALHOU: a fotografia grande de «Sem pressa» não é a mesa posta ao pôr do sol ({$b["sem-pressa"]})\n"; exit(1); }
   if ($b["por-fora"] !== "exterior/piscina-pinheiro-manha.jpg") { echo "FALHOU: a fotografia grande de «Por fora» mudou ({$b["por-fora"]}); o Diogo escolheu-a a 2/12\n"; exit(1); }' || exit 1
 echo "pergunta dos animais OK · fotografia grande de «Sem pressa» OK"
+# Versão 12 (as respostas do Diogo de 6/12/2026, para o site poder ir para o endereço a sério) que não podem voltar atrás:
+# · «NIF sim»: o NIF da firma na letra pequena do rodapé, nas duas línguas;
+# · «Linha da privacidade sim»: a linha por baixo dos botões do pedido de datas;
+# · «livro de reclamações online deixa preparado mas não vamos colocar»: a ligação existe no código e não aparece na página;
+# · a página já não pede nada ao Google Fonts (as letras são do próprio site);
+# · «Colocar um contador de leads do site»: a porta do contador responde sem conteúdo e só aceita POST; a prova com visitas inventadas;
+# · um pedido que a app não consegue receber (chave recusada, app em baixo) não se perde: fica anotado no site, com o motivo.
+echo "== versão 12: NIF, privacidade, letras do próprio site, contador e pedido que não se perde"
+grep -q 'Ângulos Castiços, Unipessoal Lda · NIF 516499769 · ' <<<"$P" || { echo "FALHOU: o rodapé não tem o NIF a seguir à firma"; exit 1; }
+grep -q 'Tax no. (NIF) 516499769' <<<"$E" || { echo "FALHOU: o rodapé inglês não tem o NIF"; exit 1; }
+grep -q 'id="pedido-privacidade">Os vossos contactos servem só para vos respondermos' <<<"$P" || { echo "FALHOU: falta a linha da privacidade no pedido de datas"; exit 1; }
+grep -q 'id="pedido-privacidade">We only use your contact details to reply to you' <<<"$E" || { echo "FALHOU: falta a linha da privacidade no pedido de datas da página inglesa"; exit 1; }
+grep -q 'Este site não usa cookies' <<<"$P" && grep -q 'This site uses no cookies' <<<"$E" || { echo "FALHOU: falta a linha «sem cookies» no rodapé (numa das línguas)"; exit 1; }
+if grep -qi 'livroreclamacoes\|Livro de Reclama' <<<"$P$E"; then echo "FALHOU: o Livro de Reclamações apareceu na página (o Diogo quer-o preparado, mas desligado)"; exit 1; fi
+php -r '$f = require "site/inc/factos.php"; $l = $f["livro_reclamacoes"] ?? null; exit(is_array($l) && $l["mostrar"] === false && str_starts_with((string)$l["url"], "https://www.livroreclamacoes.pt/") ? 0 : 1);' || { echo "FALHOU: o Livro de Reclamações não está preparado e desligado em inc/factos.php"; exit 1; }
+if grep -qi 'fonts.googleapis\|fonts.gstatic' <<<"$P$E" || grep -rqi 'fonts.googleapis\|fonts.gstatic' site --include='*.php' --include='*.css' --include='*.js'; then echo "FALHOU: o site voltou a pedir letras ao Google Fonts"; exit 1; fi
+for f in playfair-display-latin-400-normal playfair-display-latin-400-italic source-sans-3-latin-400-normal source-sans-3-latin-600-normal; do
+  [ "$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:8791/assets/fontes/$f.woff2")" = "200" ] || { echo "FALHOU: a letra $f.woff2 não responde"; exit 1; }
+  grep -q "fontes/$f.woff2" site/assets/css/site.css || { echo "FALHOU: a folha de estilos não chama a letra $f.woff2"; exit 1; }
+done
+[ "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/api/medir.php)" = "405" ] || { echo "FALHOU: a porta do contador aceita outra coisa além de POST"; exit 1; }
+[ "$(curl -sS -o /dev/null -w '%{http_code}' -X POST -d 'isto não é um resumo' http://127.0.0.1:8791/api/medir.php)" = "204" ] || { echo "FALHOU: a porta do contador não responde 204 a um POST"; exit 1; }
+php demo/ferramentas/site/provar-medida.php http://127.0.0.1:8799 || exit 1
+for QUEM in chave avaria; do
+  R=$(curl -sS -X POST -H 'Content-Type: application/json' -d "{\"nome\":\"Ensaio\",\"email\":\"$QUEM@exemplo.pt\",\"entrada\":\"2027-05-14\",\"saida\":\"2027-05-17\",\"pax\":6,\"preco_mostrado\":1170,\"lingua\":\"pt\"}" http://127.0.0.1:8791/api/prereserva.php)
+  grep -q '"erro":"sem_app"' <<<"$R" && grep -q 'Anotámos o pedido para 14/5–17/5/2027' <<<"$R" || { echo "FALHOU: um pedido que a app não recebe ($QUEM) não ficou anotado no site: $R"; exit 1; }
+  grep -q "\"email\":\"$QUEM@exemplo.pt\"" /tmp/site-ensaio-cache/pedidos.log && grep -q '"porque":"a app respondeu' /tmp/site-ensaio-cache/pedidos.log || { echo "FALHOU: o pedido que a app não recebeu ($QUEM) não está no registo do site, com o motivo"; exit 1; }
+done
+R=$(curl -sS -X POST -H 'Content-Type: application/json' -d '{"nome":"Ensaio","email":"ok@exemplo.pt","entrada":"2027-05-14","saida":"2027-05-17","pax":6,"preco_mostrado":1170,"lingua":"en"}' http://127.0.0.1:8791/api/prereserva.php)
+grep -q '"ok":true' <<<"$R" && grep -q 'We have received your request for 14 May – 17 May 2027 (no. 7)' <<<"$R" || { echo "FALHOU: o pedido aceite pela app não respondeu com a mensagem dela, em inglês: $R"; exit 1; }
+echo "NIF e linhas da privacidade nas duas línguas OK · Livro de Reclamações preparado e desligado OK · letras do próprio site OK · contador OK · pedido que não se perde OK"
 echo "== capturas"; node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8791 "$SAIDA" app
 node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8792 "$SAIDA" semapp
 # Geometria (16/11/2026): o que o iPhone do Diogo mostrou e os testes em Chromium não viam (fotografias em caixas meio vazias, campos das
@@ -147,6 +185,10 @@ for M in ${MOTORES:-chromium}; do node demo/ferramentas/site/geometria.cjs http:
 # inglês, as ligações entre as duas línguas. Contra o servidor sem app (é o site a fazer a conta e a responder, em inglês).
 echo "== a página em inglês em: ${MOTORES:-chromium}"; ING=0
 for M in ${MOTORES:-chromium}; do node demo/ferramentas/site/ingles.cjs http://127.0.0.1:8792 "$SAIDA" "$M" || ING=1; done
+# A versão 12 na página a correr, em cada motor (contra o servidor com app: o pedido entra na app de ensaio e o contador conta-o).
+echo "== a versão 12 em: ${MOTORES:-chromium}"; V12=0
+for M in ${MOTORES:-chromium}; do node demo/ferramentas/site/medida.cjs http://127.0.0.1:8791 "$SAIDA" "$M" /tmp/site-ensaio-app || V12=1; done
 echo "== avisos PHP nos registos"; if grep -hE 'Warning|Notice|Fatal|Deprecated' /tmp/site-app.log /tmp/site-semapp.log; then echo "FALHOU: avisos PHP"; exit 1; fi; echo "sem avisos PHP"
 [ "$GEO" = "0" ] || { echo "FALHOU: geometria (ver acima em que motor e porquê)"; exit 1; }
 [ "$ING" = "0" ] || { echo "FALHOU: a página em inglês (ver acima em que motor e porquê)"; exit 1; }
+[ "$V12" = "0" ] || { echo "FALHOU: a versão 12 (ver acima em que motor e porquê)"; exit 1; }

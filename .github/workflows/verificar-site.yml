@@ -114,6 +114,31 @@ jobs:
           for f in conteudo.php conteudo.en.php; do c=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/$f"); if [ "$c" = "403" ] || [ "$c" = "404" ]; then echo "$f não se serve (HTTP $c) OK"; else echo "::warning::$SITE_URL/$f respondeu HTTP $c: o .htaccess devia negá-lo"; fi; done
           C=$(curl -s --max-time 30 "$SITE_URL/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6&lingua=en" | head -c 200); echo "conta em inglês → $C"
 
+      - name: "Versão 12: letras do próprio site, NIF, privacidade, contador, e o site ligado à app?"
+        run: |
+          set +e; set -u   # o GitHub corre os passos com «bash -e»: aqui um pedido falhado não pára o passo, fica escrito
+          if grep -qi 'fonts.googleapis\|fonts.gstatic' /tmp/pagina.html /tmp/pagina-en.html; then echo "::warning::a página pede letras ao Google Fonts"; else echo "a página não pede nada ao Google Fonts OK"; fi
+          for f in playfair-display-latin-400-normal playfair-display-latin-400-italic source-sans-3-latin-400-normal source-sans-3-latin-600-normal; do
+            R=$(curl -s -o /dev/null -D /tmp/cab.txt --max-time 20 -w '%{http_code} %{content_type}' "$SITE_URL/assets/fontes/$f.woff2")
+            echo "letra $f → $R · $(grep -i '^cache-control:' /tmp/cab.txt | tr -d '\r')"
+            [[ "$R" == 200* ]] || echo "::warning::a letra $f.woff2 não respondeu 200"
+          done
+          grep -q 'NIF 516499769' /tmp/pagina.html && grep -q 'Tax no. (NIF) 516499769' /tmp/pagina-en.html && echo "NIF no rodapé, nas duas línguas OK" || echo "::warning::o NIF não está no rodapé (numa das línguas)"
+          grep -q 'id="pedido-privacidade"' /tmp/pagina.html && grep -q 'id="pedido-privacidade"' /tmp/pagina-en.html && echo "linha da privacidade no pedido, nas duas línguas OK" || echo "::warning::falta a linha da privacidade no pedido de datas"
+          grep -q 'Este site não usa cookies' /tmp/pagina.html && echo "linha «sem cookies» no rodapé OK" || echo "::warning::falta a linha «sem cookies» no rodapé"
+          if grep -qi 'livroreclamacoes' /tmp/pagina.html /tmp/pagina-en.html; then echo "::notice::o Livro de Reclamações está à vista na página (ligado em inc/factos.php)"; else echo "Livro de Reclamações: preparado e desligado (não aparece) OK"; fi
+          CK=$(curl -s -o /dev/null -D - --max-time 20 "$SITE_URL/" | grep -ci '^set-cookie:'); [ "$CK" = "0" ] && echo "a página não manda cookies OK" || echo "::warning::a página manda $CK cookie(s)"
+          MD=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/api/medir.php"); [ "$MD" = "405" ] && echo "contador a postos (405 a um GET) OK" || echo "::warning::a porta do contador respondeu HTTP $MD a um GET (esperado 405)"
+          for f in cache/medida/ cache/pedidos.log inc/medida.php config.php config.php.bak; do c=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/$f"); if [ "$c" = "403" ] || [ "$c" = "404" ]; then echo "$f não se serve (HTTP $c) OK"; else echo "::warning::$SITE_URL/$f respondeu HTTP $c: não se pode servir"; fi; done
+          # O site ligado à app (portas #189, #190 e #191): o calendário e a conta vêm de lá? (o pedido não se experimenta aqui: criava um pedido a sério)
+          OC=$(curl -s --max-time 30 "$SITE_URL/api/ocupacao.php"); if grep -q '"app":false' <<<"$OC"; then echo "::notice::o calendário NÃO vem da app (a porta #189 não respondeu ao site)"; else echo "o calendário vem da app OK · $(grep -o '"de":' <<<"$OC" | wc -l) período(s) ocupado(s) ou em parte"; fi
+          TA=$(curl -s --max-time 30 "$SITE_URL/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6"); if grep -q '"fonte":"app"' <<<"$TA"; then echo "a conta vem da app OK"; else echo "::notice::a conta é a do site (a porta #190 da app não respondeu)"; fi
+          # www. → sem www (só faz sentido no endereço a sério)
+          if [[ "$SITE_URL" != *"://novo."* ]]; then
+            W=$(curl -s -o /dev/null --max-time 20 -w '%{http_code} %{redirect_url}' "https://www.${SITE_URL#https://}/en/?x=1" 2>/dev/null); echo "www → $W"
+            [[ "$W" == "301 ${SITE_URL}/en/?x=1" ]] && echo "www. vai para o endereço sem www, com o caminho inteiro OK" || echo "::notice::o endereço com www ainda não responde 301 para o sem www (antes de o DNS e o certificado do www estarem prontos, é o esperado)"
+          fi
+
       - name: As fotografias da página existem todas no servidor?
         run: |
           set +e; set -u   # o GitHub corre os passos com «bash -e»: aqui um pedido falhado não pára o passo, fica escrito

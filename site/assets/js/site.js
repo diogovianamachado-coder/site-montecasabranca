@@ -41,9 +41,12 @@
   var frasesAcertar = function () {};                    // as frases de quem já ficou param com uma camada aberta (bloco «Quem já ficou»)
   var voltarAcertar = function () {};                    // o botão «Voltar onde estava» esconde-se com uma camada aberta
   var aoSaltar = function () {};                         // chamado pelas ligações internas antes de um salto (bloco «Voltar onde estava»)
+  var medirAcao = function () {};                        // o contador do site (bloco «Medição»): conta o que a pessoa faz; até arrancar, nada
+  var CAMADA_ACAO = { menu: 'menu', disponibilidade: 'datas', 'galeria-ecra': 'foto', 'album-ecra': 'galeria' };
   function abrir(id) {
     var el = d.getElementById(id); if (!el || !el.hidden) return;
     el._antes = d.activeElement; el.hidden = false; abertas.push(id); aoMudarCamadas();
+    if (CAMADA_ACAO[id]) medirAcao(CAMADA_ACAO[id]);
     if (id === 'menu') el.scrollTop = 0;
     var f = $('button[data-fechar]', el); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -935,6 +938,7 @@
       if (!entraAlguem && txt('saida_tardia')) aviso(txt('saida_tardia').replace('{hora}', txt('hora_saida_tardia', '18h')));
       if (R.fonte === 'site') aviso(txt('estimativa'));
       formPedido.hidden = false; if (!inicioPreenchimento) inicioPreenchimento = Date.now();
+      medirAcao('preco', { m: String(R.entrada).slice(0, 7), n: R.noites, x: +elPax.value || 0 });   // o contador: viu um valor (o mês, as noites, as pessoas)
       atualizarLigacoes();
       tempoDaEstadia(R.entrada, R.saida);
     }
@@ -974,16 +978,16 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           btn.disabled = false;
-          if (res.ok) { est.className = 'pedido-estado ok'; est.textContent = res.mensagem || tx('pedido_recebido', 'Pedido recebido{codigo}. O Diogo responde em breve, por email ou WhatsApp.', { codigo: res.codigo ? ' (' + res.codigo + ')' : '' }); btn.hidden = true; }
+          if (res.ok) { est.className = 'pedido-estado ok'; est.textContent = res.mensagem || tx('pedido_recebido', 'Pedido recebido{codigo}. O Diogo responde em breve, por email ou WhatsApp.', { codigo: res.codigo ? ' (' + res.codigo + ')' : '' }); btn.hidden = true; medirAcao('pediu'); }
           else if (res.erro === 'preco' && res.preco_app) {
             est.className = 'pedido-estado aviso'; est.textContent = res.mensagem || tx('valor_atualizado', 'O valor atualizado é {valor}. Confirmam?', { valor: euros(res.preco_app) });
             var conf = d.createElement('button'); conf.type = 'button'; conf.className = 'btn btn-primario pedido-confirmar'; conf.textContent = tx('confirmar', 'Confirmar {valor}', { valor: euros(res.preco_app) });
             conf.addEventListener('click', function () { ultimaConta.total = res.preco_app; if (conf.parentNode) conf.parentNode.removeChild(conf); enviarPedido(true); });
             est.appendChild(d.createElement('br')); est.appendChild(conf);
           }
-          else { est.className = 'pedido-estado erro'; est.textContent = (res.mensagem || txt('pedido_falhou', 'Não foi possível registar o pedido.')) + txt('pedido_falhou_mais', ' Podem enviar-nos as datas por WhatsApp ou email.'); }
+          else { est.className = 'pedido-estado erro'; est.textContent = (res.mensagem || txt('pedido_falhou', 'Não foi possível registar o pedido.')) + txt('pedido_falhou_mais', ' Podem enviar-nos as datas por WhatsApp ou email.'); medirAcao('pedido_falhou'); }
         })
-        .catch(function () { btn.disabled = false; est.className = 'pedido-estado erro'; est.textContent = txt('envio_falhou', 'Não foi possível enviar agora. Usem o WhatsApp ou o email, por favor.'); });
+        .catch(function () { btn.disabled = false; est.className = 'pedido-estado erro'; est.textContent = txt('envio_falhou', 'Não foi possível enviar agora. Usem o WhatsApp ou o email, por favor.'); medirAcao('pedido_falhou'); });
     }
 
     /* O tempo no Monte (Open-Meteo, pelo servidor).
@@ -1029,6 +1033,111 @@
     }
   }
 
+  /* ---- Medição (versão 12, 6/12/2026) ----
+     O contador do site (Diogo: «um contador de leads do site: quem vê, de onde, por onde, tempo de permanência…»). Sem cookies e sem
+     nada guardado no aparelho de quem visita. De vez em quando manda ao próprio site (api/medir.php) um resumo desta visita: a língua,
+     de onde veio (só o nome do site de origem), por onde passou, quanto tempo esteve à frente da página e o que fez (abrir as datas,
+     ver um valor, pedir, tocar no WhatsApp…). Nada disto diz quem é a pessoa; o servidor não guarda o IP (inc/medida.php).
+     · Quem pediu ao browser para não ser seguido («Do Not Track», «Global Privacy Control») não é contado.
+     · Os browsers comandados por programas (testes, robôs) não são contados, a não ser com ?medir=ensaio (é assim que os testes o provam).
+     · Para um aparelho deixar de contar (os do Diogo, para não se contar a si próprio): abrir uma vez o site com ?medir=nao no fim do
+       endereço; ?medir=sim volta a contar. É a única coisa que fica guardada num aparelho, e só nos que o pedirem.
+     Não mexe na página: ouve os gestos (passivo), um relógio de 5 em 5 segundos enquanto a página está à vista, e mais nada. */
+  function medicao() {
+    var busca = location.search || '', fora = false;
+    try {
+      if (/[?&]medir=nao(&|$)/.test(busca)) localStorage.setItem('mcb_sem_medir', '1');
+      if (/[?&]medir=sim(&|$)/.test(busca)) localStorage.removeItem('mcb_sem_medir');
+      fora = localStorage.getItem('mcb_sem_medir') === '1';
+    } catch (e) {}
+    if (fora) return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+    if (navigator.webdriver && !/[?&]medir=ensaio(&|$)/.test(busca)) return;
+    if (!navigator.sendBeacon && !window.fetch) return;
+
+    var id = '', i, a;
+    try { a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a); for (i = 0; i < 8; i++) id += (a[i] < 16 ? '0' : '') + a[i].toString(16); }
+    catch (e) { id = ''; while (id.length < 16) id += Math.floor(Math.random() * 16).toString(16); }
+    // De onde veio: só o nome do site (nunca o endereço inteiro); se veio de outra página deste site, fica vazio.
+    var ref = '';
+    try { if (d.referrer) { a = d.createElement('a'); a.href = d.referrer; ref = String(a.hostname || '').toLowerCase(); if (ref === String(location.hostname).toLowerCase()) ref = ''; } } catch (e) { ref = ''; }
+    // Uma campanha marcada no endereço (?utm_source=instagram…), ou as marcas que o Google e a Meta põem nas ligações deles.
+    var par = {};
+    busca.replace(/[?&]([^=&]+)=([^&]*)/g, function (_, k, v) { try { par[k] = decodeURIComponent(String(v).replace(/\+/g, ' ')).slice(0, 60); } catch (e) {} return ''; });
+    var q = {};
+    if (par.utm_source || par.ref) q.s = par.utm_source || par.ref;
+    if (par.utm_medium) q.m = par.utm_medium;
+    if (par.utm_campaign) q.c = par.utm_campaign;
+    if (!q.s && par.gclid) { q.s = 'google'; q.m = 'cpc'; }
+    if (!q.s && par.fbclid) { q.s = 'facebook'; q.m = 'social'; }
+    if (!q.s && par.igshid) { q.s = 'instagram'; q.m = 'social'; }
+    var fuso = ''; try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+
+    // O resumo da visita: cada envio leva tudo até aí (o servidor fica com o maior de cada coisa).
+    var M = { v: id, l: LINGUA, o: ref, q: q, z: fuso, n: String(navigator.language || '').slice(0, 5), w: window.innerWidth || 0, tq: navigator.maxTouchPoints > 1 ? 1 : 0,
+      d: 0, r: 0, s: [], x: '', e: {} };
+    var mudou = true, enviados = 0, dEnviado = -1, ativoMs = 0, gesto = Date.now(), desde = d.hidden ? 0 : Date.now(), relogio = null, passos = 0, primeiro = null;
+    var URLM = BASE + 'api/medir.php';
+
+    // O tempo à frente da página: só com ela à vista e com um gesto no último minuto (ler sem tocar em nada mais de um minuto não conta).
+    function somar() {
+      var agora = Date.now(), ate, t, p;
+      if (desde) { ate = Math.min(agora, gesto + 60000); if (ate > desde) ativoMs += ate - desde; desde = agora; }
+      M.d = Math.round(ativoMs / 1000);
+      t = raiz.scrollHeight - (window.innerHeight || 0);
+      if (t > 0) { p = Math.round(alturaRolada() / t * 100); if (p > 100) p = 100; if (p > M.r) { M.r = p; mudou = true; } }
+    }
+    function enviar() {
+      somar();
+      if (!mudou && M.d === dEnviado) return;
+      if (enviados >= 80) return;
+      mudou = false; dEnviado = M.d; enviados++;
+      var corpo = JSON.stringify(M);
+      try { if (navigator.sendBeacon && navigator.sendBeacon(URLM, corpo)) return; } catch (e) {}
+      try { fetch(URLM, { method: 'POST', body: corpo, keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {}
+    }
+    function tique() { somar(); passos++; if (passos % 6 === 0 && (mudou || M.d - dEnviado >= 15)) enviar(); }
+    function ligar() { if (!relogio) { desde = Date.now(); relogio = setInterval(tique, 5000); } }
+    function desligar() { if (relogio) { clearInterval(relogio); relogio = null; } somar(); desde = 0; }
+    function comecar() { if (primeiro !== null || d.hidden) return; primeiro = setTimeout(enviar, 1500); ligar(); }
+
+    function tocou() { gesto = Date.now(); }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove', 'wheel'].forEach(function (ev) { window.addEventListener(ev, tocou, { passive: true, capture: true }); });
+
+    // Por onde passou: a secção que atravessa o meio do ecrã (as mesmas secções da pílula de descer).
+    if ('IntersectionObserver' in window) {
+      var olho = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var s = en.target.id; if (!en.isIntersecting || !s) return; M.x = s; if (M.s.indexOf(s) < 0 && M.s.length < 20) { M.s.push(s); mudou = true; } });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      $$('#inicio, main > section, #contactos').forEach(function (s) { if (s.id) olho.observe(s); });
+    }
+
+    // O que fez: as camadas e a conta chamam medirAcao(); os toques nas ligações de contacto apanham-se aqui.
+    var LOGO = { datas: 1, preco: 1, pediu: 1, pedido_falhou: 1, pedido_whatsapp: 1, pedido_email: 1, whatsapp: 1, email: 1, telefone: 1 };
+    medirAcao = function (nome, extra) {
+      if (!nome) return;
+      M.e[nome] = (M.e[nome] || 0) + 1; if (extra) M.p = extra; mudou = true; gesto = Date.now();
+      if (LOGO[nome] && primeiro !== null) enviar();          // o que interessa mais segue logo; o resto vai no envio seguinte
+    };
+    d.addEventListener('click', function (ev) {
+      var l = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!l) return;
+      var h = l.getAttribute('href') || '';
+      if (l.id === 'pedido-whatsapp') medirAcao('pedido_whatsapp');
+      else if (l.id === 'pedido-email') medirAcao('pedido_email');
+      else if (h.indexOf('https://wa.me/') === 0) medirAcao('whatsapp');
+      else if (h.indexOf('mailto:') === 0) medirAcao('email');
+      else if (h.indexOf('tel:') === 0) medirAcao('telefone');
+      else if (/instagram\.com/.test(h)) medirAcao('instagram');
+      else if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(h)) medirAcao('mapa');
+      else if (l.classList.contains('lingua')) medirAcao('lingua');
+      else if (/^https?:\/\//.test(h) && l.hostname && l.hostname !== location.hostname) medirAcao('sair');
+    }, true);
+
+    d.addEventListener('visibilitychange', function () { if (d.hidden) { desligar(); if (primeiro !== null) enviar(); } else { gesto = Date.now(); if (primeiro === null) comecar(); else ligar(); } });
+    window.addEventListener('pagehide', function () { desligar(); if (primeiro !== null) enviar(); });
+    comecar();
+  }
+
   seguro('ligações internas', ligacoes);
   seguro('capa', capa);
   seguro('fotografias que passam devagar', passar);
@@ -1042,4 +1151,5 @@
   seguro('fotografia', fotografia);
   seguro('frases', frases);
   seguro('painel das datas', painel);
+  seguro('medição', medicao);
 })();

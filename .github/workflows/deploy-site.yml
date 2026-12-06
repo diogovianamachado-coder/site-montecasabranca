@@ -10,13 +10,17 @@ name: Deploy do site (Amen)
 #
 # Secrets (Settings → Secrets and variables → Actions → Secrets): os mesmos da app
 #   DEPLOY_HOST · DEPLOY_USER · DEPLOY_SSH_KEY · (opcionais) DEPLOY_PORT · DEPLOY_KNOWN_HOSTS
-#   SITE_CHAVE  (opcional até a porta #191 existir na app; a mesma que fica em config.php → site_chave da app)
+#   SITE_CHAVE  (opcional, e desde 6/12/2026 desnecessário: a chave da porta dos pedidos nasce na app e o passo «A chave dos
+#               pedidos» vai lê-la ao servidor e escreve-a no config.php do site, sem ela passar pelo GitHub. Se este secret
+#               existir, é ele que manda.)
 # Variáveis (… → Variables):
 #   SITE_PATH_NOVO  (opcional) pasta do subdomínio novo.montecasabranca.pt no servidor; por omissão a da convenção da Amen, igual à da app:
 #                   /data/sites/web/montecasabrancapt/subsites/novo.montecasabranca.pt (o travão «pasta existe» protege um palpite errado)
 #   SITE_PATH_RAIZ  (opcional) pasta da raiz de montecasabranca.pt; por omissão a da convenção da Amen (no painel, «Caminho do sítio /www»):
 #                   /data/sites/web/montecasabrancapt/www. Os travões da raiz (abaixo) protegem um palpite errado.
 #   (opcionais) APP_URL (https://app.montecasabranca.pt) · SITE_OCUPACAO_EXEMPLO (true no ensaio, false na raiz)
+#   APP_PATH        (opcional) pasta da app no servidor, de onde se lê a chave dos pedidos; por omissão a do deploy da app:
+#                   /data/sites/web/montecasabrancapt/subsites/app.montecasabranca.pt. Só se lê; nada é escrito lá.
 #
 # O que vai: tudo o que está em site/, menos config.php, cache/, .well-known/, LEIA-ME.md e .gitignore. rsync --delete só dentro da pasta de destino.
 # config.php: escrito no servidor pelo workflow a partir das variáveis e dos secrets, só se ainda não existir (ou com reescrever_config = true).
@@ -87,6 +91,7 @@ jobs:
       SITE_PATH_RAIZ: ${{ vars.SITE_PATH_RAIZ || '/data/sites/web/montecasabrancapt/www' }}
       SITE_URL: ${{ inputs.destino == 'raiz' && 'https://montecasabranca.pt' || 'https://novo.montecasabranca.pt' }}
       APP_URL: ${{ vars.APP_URL || 'https://app.montecasabranca.pt' }}
+      APP_PATH: ${{ vars.APP_PATH || '/data/sites/web/montecasabrancapt/subsites/app.montecasabranca.pt' }}
       OCUPACAO_EXEMPLO: ${{ vars.SITE_OCUPACAO_EXEMPLO || (inputs.destino == 'raiz' && 'false' || 'true') }}
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
       REESCREVER_CONFIG: ${{ inputs.reescrever_config && '1' || '0' }}
@@ -315,6 +320,25 @@ jobs:
           printf '%s\n' "$CONF" | $SSH "cat > '$SITE_PATH/config.php' && chmod 640 '$SITE_PATH/config.php' && mkdir -p '$SITE_PATH/cache' && chmod 775 '$SITE_PATH/cache' && php -l '$SITE_PATH/config.php'"
           echo "config.php escrito em $SITE_PATH (SITE_URL=$SITE_URL · chave: $([ -n "${SITE_CHAVE:-}" ] && echo definida || echo vazia))"
 
+      # A chave da porta dos pedidos (#191 da app), desde 6/12/2026: nasce na app (privado/site_chave.php) e é lida NO SERVIDOR por
+      # um guião que a escreve no config.php do site (demo/ferramentas/site/chave-da-app.php, mandado por ssh). Não passa pelo
+      # GitHub nem aparece neste registo. Corre em todos os envios a sério: se a app ainda não tiver as portas, não faz nada; quando
+      # as tiver, o envio seguinte do site liga os pedidos sozinho. No fim pergunta à app se aceita a chave (um pedido vazio, que
+      # ela recusa por falta de dados: nada fica escrito lá).
+      - name: A chave dos pedidos · da app para o site, dentro do servidor
+        if: ${{ env.DRY_RUN == '0' }}
+        env:
+          SITE_CHAVE: ${{ secrets.SITE_CHAVE }}
+        run: |
+          set -uo pipefail
+          if [ -n "${SITE_CHAVE:-}" ]; then echo "há um secret SITE_CHAVE neste repositório: é ele que manda (escreve-se com reescrever_config)"; exit 0; fi
+          # A chave nasce na app na primeira vez que o site lhe pede o calendário: pede-se aqui, para ela existir.
+          C=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$APP_URL/site_ocupacao.php" || true); echo "a app respondeu HTTP ${C:-000} ao pedido do calendário"
+          SSH="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes $DEPLOY_USER@$DEPLOY_HOST"
+          if ! $SSH "php -- '$SITE_PATH' '$APP_PATH' '$APP_URL'" < demo/ferramentas/site/chave-da-app.php; then
+            echo "::warning::não consegui acertar a chave dos pedidos no servidor; o site funciona na mesma e os pedidos seguem por email para o Diogo"
+          fi
+
       - name: Verificar que o site responde
         if: ${{ env.DRY_RUN == '0' }}
         run: |
@@ -355,6 +379,17 @@ jobs:
                 if grep -q '"modo":"media"' <<<"$M"; then echo "médias do tempo OK"; break; fi
                 if [ "$t" = "3" ]; then echo "::warning::o tempo de uma estadia distante não devolveu as médias dos anos anteriores em três tentativas (o arquivo do Open-Meteo pode não estar a responder); confirma mais tarde com o workflow «Verificar o site (só lê)»"; else sleep 6; fi
               done
+              # Versão 12 (só informa): as letras são do próprio site, a página não pede nada ao Google Fonts, o rodapé tem o NIF, o
+              # contador responde (405 a um GET) e o calendário vem da app (ou ainda não).
+              if grep -qi 'fonts.googleapis\|fonts.gstatic' /tmp/pagina.html; then echo "::warning::a página ainda pede letras ao Google Fonts"; else echo "a página não pede nada ao Google Fonts OK"; fi
+              LF=$(curl -s $K -o /dev/null --max-time 20 -w '%{http_code} %{content_type}' "$SITE_URL/assets/fontes/source-sans-3-latin-400-normal.woff2"); echo "as letras do site → $LF"
+              [[ "$LF" == 200* ]] || echo "::warning::as letras do próprio site não responderam 200 ($LF)"
+              grep -q 'NIF 516499769' /tmp/pagina.html && echo "NIF no rodapé OK" || echo "::warning::o rodapé não tem o NIF"
+              grep -q 'id="pedido-privacidade"' /tmp/pagina.html && echo "linha da privacidade no pedido OK" || echo "::warning::falta a linha da privacidade no pedido de datas"
+              MD=$(curl -s $K -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/api/medir.php"); [ "$MD" = "405" ] && echo "contador a postos (405 a um GET) OK" || echo "::warning::a porta do contador respondeu HTTP $MD a um GET (esperado 405)"
+              OC=$(curl -s $K --max-time 20 "$SITE_URL/api/ocupacao.php" | head -c 400)
+              if grep -q '"app":false' <<<"$OC"; then echo "::notice::o calendário ainda NÃO vem da app (a porta #189 não respondeu): o site mostra o de exemplo no ensaio, ou «calendário indisponível»"; else echo "o calendário vem da app OK"; fi
+              grep -q '"fonte":"app"' <<<"$(curl -s $K --max-time 20 "$SITE_URL/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6")" && echo "a conta vem da app OK" || echo "::notice::a conta ainda é a do site (a porta #190 da app não respondeu)"
               # A página em inglês (versão 10): /en/ responde em inglês e o ficheiro das palavras não se serve (só informa)
               EN=$(curl -s $K -o /tmp/pagina-en.html --max-time 20 -w '%{http_code}' "$SITE_URL/en/")
               if [ "$EN" = "200" ] && grep -q '<html lang="en">' /tmp/pagina-en.html && grep -q 'A whole house' /tmp/pagina-en.html; then echo "/en/ responde em inglês OK"; else echo "::warning::a página em inglês ($SITE_URL/en/) não respondeu como deve (HTTP $EN)"; fi
