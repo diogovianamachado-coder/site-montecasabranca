@@ -85,8 +85,10 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
   // ---- 4 · o contador: uma visita vinda do Google, do princípio ao pedido
   const antes = conferir(false).totais;
   {
-    // (identificação do browser só desta visita: duas páginas do mesmo visitante em menos de meia hora seriam uma visita só)
-    const ctx = await browser.newContext({ ...telemovel, locale: 'pt-PT', userAgent: telemovel.userAgent + ' Ensaio/1' });
+    // (identificação do browser só desta visita e desta corrida: o visitante é o aparelho + a rede + o dia, e duas páginas do mesmo
+    // visitante em menos de meia hora são uma visita só. Sem isto, o segundo motor da bateria — que usa a mesma identificação de
+    // «iPhone 14» e conta para o mesmo ficheiro do dia — juntava-se à visita do primeiro: foi o que falhou no GitHub a 6/12/2026.)
+    const ctx = await browser.newContext({ ...telemovel, locale: 'pt-PT', userAgent: telemovel.userAgent + ' Ensaio/' + Date.now() });
     const p = await novaPagina(ctx), page = p.page, onde = q + 'contador: ';
     await page.goto(base + '/?medir=ensaio', { waitUntil: 'load', referer: 'https://www.google.pt/' });
     // (se este motor não passar a origem à página, a visita conta-se como direta: confere-se o que a página viu)
@@ -145,6 +147,7 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
   // rede seria o mesmo visitante, e duas páginas do mesmo visitante em menos de meia hora são uma visita só (fica a origem da primeira).
   {
     const android = { ...pw.devices['Pixel 7'] }; if (motor === 'firefox') delete android.isMobile;
+    android.userAgent += ' Ensaio/' + Date.now();   // (um visitante novo em cada corrida e em cada motor, como acima)
     const a = conferir(false).totais, ctx = await browser.newContext({ ...android, locale: 'en-GB', timezoneId: 'Europe/London' });
     const p = await novaPagina(ctx);
     await p.page.goto(base + '/en/?utm_source=instagram&utm_medium=social&utm_campaign=bio&medir=ensaio', { waitUntil: 'load' }); await p.page.waitForTimeout(1700); await esperarResumos(p, 1);

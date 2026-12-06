@@ -169,3 +169,32 @@ As palavras dele, pela ordem das decisões D1 a D6 da secção 4, mais um pedido
 | 5 (D5) | **Ok: o repositório do site volta a privado.** | A fazer depois de os workflows estarem preparados para isso (minutos e artefactos de um repositório privado). |
 | 6 (D6) | **Pode avançar quando estiver pronto, sem esperar por um dia.** | Lido como: o Claude envia a versão para o ensaio e, quando a cadeia estiver completa, para a pasta do endereço a sério, sem esperar por uma noite marcada. A mudança do endereço no painel da Amen continua a ser dele, e o «Lança» da app também. |
 | 7 (novo) | **Um contador do site** (quem vê, de onde, por onde, tempo de permanência e os indicadores habituais) **e um KPI novo na app** para medir o site. | Versão 12 do site: medição própria, sem cookies e sem serviços de fora. Na app (#201): os totais chegam de hora a hora e vêem-se em … → KPI → Site. Desenho em `docs/integracao-app/2026-12-06_contador_do_site.md`. |
+
+### 9.1 O Livro de Reclamações no site: o que a lei diz (para o Diogo decidir)
+
+Pergunta dele (resposta n.º 3): «livro de reclamações online deixa preparado mas não vamos colocar. Preciso perceber melhor se faz
+sentido.» O que se confirmou a 6/12/2026, em fontes oficiais (o Claude não é jurista; confirma-se com o contabilista ou com a ASAE):
+
+- **É uma obrigação legal, não uma opção de imagem.** O Decreto-Lei n.º 74/2017 (que alterou o regime do livro de reclamações, o
+  Decreto-Lei n.º 156/2005) diz: «Os fornecedores de bens e prestadores de serviços devem divulgar nos respetivos sítios na Internet,
+  em local visível e de forma destacada, o acesso à Plataforma Digital.» Quem não tem site tem de ter um endereço de email para
+  receber as reclamações.
+- **O alojamento local está abrangido.** A página do Turismo de Portugal sobre o livro de reclamações eletrónico no alojamento local
+  diz que o titular tem de informar o hóspede de que o livro existe em formato eletrónico e divulgá-lo no seu site; e que o livro
+  eletrónico não dispensa o livro em papel na casa.
+- **O que implica para o Monte:** (1) a firma estar registada na plataforma `www.livroreclamacoes.pt` (é lá que as reclamações
+  chegam; responde-se em 15 dias úteis, para o email de quem reclamou); (2) o site mostrar a ligação, à vista. No site é uma linha:
+  já está escrita e desligada (`site/inc/factos.php` → `livro_reclamacoes.mostrar`), no rodapé, ao lado da linha da privacidade.
+- **Leitura do Claude:** enquanto o site está só no ensaio (`novo.`, fora dos motores de busca) não faz diferença. No endereço a
+  sério faz sentido ligá-la, depois de o Diogo confirmar que a firma está registada na plataforma. Liga-se numa linha e é uma versão
+  nova do site (com as capturas do rodapé, como sempre).
+- **Na mesma conversa com quem o aconselha:** a lei da resolução alternativa de litígios de consumo (Lei n.º 144/2015) também pede
+  aos sites que vendem a consumidores uma frase sobre as entidades a que o consumidor pode recorrer. Não está no site; fica só como
+  pergunta para o contabilista, não como coisa decidida.
+
+Fontes: Turismo de Portugal, «Livro de reclamações eletrónico · alojamento local»
+(`business.turismodeportugal.pt/pt/Planear_Iniciar/Licenciamento_Registo_da_Atividade/Alojamento_Local/Paginas/livro-de-reclamacoes-eletronico-al.aspx`) ·
+Decreto-Lei n.º 74/2017, de 21 de junho (`diariodarepublica.pt/dr/detalhe/decreto-lei/74-2017-107541411`) · texto consolidado do
+Decreto-Lei n.º 156/2005 (`diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2005-34431675`). A página do Turismo de
+Portugal não se abre da máquina desta sessão (rede fechada a esse endereço): o que está acima vem dos resultados da pesquisa, e a
+frase exata da página fica por ler pelo Diogo ou pelo contabilista.
