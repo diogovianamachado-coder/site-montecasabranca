@@ -1,0 +1,67 @@
+name: Sonda do endereço (só lê)
+
+# Manual. NÃO envia nada e NÃO entra no servidor: pergunta à rede, como qualquer visitante, o que respondem os endereços do Monte.
+# Nasceu a 6/12/2026 para preparar a passagem do site para montecasabranca.pt (o «live»): como é feito hoje o salto para o
+# Linktree, se o certificado cobre o endereço com e sem «www», se o http passa a https, e que servidores recebem o correio do
+# domínio (é para lá que o site manda o aviso de um pedido de datas enquanto a app não o recebe).
+# Tudo o que aqui se lê é público: DNS, cabeçalhos HTTP e certificados.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    name: O que respondem os endereços
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: DNS (para onde apontam os nomes e quem recebe o correio)
+        run: |
+          set +e
+          for n in montecasabranca.pt www.montecasabranca.pt novo.montecasabranca.pt app.montecasabranca.pt; do
+            echo "== $n"
+            for t in A AAAA CNAME; do r=$(dig +short "$t" "$n" | tr '\n' ' '); [ -n "$r" ] && echo "  $t: $r"; done
+          done
+          echo "== correio de montecasabranca.pt"
+          echo "  MX: $(dig +short MX montecasabranca.pt | tr '\n' ' ')"
+          echo "  TXT:"; dig +short TXT montecasabranca.pt | sed 's/^/    /'
+          echo "  DMARC: $(dig +short TXT _dmarc.montecasabranca.pt | tr '\n' ' ')"
+          echo "  servidores de nomes: $(dig +short NS montecasabranca.pt | tr '\n' ' ')"
+
+      - name: HTTP (o que responde cada forma do endereço)
+        run: |
+          set +e
+          for u in http://montecasabranca.pt/ https://montecasabranca.pt/ http://www.montecasabranca.pt/ https://www.montecasabranca.pt/ \
+                   https://montecasabranca.pt/en/ https://montecasabranca.pt/robots.txt https://montecasabranca.pt/sitemap.xml \
+                   http://novo.montecasabranca.pt/ https://novo.montecasabranca.pt/; do
+            echo "== $u"
+            curl -s -o /tmp/corpo -D /tmp/cab --max-time 25 "$u"; rc=$?
+            if [ "$rc" = "60" ]; then
+              echo "  certificado inválido para este nome (curl 60); o resto é lido sem o validar:"
+              curl -sk -o /tmp/corpo -D /tmp/cab --max-time 25 "$u"; rc=$?
+            fi
+            if [ "$rc" != "0" ]; then echo "  sem resposta (curl $rc: 6 = nome sem DNS · 7 = ligação recusada · 28 = tempo esgotado · 35 = falha no HTTPS)"; continue; fi
+            head -1 /tmp/cab | tr -d '\r' | sed 's/^/  /'
+            grep -i -E '^(location|server|content-type|x-powered-by|x-robots-tag|strict-transport-security|via|x-redirect-by):' /tmp/cab | tr -d '\r' | sed 's/^/  /'
+            echo "  corpo: $(wc -c < /tmp/corpo) bytes"
+            # Um salto feito na própria página (meta refresh ou JavaScript) só se vê no corpo: mostram-se só as linhas que falam disso
+            grep -a -i -o -E "<meta[^>]*http-equiv=.?refresh[^>]*>|location\.(href|replace)[^;]*;|<title>[^<]*</title>|linktr\.ee[^\"' <]*" /tmp/corpo | sort -u | head -6 | cut -c1-200 | sed 's/^/  no corpo: /'
+            echo "  destino final: $(curl -sk -o /dev/null -L --max-redirs 8 --max-time 30 -w '%{url_effective} (HTTP %{http_code}, %{num_redirects} saltos)' "$u")"
+          done
+
+      - name: Certificados (que nomes cobrem e até quando)
+        run: |
+          set +e
+          for n in montecasabranca.pt www.montecasabranca.pt novo.montecasabranca.pt app.montecasabranca.pt; do
+            echo "== $n"
+            C=$(echo | timeout 20 openssl s_client -connect "$n:443" -servername "$n" 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName 2>/dev/null)
+            if [ -z "$C" ]; then echo "  sem certificado lido (a ligação por HTTPS falhou)"; continue; fi
+            echo "$C" | grep -v '^$' | sed 's/^/  /'
+            FIM=$(echo "$C" | sed -n 's/^notAfter=//p')
+            if [ -n "$FIM" ]; then echo "  dias até caducar: $(( ( $(date -d "$FIM" +%s) - $(date +%s) ) / 86400 ))"; fi
+            V=$(curl -s -o /dev/null --max-time 20 -w '%{ssl_verify_result}' "https://$n/"); rc=$?
+            if [ "$rc" = "0" ] && [ "$V" = "0" ]; then echo "  o certificado serve para este nome: sim"; else echo "  o certificado serve para este nome: NÃO (curl $rc, verificação $V)"; fi
+          done

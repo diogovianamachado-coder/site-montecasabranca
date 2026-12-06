@@ -44,6 +44,45 @@ jobs:
           fi
           if grep -Eqi 'href="https?://[^"]*(airbnb|booking|vrbo)\.' /tmp/pagina.html; then echo "::warning::há ligações para as plataformas na página"; else echo "sem ligações para as plataformas OK"; fi
 
+      # Só para montecasabranca.pt (6/12/2026, a preparar o «live»): o contrário do ensaio. Tem de poder ser encontrado, não pode
+      # mostrar nada do ensaio, e quem escreve o endereço de outra maneira (http, www) tem de ir parar ao mesmo sítio.
+      - name: "Só no endereço a sério: pode ser encontrado e não mostra nada do ensaio?"
+        if: ${{ inputs.destino == 'raiz' }}
+        run: |
+          set +e; set -u
+          if grep -q 'name="robots" content="noindex' /tmp/pagina.html; then echo "::warning::a página a sério leva noindex: os motores de busca não a vão mostrar"; else echo "sem noindex OK"; fi
+          XR=$(curl -s -o /dev/null -D - --max-time 20 "$SITE_URL/" | grep -i '^x-robots-tag:' | tr -d '\r')
+          if [ -n "$XR" ]; then echo "::warning::o servidor manda «$XR» no endereço a sério"; else echo "sem o cabeçalho X-Robots-Tag OK"; fi
+          RB=$(curl -s --max-time 20 "$SITE_URL/robots.txt"); echo "robots.txt:"; echo "$RB" | sed 's/^/    /'
+          if grep -q '^Sitemap:' <<<"$RB" && ! grep -q '^Disallow: /$' <<<"$RB"; then echo "o robots.txt deixa entrar e aponta o sitemap OK"; else echo "::warning::o robots.txt do endereço a sério não é o esperado"; fi
+          for f in sitemap.xml llms.txt; do
+            c=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/$f")
+            if [ "$c" = "200" ]; then echo "$f responde OK"; else echo "::warning::$SITE_URL/$f → HTTP $c"; fi
+          done
+          if grep -q 'rel="canonical" href="https://montecasabranca.pt/"' /tmp/pagina.html; then echo "o endereço canónico da página é https://montecasabranca.pt/ OK"; else echo "::warning::o endereço canónico da página não é https://montecasabranca.pt/ (o SITE_URL do config.php do servidor está certo?)"; fi
+          if grep -q 'Ensaio · versão' /tmp/pagina.html; then echo "::warning::o site a sério mostra a linha «Ensaio · versão»"; else echo "sem a linha do ensaio OK"; fi
+          OC=$(curl -s --max-time 30 "$SITE_URL/api/ocupacao.php"); echo "calendário → ${OC:0:200}"
+          if grep -q '"exemplo":true' <<<"$OC"; then echo "::error::o site a sério está a mostrar o calendário de exemplo"; else echo "o calendário não é o de exemplo OK"; fi
+          # Quem escreve o endereço de outra maneira: onde vai parar?
+          for u in http://montecasabranca.pt/ http://www.montecasabranca.pt/ https://www.montecasabranca.pt/; do
+            F=$(curl -s -o /dev/null -L --max-redirs 6 --max-time 30 -w '%{url_effective} (HTTP %{http_code}, %{num_redirects} saltos)' "$u"); rc=$?
+            echo "$u → $F (curl $rc)"
+            if [[ "$F" != https://montecasabranca.pt/* ]]; then echo "::warning::$u não acaba em https://montecasabranca.pt/"; fi
+          done
+
+      - name: O certificado HTTPS vale até quando?
+        run: |
+          set +e; set -u
+          H=${SITE_URL#https://}
+          NOMES="$H"; if [ "$H" = "montecasabranca.pt" ]; then NOMES="$H www.$H"; fi
+          for n in $NOMES; do
+            FIM=$(echo | timeout 20 openssl s_client -connect "$n:443" -servername "$n" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | sed 's/^notAfter=//')
+            if [ -z "$FIM" ]; then echo "::warning::não consegui ler o certificado de $n"; continue; fi
+            D=$(( ( $(date -d "$FIM" +%s) - $(date +%s) ) / 86400 ))
+            echo "$n: certificado válido até $FIM ($D dias)"
+            if [ "$D" -lt 15 ]; then echo "::warning::o certificado de $n caduca em $D dias: a Amen já o devia ter renovado (painel → o site → Let's Encrypt → «Reemitir certificado»)"; fi
+          done
+
       - name: A página em inglês responde? (/en/, desde a versão 10)
         run: |
           set +e; set -u   # o GitHub corre os passos com «bash -e»: aqui um pedido falhado não pára o passo, fica escrito

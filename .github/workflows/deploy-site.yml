@@ -14,12 +14,24 @@ name: Deploy do site (Amen)
 # Variáveis (… → Variables):
 #   SITE_PATH_NOVO  (opcional) pasta do subdomínio novo.montecasabranca.pt no servidor; por omissão a da convenção da Amen, igual à da app:
 #                   /data/sites/web/montecasabrancapt/subsites/novo.montecasabranca.pt (o travão «pasta existe» protege um palpite errado)
-#   SITE_PATH_RAIZ  pasta da raiz de montecasabranca.pt (só para o dia do «Lança» final)
+#   SITE_PATH_RAIZ  (opcional) pasta da raiz de montecasabranca.pt; por omissão a da convenção da Amen (no painel, «Caminho do sítio /www»):
+#                   /data/sites/web/montecasabrancapt/www. Os travões da raiz (abaixo) protegem um palpite errado.
 #   (opcionais) APP_URL (https://app.montecasabranca.pt) · SITE_OCUPACAO_EXEMPLO (true no ensaio, false na raiz)
 #
-# O que vai: tudo o que está em site/, menos config.php, cache/, LEIA-ME.md e .gitignore. rsync --delete só dentro da pasta de destino.
+# O que vai: tudo o que está em site/, menos config.php, cache/, .well-known/, LEIA-ME.md e .gitignore. rsync --delete só dentro da pasta de destino.
 # config.php: escrito no servidor pelo workflow a partir das variáveis e dos secrets, só se ainda não existir (ou com reescrever_config = true).
 # Travões: o teste de fumo «Capturas» deste commit tem de estar verde (#176); a pasta de destino tem de existir; a raiz nunca pode ser a pasta da app.
+#
+# A raiz (montecasabranca.pt), desde 6/12/2026, quando o Diogo mandou preparar a parte técnica do «live»:
+#   · um envio a sério para a raiz só corre com a confirmação escrita no campo «confirmar_raiz» (o endereço, por extenso): é o
+#     «Lança» do endereço a sério, à parte do «Lança» do ensaio. Sem ela só corre o ensaio a seco;
+#   · a pasta não pode ser um subsite, nem a pasta-mãe do alojamento (a que tem subsites/ e www/), nem ter uma app lá dentro;
+#   · no cimo da pasta nada se apaga: o que lá estiver e não for do site fica (regra «P /*» do rsync). Dentro das pastas do site
+#     (fotos/, assets/, …) o que o site já não tem sai, como no ensaio. Antes de cada rsync a regra é provada numa pasta de ensaio;
+#   · no primeiro envio a sério, os ficheiros que estão no cimo da pasta são copiados para cache/antes-do-site-<data>/ (não se
+#     servem), para se poder repor o que estava;
+#   · a lista da pasta escreve-se sem nomes (o repositório é público): só o que é do site aparece pelo nome;
+#   · o calendário de exemplo nunca vai para a raiz.
 #
 # Versões (15/11/2026, pedido do Diogo: «preciso que se registe as versões que vão para o novo»): cada publicação é uma versão.
 #   O número está em site/versao.json e a ficha em docs/versoes/REGISTO.md («### V<N> · …»). O pré-voo pára se faltar a ficha, ou se
@@ -49,6 +61,10 @@ on:
         description: "Emergência: enviar mesmo com o teste de fumo «Capturas» vermelho ou por correr"
         type: boolean
         default: false
+      confirmar_raiz:
+        description: "Só para um envio a sério para a raiz: escrever montecasabranca.pt (é o «Lança» do endereço a sério)"
+        type: string
+        default: ""
 
 permissions:
   contents: write   # só para a etiqueta da versão (novo-v<N>) no fim de um envio a sério; o workflow não faz commits
@@ -68,13 +84,14 @@ jobs:
       DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
       DESTINO: ${{ inputs.destino }}
       SITE_PATH_NOVO: ${{ vars.SITE_PATH_NOVO || '/data/sites/web/montecasabrancapt/subsites/novo.montecasabranca.pt' }}
-      SITE_PATH_RAIZ: ${{ vars.SITE_PATH_RAIZ }}
+      SITE_PATH_RAIZ: ${{ vars.SITE_PATH_RAIZ || '/data/sites/web/montecasabrancapt/www' }}
       SITE_URL: ${{ inputs.destino == 'raiz' && 'https://montecasabranca.pt' || 'https://novo.montecasabranca.pt' }}
       APP_URL: ${{ vars.APP_URL || 'https://app.montecasabranca.pt' }}
       OCUPACAO_EXEMPLO: ${{ vars.SITE_OCUPACAO_EXEMPLO || (inputs.destino == 'raiz' && 'false' || 'true') }}
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
       REESCREVER_CONFIG: ${{ inputs.reescrever_config && '1' || '0' }}
       SEM_CAPTURAS: ${{ inputs.sem_capturas && '1' || '0' }}
+      CONFIRMAR_RAIZ: ${{ inputs.confirmar_raiz }}
 
     steps:
       - name: Obter o código
@@ -97,6 +114,14 @@ jobs:
             exit 1
           fi
           echo "pré-voo OK: variável e secrets presentes"
+          if [ "$DESTINO" = "raiz" ]; then
+            if [ "$OCUPACAO_EXEMPLO" = "true" ]; then echo "::error::o calendário de exemplo nunca vai para o endereço a sério (apaga a variável SITE_OCUPACAO_EXEMPLO, ou põe-na a false)"; exit 1; fi
+            if [ "$DRY_RUN" = "0" ] && [ "$CONFIRMAR_RAIZ" != "montecasabranca.pt" ]; then
+              echo "::error::um envio a sério para a raiz precisa da confirmação escrita: no campo «confirmar_raiz», montecasabranca.pt. Sem ela só corre o ensaio a seco (dry_run)."
+              exit 1
+            fi
+            if [ "$DRY_RUN" = "1" ]; then echo "raiz: ensaio a seco, nada é enviado"; else echo "raiz: envio a sério, com a confirmação escrita"; fi
+          fi
 
       - name: Pré-voo · a versão tem número e ficha no registo? já foi publicada?
         run: |
@@ -173,19 +198,105 @@ jobs:
           SSH="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes $DEPLOY_USER@$DEPLOY_HOST"
           $SSH "test -d '$SITE_PATH'" || { echo "::error::a pasta $SITE_PATH não existe no servidor; cria o subdomínio no painel da Amen e confirma o caminho na variável"; exit 1; }
           if $SSH "test -f '$SITE_PATH/lib/db.php'"; then echo "::error::$SITE_PATH é a pasta da APP (tem lib/db.php); o site nunca vai para aí"; exit 1; fi
-          echo "lista da pasta de destino (primeiras linhas):"; $SSH "ls -la '$SITE_PATH' | head -20"
+          if [ "$DESTINO" != "raiz" ]; then echo "lista da pasta de destino (primeiras linhas):"; $SSH "ls -la '$SITE_PATH' | head -20"; exit 0; fi
+          # A raiz: mais três travões, porque um caminho errado aqui podia apanhar a app ou o ensaio.
+          if [[ "$SITE_PATH" == *"/subsites"* ]]; then echo "::error::$SITE_PATH é um subsite; a raiz do endereço a sério é a pasta www"; exit 1; fi
+          if $SSH "test -d '$SITE_PATH/subsites' || test -d '$SITE_PATH/www'"; then echo "::error::$SITE_PATH é a pasta-mãe do alojamento (tem subsites/ ou www/ lá dentro); a raiz é a pasta www"; exit 1; fi
+          N=$($SSH "find '$SITE_PATH' -maxdepth 3 -path '*/lib/db.php' 2>/dev/null | wc -l" | tr -d '[:space:]')
+          if [ "$N" != "0" ]; then echo "::error::há uma app dentro de $SITE_PATH (lib/db.php); o site nunca vai para aí"; exit 1; fi
+          echo "travões da raiz OK: não é um subsite, não é a pasta-mãe do alojamento, não tem a app lá dentro"
+          # O que lá está hoje, sem nomes (o repositório é público e a pasta serve-se na Internet): só o que é do site aparece pelo nome.
+          $SSH "sh -s -- '$SITE_PATH'" <<'EOS'
+          cd "$1" || exit 1
+          conhecidos=" .htaccess .well-known index.php index.html index.htm robots.txt robots-ensaio.txt sitemap.xml llms.txt favicon.ico versao.json config.php config.exemplo.php conteudo.php conteudo.en.php api assets cache en fotos inc partes "
+          tot=0
+          for x in .[!.]* ..?* *; do
+            [ -e "$x" ] || [ -L "$x" ] || continue
+            tot=$((tot + 1))
+            if [ -L "$x" ]; then det="atalho"
+            elif [ -d "$x" ]; then det="pasta · $(find "$x" -type f 2>/dev/null | wc -l | tr -d ' ') ficheiros · $(du -sk "$x" 2>/dev/null | cut -f1) kB"
+            else det="ficheiro · $(wc -c < "$x" 2>/dev/null | tr -d ' ') bytes · $(date -r "$x" +%Y-%m-%d 2>/dev/null)"; fi
+            case "$conhecidos" in
+              *" $x "*) nome="$x" ;;
+              *) ext="${x##*.}"; if [ "$ext" = "$x" ] || [ -z "$ext" ]; then nome="(nome não mostrado)"; else nome="(nome não mostrado; acaba em .$ext)"; fi ;;
+            esac
+            echo "  $nome · $det"
+          done
+          echo "entradas no cimo da pasta da raiz: $tot"
+          if [ -f versao.json ]; then echo "a raiz já tem o site: $(tr -d '\n' < versao.json | cut -c1-120)"; else echo "a raiz ainda não tem o site (sem versao.json)"; fi
+          for f in .htaccess index.html index.htm index.php; do
+            if [ -f "$f" ] && grep -q -i 'linktr' "$f" 2>/dev/null; then echo "  $f fala do Linktree: o salto de hoje está neste ficheiro"; fi
+          done
+          exit 0
+          EOS
+
+      - name: Regras do rsync, provadas numa pasta de ensaio (na máquina do GitHub, sem tocar no servidor)
+        run: |
+          set -euo pipefail
+          # As opções do envio escrevem-se uma vez, aqui, e servem a prova e o envio.
+          # --checksum (12/11/2026): compara o conteúdo e não a data. O checkout do GitHub dá data nova a todos os ficheiros;
+          # sem isto cada deploy reenviava tudo (mais de 50 MB de fotografias) e a lista do ensaio não distinguia o que mudou.
+          # Com isto, o que vem como «<f» mudou mesmo de conteúdo; «.f..t» é só a data a acertar, sem envio.
+          # Raiz (6/12/2026): «P /*» protege tudo o que está no cimo da pasta de destino e não vem do site; dentro das pastas do
+          # site o --delete continua a tirar o que o site já não tem. O .well-known/ (provas de certificados e afins) nunca se toca.
+          cat > "$RUNNER_TEMP/opcoes-rsync.sh" <<'EOS'
+          OPC=(-rlptvz --checksum --delete --itemize-changes)
+          EXC=(--exclude='config.php' --exclude='cache/' --exclude='.well-known/' --exclude='LEIA-ME.md' --exclude='.gitignore' --exclude='NOTA_PARA_O_CLAUDE*.md' --exclude='.DS_Store' --exclude='Thumbs.db')
+          PROT=()
+          if [ "$DESTINO" = "raiz" ]; then PROT=(--filter='P /*'); fi
+          EOS
+          source "$RUNNER_TEMP/opcoes-rsync.sh"
+          T=$(mktemp -d)
+          mkdir -p "$T/de/fotos" "$T/para/fotos" "$T/para/.well-known/acme-challenge" "$T/para/cache" "$T/para/pasta-de-outros"
+          echo novo > "$T/de/index.php"; echo novo > "$T/de/fotos/nova.jpg"; echo x > "$T/de/LEIA-ME.md"
+          echo antigo > "$T/para/index.php"; echo x > "$T/para/fotos/velha.jpg"; echo x > "$T/para/index.html"; echo x > "$T/para/prova-de-outros.html"
+          echo x > "$T/para/.well-known/acme-challenge/t"; echo x > "$T/para/cache/pedidos.log"; echo x > "$T/para/config.php"; echo x > "$T/para/pasta-de-outros/f.txt"
+          rsync "${OPC[@]}" "${EXC[@]}" "${PROT[@]}" "$T/de/" "$T/para/" > "$T/lista.txt"
+          falhas=0
+          fica() { if [ ! -e "$T/para/$1" ]; then echo "::error::prova do rsync: $1 devia ter ficado e desapareceu"; falhas=1; fi; }
+          sai() { if [ -e "$T/para/$1" ]; then echo "::error::prova do rsync: $1 devia ter saído e ficou"; falhas=1; fi; }
+          if [ "$(cat "$T/para/index.php")" != "novo" ]; then echo "::error::prova do rsync: o index.php não foi atualizado"; falhas=1; fi
+          # sempre: o que é do site entra; o que o site já não tem sai de dentro das pastas dele; a configuração, a cache e o .well-known ficam
+          fica fotos/nova.jpg; sai fotos/velha.jpg; fica config.php; fica cache/pedidos.log; fica .well-known/acme-challenge/t; sai LEIA-ME.md
+          if [ "$DESTINO" = "raiz" ]; then
+            fica index.html; fica prova-de-outros.html; fica pasta-de-outros/f.txt    # na raiz, o que está no cimo da pasta e não é do site fica
+          else
+            sai index.html; sai prova-de-outros.html; sai pasta-de-outros/f.txt       # no ensaio, a pasta fica igual ao site
+          fi
+          if [ "$falhas" != "0" ]; then echo "lista da prova:"; cat "$T/lista.txt"; exit 1; fi
+          if [ "$DESTINO" = "raiz" ]; then echo "regras do rsync provadas para a raiz: o site entra, o que o site já não tem sai das pastas dele, e nada do que está no cimo da pasta se apaga"
+          else echo "regras do rsync provadas para o ensaio: a pasta fica igual ao site, menos config.php, cache/ e .well-known/"; fi
+
+      - name: Guardar o que lá está (só no primeiro envio a sério para a raiz)
+        if: ${{ env.DRY_RUN == '0' && env.DESTINO == 'raiz' }}
+        run: |
+          set -euo pipefail
+          SSH="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes $DEPLOY_USER@$DEPLOY_HOST"
+          if $SSH "test -f '$SITE_PATH/versao.json'"; then echo "a raiz já tem o site (versao.json): nada a guardar"; exit 0; fi
+          PASTA="cache/antes-do-site-$(date -u +%Y%m%d-%H%M%S)"
+          # Só os ficheiros do cimo da pasta (o que o site pode substituir), com «.guardado» no fim do nome para o servidor não os ler como
+          # regras nem como páginas. A pasta cache/ não se serve (cache/.htaccess e a regra do .htaccess do site) e não entra no rsync.
+          $SSH "sh -s -- '$SITE_PATH' '$PASTA'" <<'EOS'
+          cd "$1" || exit 1
+          mkdir -p "$2" || exit 1
+          chmod 775 cache 2>/dev/null
+          [ -f cache/.htaccess ] || printf 'Require all denied\n' > cache/.htaccess
+          n=0
+          for x in .[!.]* ..?* *; do
+            [ -f "$x" ] || continue
+            t=$(wc -c < "$x" 2>/dev/null | tr -d ' ')
+            if [ "${t:-0}" -gt 5242880 ]; then echo "  (um ficheiro com mais de 5 MB não foi copiado)"; continue; fi
+            if cp -p "$x" "$2/$x.guardado"; then n=$((n + 1)); fi
+          done
+          echo "guardados $n ficheiros do cimo da pasta em $2 (não se servem; é por eles que se repõe o que estava)"
+          EOS
 
       - name: Enviar ficheiros (rsync)
         run: |
           set -euo pipefail
-          # --checksum (12/11/2026): compara o conteúdo e não a data. O checkout do GitHub dá data nova a todos os ficheiros;
-          # sem isto cada deploy reenviava tudo (mais de 50 MB de fotografias) e a lista do ensaio não distinguia o que mudou.
-          # Com isto, o que vem como «<f» mudou mesmo de conteúdo; «.f..t» é só a data a acertar, sem envio.
-          FLAGS=(-rlptvz --checksum --delete --itemize-changes)
-          [ "$DRY_RUN" = "1" ] && FLAGS+=(--dry-run) && echo "== ENSAIO: nada é enviado =="
-          rsync "${FLAGS[@]}" \
-            --exclude='config.php' --exclude='cache/' --exclude='LEIA-ME.md' --exclude='.gitignore' --exclude='NOTA_PARA_O_CLAUDE*.md' \
-            --exclude='.DS_Store' --exclude='Thumbs.db' \
+          source "$RUNNER_TEMP/opcoes-rsync.sh"
+          if [ "$DRY_RUN" = "1" ]; then OPC+=(--dry-run); echo "== ENSAIO: nada é enviado =="; fi
+          rsync "${OPC[@]}" "${EXC[@]}" "${PROT[@]}" \
             -e "ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes" \
             site/ "$DEPLOY_USER@$DEPLOY_HOST:$SITE_PATH/"
 
@@ -242,6 +353,15 @@ jobs:
                 if grep -q 'name="robots" content="noindex' /tmp/pagina.html; then echo "noindex no ensaio OK"; else echo "::warning::a página do ensaio não leva noindex"; fi
                 if curl -s $K --max-time 20 "$SITE_URL/robots.txt" | grep -q '^Disallow: /$'; then echo "robots.txt do ensaio bloqueia tudo OK"; else echo "::warning::o robots.txt do ensaio não bloqueia tudo"; fi
                 if grep -q "Ensaio · versão $VERSAO" /tmp/pagina.html; then echo "o ensaio mostra «versão $VERSAO» no fundo da página OK"; else echo "::warning::o ensaio não mostra «versão $VERSAO» no fundo da página"; fi
+              fi
+              # No endereço a sério: tem de poder ser encontrado e não pode mostrar nada do ensaio (o resto vê-se com «Verificar o site (só lê)»)
+              if [ "$DESTINO" = "raiz" ]; then
+                if grep -q 'name="robots" content="noindex' /tmp/pagina.html; then echo "::warning::o site a sério leva noindex: os motores de busca não o vão mostrar"; else echo "a página pode ser encontrada (sem noindex) OK"; fi
+                RB=$(curl -s $K --max-time 20 "$SITE_URL/robots.txt")
+                if grep -q '^Sitemap:' <<<"$RB" && ! grep -q '^Disallow: /$' <<<"$RB"; then echo "robots.txt deixa entrar e aponta o sitemap OK"; else echo "::warning::o robots.txt do site a sério não é o esperado"; fi
+                if grep -q 'Ensaio · versão' /tmp/pagina.html; then echo "::warning::o site a sério mostra a linha «Ensaio · versão»"; else echo "sem a linha do ensaio OK"; fi
+                OC=$(curl -s $K --max-time 20 "$SITE_URL/api/ocupacao.php"); echo "api/ocupacao.php → ${OC:0:160}"
+                if grep -q '"exemplo":true' <<<"$OC"; then echo "::error::o site a sério está a mostrar o calendário de exemplo"; else echo "o calendário não é o de exemplo OK"; fi
               fi
               exit 0
             fi
