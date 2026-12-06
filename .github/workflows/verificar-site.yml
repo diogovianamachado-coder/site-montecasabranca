@@ -13,6 +13,10 @@ on:
         type: choice
         options: [novo, raiz]
         default: novo
+      maquina:
+        description: "Só antes de mudar o DNS: perguntar diretamente a esta máquina (IP), sem validar o certificado. Vazio = como um visitante"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -24,9 +28,23 @@ jobs:
     timeout-minutes: 12
     env:
       SITE_URL: ${{ inputs.destino == 'raiz' && 'https://montecasabranca.pt' || 'https://novo.montecasabranca.pt' }}
+      MAQUINA: ${{ inputs.maquina }}
     steps:
       - name: Obter o código (para saber que versão devia estar no ar)
         uses: actions/checkout@v4
+
+      # A 6/12/2026 a sonda mostrou que montecasabranca.pt ainda aponta para a máquina antiga (a do salto para o Linktree). Para ver o
+      # site a sério na máquina do alojamento ANTES de mudar o DNS, dá-se o IP dela em «maquina»: todos os pedidos desta corrida vão lá
+      # diretamente (o certificado ainda não existe para esse nome, por isso não é validado). Não muda nada em lado nenhum.
+      - name: Antes de mudar o DNS? (perguntar diretamente à máquina indicada)
+        if: ${{ inputs.maquina != '' }}
+        run: |
+          set -eu
+          if ! [[ "$MAQUINA" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then echo "::error::«maquina» tem de ser um IP (por exemplo o de novo.montecasabranca.pt)"; exit 1; fi
+          H=${SITE_URL#https://}
+          { for n in "$H" "www.$H"; do for p in 80 443; do echo "resolve = \"$n:$p:$MAQUINA\""; done; done; echo "insecure"; } > ~/.curlrc
+          echo "::notice::os pedidos a $H vão diretamente à máquina $MAQUINA e o certificado não é validado: é a prova de antes de mudar o DNS"
+          cat ~/.curlrc
 
       - name: A página responde? que versão mostra?
         run: |
@@ -76,8 +94,9 @@ jobs:
           H=${SITE_URL#https://}
           NOMES="$H"; if [ "$H" = "montecasabranca.pt" ]; then NOMES="$H www.$H"; fi
           for n in $NOMES; do
-            FIM=$(echo | timeout 20 openssl s_client -connect "$n:443" -servername "$n" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | sed 's/^notAfter=//')
+            FIM=$(echo | timeout 20 openssl s_client -connect "${MAQUINA:-$n}:443" -servername "$n" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | sed 's/^notAfter=//')
             if [ -z "$FIM" ]; then echo "::warning::não consegui ler o certificado de $n"; continue; fi
+            if [ -n "$MAQUINA" ]; then echo "(certificado que a máquina $MAQUINA mostra para $n; antes de o DNS mudar é normal não ser o do endereço)"; fi
             D=$(( ( $(date -d "$FIM" +%s) - $(date +%s) ) / 86400 ))
             echo "$n: certificado válido até $FIM ($D dias)"
             if [ "$D" -lt 15 ]; then echo "::warning::o certificado de $n caduca em $D dias: a Amen já o devia ter renovado (painel → o site → Let's Encrypt → «Reemitir certificado»)"; fi

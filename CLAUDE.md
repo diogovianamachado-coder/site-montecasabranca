@@ -1978,3 +1978,105 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   passagem do GPT (v1.3, com «PT e EN») · portas #189–#192 e `SITE_CHAVE` (a página inglesa pede `lingua=en`) · repositório
   público · S31–S33 · as doze notas do GPT · passar o `actions/checkout` para a versão que corre em Node.js 24, na próxima mexida
   nos workflows. **Próxima sugestão: S37.**
+
+- **6/12/2026 (noite, 20h20–21h30, hora de Lisboa) · «O QUE É QUE FALTA DECIDIR PARA ENTRAR EM LIVE?» · O INGLÊS EM WORD · AS MENSAGENS
+  A CAÍREM NA APP · A PARTE TÉCNICA DO LIVE COMEÇADA · nada foi enviado para o servidor (o ensaio continua na V11; o endereço a sério
+  continua a abrir o Linktree).**
+  **(0) As palavras do Diogo**, depois de ver que a V11 estava no ar: «O que é que falta decidir para entrar em live? Vamos para o
+  live com o inglês como está. Entretanto tratamos dessa parte e fazemos um upgrade na versão live. Emite o teu pdf do inglês com um
+  word para trabalho direto nessas mensagens. Sobre o site e as mensagens, as de por email que sejam para o email mas têm de ir
+  direto à app para que o dvm possa preparar a resposta e enviar. Essa tem de ser um upgrade a fazer. Não terei tempo para uma
+  resposta email nem quero perder as hipóteses de resposta. O mesmo para as mensagens no formulário do site. E o mesmo para as
+  mensagens de WhatsApp. Começa a preparar a parte técnica para ficar live».
+  **Decidido por ele:** o site vai para o endereço a sério **com o inglês como está** (a revisão do inglês entra depois, como
+  melhoria); as mensagens de quem quer vir (formulário, email, WhatsApp) **têm de cair na app para o DVM preparar e enviar a
+  resposta**, como melhoria a fazer; a parte técnica do live começa já.
+  **(1) O inglês em Word (feito e enviado).** `docs/conteudos/2026-12-03_ingles_ao_lado_do_portugues.docx` (24 páginas, A4
+  deitado; n.º · onde · português · «English · escreve aqui por cima» · notas; as 313 linhas com os **mesmos números do PDF**; as
+  expressões de procura a negrito; cada coluna com a sua língua, para o corretor do Word) e o PDF do mesmo nome (o de 6/12, versão
+  11), enviados na conversa. `…linhas.json` ao lado: as linhas tal como saíram nesse dia, que são a base da comparação. **Como se
+  refaz:** `php demo/ferramentas/site/ingles_lado_a_lado.php --json > linhas.json` → `node demo/ferramentas/site/ingles_word.cjs
+  linhas.json saída.docx` (pacote `docx` do npm, que está na máquina da sessão) → `zip -d saída.docx '*/'`. **Quando o Word
+  voltar:** `python3 demo/ferramentas/site/ingles_do_word.py <devolvido.docx> docs/conteudos/…linhas.json` diz o inglês que mudou,
+  o português que mudou e as notas, linha a linha, com a «chave» do texto quando a linha é um texto só (lê as alterações registadas
+  como ficam depois de aceites; recusa um ficheiro com DOCTYPE); aplicar é à mão, em `conteudo.en.php` (e em `conteudo.php` se o
+  português mudar), mostrar-lhe antes de publicar, e refazer o PDF e o Word. Provado com um Word alterado de propósito (texto por
+  cima, parágrafo novo, alteração registada, nota, português).
+  **(2) As mensagens a caírem na app:** registo em `docs/integracao-app/2026-12-06_mensagens_para_a_app.md` (as palavras dele, o que
+  existe, o desenho por canal, a ordem, o que é preciso dele). Formulário → porta #191 (aviso no telemóvel) e o DVM a preparar logo
+  a resposta; email → a leitura da caixa `geral@` de hora a hora e «responder a este email» com o «sim»; WhatsApp → a ligação
+  oficial da Meta (fase 4 do DVM, `#92`), que pede estudo e decisão; até lá, captura de ecrã no clipe do DVM. **É trabalho na
+  app (temas APP e AGENTE): esta sessão só lê a app.** O recado está por copiar para `appmontecasabranca/CLAUDE.md`, secção 10, na
+  primeira sessão que lá possa escrever. Juntar a app com escrita abre um pedido de autorização ao Diogo: **explicar antes, em
+  linguagem simples** (regra de 12/11).
+  **(3) O que a preparação mostrou (três factos).** Tudo em `docs/integracao-app/2026-12-06_live_o_que_falta.md`.
+  · **O endereço a sério aponta para outra máquina.** `montecasabranca.pt` e `www.` (um CNAME para o primeiro) → `81.88.53.38`
+  (`lhwp3288.webapps.net`, a máquina antiga da Amen): é lá que está o salto para `linktr.ee/monte_casa_branca` (só na entrada; o
+  resto dá 404), com certificado válido para os dois nomes até 28/1/2027. `novo.` e `app.` → `213.158.93.89` (a máquina do
+  alojamento, team.blue). Esta **já conhece** o endereço a sério e o `www`: pedida por esses nomes, responde com a página de espera
+  do painel («Website Coming Soon»), passa o `http` a `https` sozinha, e **não tem certificado** para eles (mostra o da própria
+  máquina). O DNS é da Amen (`ns1/ns2.amenworld.com`) e guarda-se 15 minutos (900 s). **O live é, portanto: pôr o site na pasta da
+  raiz (o público não vê nada), verificá-lo nessa máquina, o Diogo mudar o registo do endereço no painel da Amen e mandar emitir o
+  certificado; desfaz-se repondo o número antigo.**
+  · **Um pedido de datas sem a app** (`site/api/prereserva.php`): quem pede lê «Anotámos o pedido para …, mas não foi possível
+  registá-lo na agenda»; o pedido fica em `cache/pedidos.log` e segue um email por `mail()` em nome de `site@…` para o `geral@`,
+  **que nunca foi posto à prova**. Serve para o ensaio, não para o site a sério: daí a recomendação de ligar a app antes do live.
+  · **O correio do domínio:** `MX mail-pt.securemail.pro`; `v=spf1 include:spf.webapps.net ~all`; `DMARC p=none`. Mudar o endereço
+  do site não mexe no correio. Certificados lidos a 6/12: ensaio até 6/2/2027; **app até 7/1/2027** (31 dias; o alojamento renova
+  sozinho: voltar a ler com a sonda a meio de dezembro).
+  **(4) O que ficou preparado em `main` (sem enviar nada; `site/` não mudou, a versão continua a 11).**
+  · **`deploy-site.yml`, destino «raiz»:** pasta por omissão `/data/sites/web/montecasabrancapt/www` (a variável `SITE_PATH_RAIZ`
+  passa a opcional); **um envio a sério para a raiz só corre com `confirmar_raiz` = `montecasabranca.pt`** (é o «Lança» do endereço
+  a sério, à parte do «Lança» do ensaio: só com palavras dele que digam o endereço a sério); travões novos (não pode ser um
+  subsite, nem a pasta-mãe do alojamento, nem ter uma app lá dentro até três níveis); **no cimo da pasta nada se apaga** (regra
+  `--filter='P /*'`; dentro das pastas do site o `--delete` continua); `.well-known/` fora do rsync nos dois destinos; passo novo
+  que prova as regras do rsync numa pasta de ensaio antes de cada envio; passo «Guardar o que lá está» no primeiro envio a sério
+  (copia os ficheiros do cimo da pasta para `cache/antes-do-site-<data>/`, com «.guardado» no fim do nome); a lista da pasta da
+  raiz escreve-se **sem nomes** (o repositório é público); o calendário de exemplo nunca vai para a raiz; depois do envio, se o
+  endereço ainda apontar para a máquina antiga, a verificação pergunta diretamente à máquina do alojamento (um `~/.curlrc` com
+  `resolve` e `insecure`).
+  · **`verificar-site.yml`:** passo só da raiz (sem `noindex`, `robots.txt` com o sitemap, `sitemap.xml` e `llms.txt`, endereço
+  canónico, sem a linha do ensaio, calendário que não é de exemplo, e onde vão parar o `http` e o `www`), validade do certificado
+  nos dois destinos, e o campo **`maquina`** (um IP): todos os pedidos da corrida vão diretamente a essa máquina, para ver o site a
+  sério antes de o DNS mudar.
+  · **`sonda-dominio.yml`** (novo, manual, só lê): DNS, cabeçalhos, certificados, correio, o que responde a máquina do alojamento
+  pelo endereço a sério, e os tempos do DNS. Corridas n.º 1 e 2.
+  · **Provado na máquina da sessão:** os passos do workflow extraídos do YAML e corridos contra uma pasta falsa com um falso `ssh`
+  (os travões param nos três casos errados; a confirmação é pedida; a cópia fica feita; um envio completo não apaga nada do cimo
+  da pasta; um segundo envio com uma fotografia a menos tira só essa fotografia).
+  **(5) Ensaio a seco para a raiz: deploy n.º 39** (run 47701278716, `017fcb6`, «Capturas» n.º 101 verde), lido: a pasta existe e
+  passa os travões; **tem uma só coisa, `index.html`, 691 bytes, de 5/8/2026** (a página de espera do painel); entrariam os 355
+  ficheiros do site em 15 pastas, 77 488 695 bytes; nada seria apagado nem alterado; a versão 11 é nova na raiz (a etiqueta
+  `raiz-v11` nasceria no envio a sério). **Nada foi enviado.**
+  **(6) O que falta o Diogo decidir** (dito na conversa, com a recomendação): **D1** ligar o site à app antes do live (portas #189,
+  #190 e #191; recomendado: sim; precisa do «sim» dele para o trabalho na app a partir desta conversa e do «Lança» da app) · **D2** o
+  Linktree deixa de abrir no endereço (continua em `linktr.ee/monte_casa_branca`) · **D3** letra pequena legal (NIF 516499769 ✓ no
+  rodapé, linha de privacidade ao pé do pedido, ligação para o Livro de Reclamações; a confirmar com o contabilista) · **D4**
+  confirmação escrita de que pode usar as fotografias (`creditos.md`) · **D5** repositório outra vez privado · **D6** o dia e a
+  hora de mudar o endereço (uma noite de semana: até o certificado sair, uns minutos de aviso do browser).
+  **(7) A versão 12, quando vier (só preparação; por fazer):** `www.` → sem `www` no `.htaccess`; tipos de letra servidos pelo
+  próprio site (hoje vêm do Google Fonts: Playfair Display e Source Sans 3); com o «sim» ao D3, as três linhas legais. Faz-se
+  junta com o que ele responder, para ser uma só versão.
+  **No GitHub:** `f580622` (o Word e as ferramentas) · `aae9027` (o envio para a raiz, a verificação e a sonda) · `017fcb6` (a
+  sonda pergunta à máquina do alojamento); «Capturas» n.º 100 e 101 verdes; o commit deste registo traz também o campo `maquina` e
+  a verificação de depois do envio pela máquina do alojamento.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · 36 real · 37 ensaio · 38 real · **39 ensaio a seco para a raiz**.
+  **Regras que ficam:** (a) «Lança» sem mais é o ensaio; o endereço a sério pede palavras dele que o digam e o campo
+  `confirmar_raiz`; (b) antes de mudar o DNS, o site a sério verifica-se com `maquina` = o IP de `novo.`; (c) nada de nomes de
+  ficheiros da pasta da raiz em registos públicos; (d) o trabalho na app pede o «sim» dele e as regras da app; (e) o que é legal
+  (privacidade, Livro de Reclamações) propõe-se e ele confirma com quem o aconselha.
+  **Lições de ferramenta:** o `rsync` instala-se na máquina da sessão com `apt-get update` e depois `apt-get install -y rsync` (sem
+  o `update` não o encontra); para ensaiar aqui um passo que fala com o servidor, extrai-se o `run` do YAML com o Python e põe-se
+  à frente do `PATH` um falso `ssh` que corre o comando na própria máquina (o rsync chama `ssh -l utilizador máquina …`); um guião
+  para o servidor vai por `ssh "sh -s -- 'arg'" <<'EOS'` dentro do `run`; um `~/.curlrc` muda todos os `curl` de um passo sem tocar
+  em cada linha; cada push a `main` arranca um «Capturas» de 15 minutos e o ensaio a seco precisa do verde do commit que estiver em
+  `main` (juntar as mudanças antes de enviar); o Word valida-se com o `validate.py` da ferramenta de Word e vê-se passando-o a
+  PDF e a imagem; um `cd` para outra pasta muda a pasta de trabalho das chamadas seguintes (a sessão chegou a ficar na pasta da
+  app): começar sempre por `cd /home/user/site-montecasabranca`.
+  **Por dizer pelo Diogo:** as decisões D1 a D6 · o Word do inglês de volta, quando quiser · o que achou da V11 no iPhone · o resto
+  de antes (as fotografias do Instagram, `V1` e `Interior` dos anúncios, as datas ao meio no iPhone, as frases de «Quem já ficou»
+  com o rato, as fotografias do Zenfolio em falta, a alta resolução do Rodrigo, a versão de 2 400 px, a ideia do menu, a ligação
+  de partilha do Google Maps, as ligações da ecopista e da N2, `tempo_clima()`, a cópia do FACTOS para a app, a v1.3 do acordo,
+  S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Próxima sugestão: S37.**

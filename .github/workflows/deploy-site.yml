@@ -320,6 +320,18 @@ jobs:
         run: |
           set +e; set -u   # o GitHub corre os passos com «bash -e»: sem o «+e», um pedido falhado (rede, DNS) parava o passo à primeira, com o envio já feito
           K=""   # passa a "-k" se o certificado HTTPS ainda não tiver sido emitido (subdomínio acabado de criar na Amen)
+          # A raiz antes de o DNS mudar (sonda de 6/12/2026: montecasabranca.pt ainda aponta para a máquina antiga, a do Linktree):
+          # a verificação pergunta diretamente à máquina do alojamento, que é a do ensaio, e não valida o certificado (ainda não existe
+          # para esse nome). O ~/.curlrc vale para todos os pedidos deste passo.
+          if [ "$DESTINO" = "raiz" ]; then
+            IPN=$(dig +short A novo.montecasabranca.pt | head -1); IPA=$(dig +short A montecasabranca.pt | head -1)
+            if [ -n "$IPN" ] && [ "$IPA" != "$IPN" ]; then
+              echo "::notice::o endereço a sério ainda aponta para outra máquina ($IPA): a verificação é feita diretamente na máquina do alojamento ($IPN), sem validar o certificado. O público só vê o site depois de o DNS mudar."
+              printf 'resolve = "montecasabranca.pt:443:%s"\nresolve = "montecasabranca.pt:80:%s"\ninsecure\n' "$IPN" "$IPN" > ~/.curlrc
+            else
+              echo "o endereço a sério já aponta para a máquina do alojamento ($IPA)"
+            fi
+          fi
           for i in 1 2 3 4 5 6; do
             code=$(curl -s $K -o /tmp/pagina.html --max-time 20 -w '%{http_code}' "$SITE_URL/"); rc=$?
             if [ "$rc" = "60" ] && [ -z "$K" ]; then

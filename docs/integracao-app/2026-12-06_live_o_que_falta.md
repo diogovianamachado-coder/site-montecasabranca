@@ -1,0 +1,147 @@
+# O «live» em `montecasabranca.pt`: o que está decidido, o que falta decidir e o que ficou preparado (6/12/2026)
+
+**Para que serve:** o Diogo perguntou, a 6/12, com a versão 11 no ar no ensaio: «O que é que falta decidir para entrar em live?»
+e mandou: «Começa a preparar a parte técnica para ficar live». Este documento é a resposta por extenso. A versão curta foi-lhe
+dada na conversa. **Nada foi enviado para o servidor por causa disto**: o ensaio continua na versão 11 e o endereço a sério
+continua a abrir o Linktree.
+
+## 0. As palavras do Diogo (6/12/2026, à noite)
+
+> O que é que falta decidir para entrar em live?
+> Vamos para o live com o inglês como está. Entretanto tratamos dessa parte e fazemos um upgrade na versão live.
+> Emite o teu pdf do inglês com um word para trabalho direto nessas mensagens.
+> Sobre o site e as mensagens, as de por email que sejam para o email mas têm de ir direto à app para que o dvm possa preparar a
+> resposta e enviar. Essa tem de ser um upgrade a fazer. Não terei tempo para uma resposta email nem quero perder as hipóteses de
+> resposta. O mesmo para as mensagens no formulário do site. E o mesmo para as mensagens de WhatsApp.
+> Começa a preparar a parte técnica para ficar live
+
+## 1. O que fica decidido por estas palavras
+
+1. **O site vai para o endereço a sério com o inglês como está.** O inglês revê-se depois e entra como melhoria da versão que
+   estiver no ar. Para isso seguiu o Word (`docs/conteudos/2026-12-03_ingles_ao_lado_do_portugues.docx`, com os mesmos números
+   do PDF): escreve-se por cima da coluna «English» e, quando voltar, `demo/ferramentas/site/ingles_do_word.py` diz o que mudou,
+   linha a linha.
+2. **As mensagens de quem quer vir têm de cair na app**, para o DVM preparar a resposta e a enviar: as do formulário do site,
+   as de email e as de WhatsApp. É uma melhoria a fazer. Registo próprio, com o desenho por canal:
+   `docs/integracao-app/2026-12-06_mensagens_para_a_app.md`.
+3. **A parte técnica do live começa já**, do lado do site (secções 2, 4 e 5).
+
+## 2. O que a preparação mostrou (três factos que mudam o plano)
+
+### 2.1 O endereço a sério aponta para outra máquina
+
+Lido de fora, sem tocar em nada, pelo workflow novo «Sonda do endereço (só lê)» (corridas n.º 1 e 2, 6/12):
+
+| Nome | Para onde aponta | O que responde |
+|---|---|---|
+| `montecasabranca.pt` e `www.` | `81.88.53.38` (`lhwp3288.webapps.net`, a máquina **antiga** da Amen) | Salto para `linktr.ee/monte_casa_branca` (só na entrada; o resto dá «não encontrado»). Certificado válido para os dois nomes até 28/1/2027 |
+| `novo.` e `app.` | `213.158.93.89` (a máquina do alojamento, onde estão a app e o ensaio) | O ensaio e a app, com certificado |
+
+- A máquina do alojamento **já conhece** `montecasabranca.pt` e `www.`: quando se lhe pergunta por esses nomes responde com a
+  página de espera do painel («Website Coming Soon»), que é o que está hoje na pasta da raiz (`/www`). Passa o `http` para
+  `https` sozinha. **Não tem certificado** para esses nomes (mostra o da própria máquina), porque o endereço não aponta para ela.
+- O registo do DNS é guardado 15 minutos pelos outros servidores (900 s). Os servidores de nomes são os da Amen.
+- **Consequência:** pôr o site na pasta da raiz não muda nada para o público. O live acontece quando o Diogo mudar, no painel
+  da Amen, o registo do endereço para a máquina do alojamento, e o certificado for emitido lá. **Desfaz-se** repondo o número
+  antigo (15 minutos).
+- **Vantagem:** dá para pôr o site na raiz, vê-lo e testá-lo por inteiro na máquina do alojamento, e só depois mudar o endereço.
+
+### 2.2 Um pedido de datas, hoje, sem a app
+
+O site está feito para entregar o pedido à app (porta #191). Enquanto essa porta não existir (`site/api/prereserva.php`):
+
+- quem pede lê **«Anotámos o pedido para …, mas não foi possível registá-lo na agenda.»** e o convite para falar por WhatsApp ou email;
+- o pedido fica escrito num ficheiro do servidor (`cache/pedidos.log`) e segue um email para `geral@montecasabranca.pt`, enviado
+  pela função de correio do alojamento, em nome de `site@…`. **Esse email nunca foi posto à prova** e pode cair no lixo: o
+  domínio só autoriza a enviar correio os servidores do serviço de email (ver 2.3).
+
+Isto serve para um ensaio. Para um site a sério, com o Diogo a dizer «não terei tempo para uma resposta email nem quero perder
+as hipóteses de resposta», não serve.
+
+### 2.3 O correio do domínio
+
+- Quem recebe o correio: `mail-pt.securemail.pro` (o serviço de email da Amen). Mudar o endereço do site não mexe nisto.
+- Quem pode enviar em nome do domínio: `v=spf1 include:spf.webapps.net ~all`; política `DMARC p=none` (nada é rejeitado, mas o
+  que vier de outros servidores pode ser marcado como suspeito).
+
+## 3. O que falta o Diogo decidir
+
+| N.º | Decisão | Recomendação do Claude |
+|---|---|---|
+| **D1** | **Ligar o site à app antes do live** (calendário a sério, conta e pedidos a entrarem na app, com aviso no telemóvel), ou entrar já e ligar depois? | **Ligar antes.** Sem isso o calendário diz «indisponível» e cada pedido acaba em «não foi possível registar» (2.2). São as três portas já previstas (#189, #190, #191). É trabalho na app: precisa do «sim» dele para se fazer a partir desta conversa (como a 18/10) e de um «Lança» da app no fim |
+| **D2** | **O Linktree deixa de abrir** em `montecasabranca.pt` (continua no endereço dele, `linktr.ee/monte_casa_branca`). O site não tem ligações para as plataformas | Confirmar. É o que resulta das regras dele; fica dito para não ser surpresa. No Linktree pode pôr-se uma ligação para o site |
+| **D3** | **Letra pequena legal**: o NIF da firma junto à morada, uma linha de privacidade ao pé do pedido de datas e a ligação para o Livro de Reclamações no rodapé | Pôr, em letra pequena, e confirmar com o contabilista. É o habitual num site português de uma empresa; o Claude não é jurista |
+| **D4** | **Fotografias**: confirmar por escrito que pode usar todas no site (as do Rodrigo e as de máquina dos anúncios, incluindo as de Montemor) | Uma frase dele chega; fica no `docs/fotografia/creditos.md` |
+| **D5** | **Repositório do GitHub outra vez privado** antes do live | Sim (tem os números do negócio no histórico). É um minuto nas definições; o Claude continua a entrar |
+| **D6** | **Quando**: o dia e a hora de mudar o endereço | Uma noite de semana, tarde: durante uns minutos, até o certificado ser emitido, quem entrar pode ver um aviso do browser |
+
+Fora desta lista, por já estar decidido ou não travar o live: o inglês (vai como está); a revisão do inglês; as fotografias do
+Instagram; as mensagens de email e de WhatsApp a caírem na app (melhoria seguinte, ver o outro documento).
+
+## 4. O plano do dia do live (por ordem; quem faz o quê)
+
+1. **Claude, com o «sim» ao D1:** as portas na app (#189 calendário, #190 conta, #191 pedidos), pelas regras da app (ensaio,
+   testes, «Lança» da app), e a chave partilhada entre o site e a app (`SITE_CHAVE`, um segredo do GitHub que o Diogo cola uma vez).
+2. **Claude:** versão 12 do site, só de preparação (secção 6), publicada primeiro no ensaio, com o «Lança» de sempre.
+3. **Claude, com o «Lança» do endereço a sério:** envio para a pasta da raiz na máquina do alojamento. O público ainda não vê
+   nada (o endereço ainda aponta para a máquina antiga). Verificação completa nessa máquina («Verificar o site (só lê)», destino
+   raiz, com o campo «maquina»).
+4. **Diogo, no painel da Amen:** mudar o registo do endereço para a máquina do alojamento (o Claude diz onde e para que número;
+   convém uma captura do ecrã do DNS antes) e mandar emitir o certificado («Reemitir certificado», como no ensaio).
+5. **Claude:** verificação pelo endereço a sério (certificado, `http` e `www`, página nas duas línguas, fotografias, calendário,
+   conta, um pedido de ensaio que tem de aparecer na app) e registo.
+6. **Se correr mal:** o Diogo repõe o número antigo no painel (o Linktree volta em 15 minutos). No servidor, o que estava na
+   pasta da raiz fica guardado (secção 5).
+
+## 5. O que ficou preparado a 6/12 (em `main`, sem enviar nada)
+
+- **`deploy-site.yml`, destino «raiz»:** pasta por omissão pela convenção da Amen (`…/www`); um envio a sério só corre com a
+  confirmação escrita no campo `confirmar_raiz` (o endereço, por extenso), que é o «Lança» do endereço a sério; travões novos (não
+  pode ser um subsite, nem a pasta-mãe do alojamento, nem ter uma app lá dentro); **no cimo da pasta nada se apaga** (o que lá
+  estiver e não for do site fica); o `.well-known/` nunca se toca; as regras do rsync são provadas numa pasta de ensaio antes de
+  cada envio; no primeiro envio a sério, o que está no cimo da pasta é copiado para `cache/antes-do-site-<data>/`; a lista da
+  pasta escreve-se sem nomes (o repositório é público); o calendário de exemplo nunca vai para a raiz; a verificação depois do
+  envio pergunta diretamente à máquina do alojamento enquanto o endereço não mudar.
+- **`verificar-site.yml`:** provas próprias do endereço a sério (pode ser encontrado, `robots.txt` e `sitemap.xml`, endereço
+  canónico, calendário que não é de exemplo, onde vai parar quem escreve `http` ou `www`), validade do certificado, e o campo
+  `maquina` para ver o site na máquina do alojamento antes de o endereço mudar.
+- **`sonda-dominio.yml`** (novo, só lê): o que respondem os endereços do Monte, os certificados e o correio do domínio.
+- **Provado na máquina da sessão**, numa pasta falsa: os travões param nos três casos errados; a confirmação escrita é pedida; a
+  cópia do que lá está fica feita; um envio completo não apaga nada do cimo da pasta, e um segundo envio com uma fotografia a
+  menos tira só essa fotografia.
+- **Ensaio a seco para a raiz** (sem enviar nada): ver a secção 8.
+
+## 6. O que entra na versão 12 (só preparação; não muda o que se vê, salvo a letra pequena do D3)
+
+- `www.montecasabranca.pt` passa para `montecasabranca.pt` (hoje a máquina do alojamento serviria as duas formas em duplicado).
+- Os tipos de letra passam a ser servidos pelo próprio site, em vez de virem dos servidores do Google (menos um serviço de fora
+  e mais depressa a abrir).
+- Com o «sim» ao D3: o NIF na linha legal do rodapé, a linha de privacidade ao pé do pedido e a ligação para o Livro de Reclamações.
+- Sem o «sim» ao D1 (se o live for antes da app): a mensagem de quem pede datas deixa de dizer «não foi possível registar», e o
+  aviso por email passa a sair pelo servidor de correio do domínio. Não é o recomendado.
+
+## 7. Depois do live (não trava)
+
+- Google Search Console e Bing (o Diogo confirma que o endereço é dele; o Claude dá os passos) e a ficha do Google Maps a apontar
+  para o site.
+- Medir uma vez por mês, nos três assistentes, o que respondem a «casa para 8 com piscina perto de Évora».
+- A revisão do inglês (pelo Word) e as fotografias do Instagram.
+- As mensagens de email e de WhatsApp a caírem na app (o outro documento).
+- A app tem o certificado a acabar a 7/1/2027 (31 dias a 6/12): o alojamento renova sozinho; voltar a ler com a sonda a meio de
+  dezembro.
+
+## 8. O ensaio a seco para a raiz (deploy n.º 39, 6/12/2026, 21h03; nada foi enviado)
+
+Corrida 47701278716, commit `017fcb6`, com os testes «Capturas» n.º 101 verdes.
+
+- **A pasta:** a da convenção (`…/www`) existe e passa os travões (não é um subsite, não é a pasta-mãe, não tem a app lá dentro).
+- **O que lá está hoje:** uma só coisa, `index.html`, com 691 bytes, de 5/8/2026: a página de espera do painel («Website Coming
+  Soon»), a mesma que a máquina do alojamento mostra quando se lhe pergunta pelo endereço a sério (2.1). Não há mais nada, nem
+  regras de servidor, nem o salto para o Linktree (esse vive na máquina antiga).
+- **As regras do rsync** foram provadas na máquina do GitHub antes de se falar com o servidor.
+- **O que o envio a sério faria:** entram os 355 ficheiros do site em 15 pastas (77 488 695 bytes, igual ao byte ao que está no
+  ensaio); **nada é apagado nem alterado**; a página de espera fica onde está, sem efeito (a entrada passa a ser a do site) e com
+  cópia guardada.
+- A versão 11 é reconhecida como nova na raiz; a etiqueta `raiz-v11` nasceria no fim de um envio a sério.
+
+**Deploys do site:** … · 37 ensaio · 38 real (V11 no ensaio) · **39 ensaio a seco para a raiz**.
