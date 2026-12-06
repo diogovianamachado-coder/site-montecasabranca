@@ -15,6 +15,8 @@
 // álbuns a trocarem-se ali mesmo e o menu a abrir por cima; e os gestos do dedo, que passaram a ser seguidos por acontecimentos de
 // toque: para o lado, mesmo com o polegar a fugir para cima ou para baixo, a faixa vai colada ao dedo e a página não rola; mais
 // para cima do que para o lado, rola a página; largada com balanço, segue e volta à sua velocidade.
+// Versão 11 (as notas do Diogo de 6/12/2026 sobre a versão 10): em «Por dentro», a fotografia dos sofás e a da bancada da cozinha
+// são sempre as duas primeiras da faixa (as outras ao acaso), e a dos sofás deixou a fila do fecho.
 // Uso: node captura-site.cjs <base> <pasta-saída> <app|semapp>
 // Os gestos de dedo são toques a sério, enviados pelo protocolo do Chromium (este cenário corre só em Chromium; o movimento e a
 // geometria da página no motor do Safari são o geometria.cjs). Falha (exit 1) se alguma destas coisas não estiver como deve.
@@ -49,6 +51,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
       filaFrente: +((document.querySelector('#fecho [data-rolo]') || { getAttribute: () => 0 }).getAttribute('data-frente') || 0),
       filaGaleria: (() => { try { const g = JSON.parse(document.querySelector('#fecho [data-rolo]').getAttribute('data-galeria')); return (g.fotos || g).map(f => (f.src || '').split('/').slice(-2).join('/')); } catch (e) { return ['erro: ' + e.message]; } })(),
       porFora: (() => { const el = document.querySelector('#por-fora [data-rolo]'); return { frente: +(el.getAttribute('data-frente') || 0), fotos: Array.from(el.querySelectorAll('.rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/').replace('-m.', '.')) }; })(),
+      porDentro: (() => { const el = document.querySelector('#por-dentro [data-rolo]'); return { frente: +(el.getAttribute('data-frente') || 0), fotos: Array.from(el.querySelectorAll('.rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/').replace('-m.', '.')) }; })(),
       rodape: Array.from(document.querySelectorAll('#contactos .rodape-linha')).map(e => ({ texto: e.textContent.trim().replace(/\s+/g, ' '), topo: Math.round(e.getBoundingClientRect().top + window.scrollY), registo: e.classList.contains('rodape-registo') })),
       antes: (() => { const t = document.querySelector('#antes-de-chegar .antes-titulo'), a = document.querySelector('#antes-de-chegar .acordeao'); if (!t || !a) return null; const tr = t.getBoundingClientRect(), ar = a.getBoundingClientRect(); return { tituloDir: Math.round(tr.right), tituloBaixo: Math.round(tr.bottom + window.scrollY), tituloLinhas: Math.round(tr.height / parseFloat(getComputedStyle(t).lineHeight)), perguntasEsq: Math.round(ar.left), perguntasTopo: Math.round(ar.top + window.scrollY), tituloTopo: Math.round(tr.top + window.scrollY) }; })() }));
     // Ligações internas: levam à secção e não deixam «#secção» no endereço (era o que fazia a página abrir fora do sítio)
@@ -134,9 +137,11 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     const filaOutraVisita = await p2.evaluate(() => Array.from(document.querySelectorAll('#fecho .rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/')));
     const lerPorFora = () => Array.from(document.querySelectorAll('#por-fora .rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/').replace('-m.', '.'));
     const porForaOutras = [await p2.evaluate(lerPorFora)];
+    const lerPorDentro = () => Array.from(document.querySelectorAll('#por-dentro .rolo-serie:not([aria-hidden]) img')).map(i => (i.getAttribute('src') || '').split('/').slice(-2).join('/').replace('-m.', '.'));
+    const porDentroOutras = [await p2.evaluate(lerPorDentro)];
     await p2.close();
     const p3 = await ctx.newPage(); await p3.goto(base + '/#casa', { waitUntil: 'load' }); await p3.waitForTimeout(900);
-    const hashAntigo = await p3.evaluate(() => ({ url: location.href, y: Math.round(window.scrollY) })); porForaOutras.push(await p3.evaluate(lerPorFora)); await p3.close();
+    const hashAntigo = await p3.evaluate(() => ({ url: location.href, y: Math.round(window.scrollY) })); porForaOutras.push(await p3.evaluate(lerPorFora)); porDentroOutras.push(await p3.evaluate(lerPorDentro)); await p3.close();
 
     // Rolos de fotografias (o capítulo «Por fora»). A posição da faixa lê-se pelo transform da pista; «andou» conta com a volta.
     const lerRolo = (sel) => page.evaluate((s) => { const el = document.querySelector(s + ' [data-rolo]'), p = el.querySelector('.rolo-pista'), t = getComputedStyle(p).transform; return { x: t && t !== 'none' ? new DOMMatrixReadOnly(t).m41 : 0, volta: p.scrollWidth / 2, dur: parseFloat(p.style.getPropertyValue(matchMedia('(min-width: 768px)').matches ? '--dur-l' : '--dur')) || 0, y: Math.round(window.scrollY), topo: Math.round(el.getBoundingClientRect().top), aberta: !document.getElementById('galeria-ecra').hidden, estado: (el.classList.contains('rolo-js') ? 'js' : 'css') + ':' + (p.getAnimations ? p.getAnimations().map((a) => a.playState).join('/') : '?') }; }, sel);
@@ -295,7 +300,7 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
     // A página inteira, numa página nova do mesmo aparelho (ver a nota do cimo): é a última coisa que se faz com este aparelho
     const pi = await ctx.newPage(); await pi.goto(base + '/', { waitUntil: 'networkidle' }); await pi.waitForTimeout(800); await rolar(pi);
     await pi.screenshot({ path: `${out}/${modo}-${nome}-inteira.jpg`, fullPage: true, type: 'jpeg', quality: 80 }); await pi.close();
-    res.push({ modo, nome, movel, medidas, ligacao, pilula, v6, painelCimo, pedidoSemPessoas, comHash, hashAntigo, filaOutraVisita, porForaOutras, sequencia, filaAnda, filaEsperado, pergunta, citacoes, veu, campos, datasMeio, calNota, incertos, conta: conta.replace(/\s*\n\s*/g, ' | '), contaEpocas, tempoVisivel, tempoNota, tempoMedias, pedidoEstado, confirmar, pedidoEstado2, galImg, menu, pedidos, erros: erros.length, errosDistintos: [...new Set(erros)].slice(0, 3) });
+    res.push({ modo, nome, movel, medidas, ligacao, pilula, v6, painelCimo, pedidoSemPessoas, comHash, hashAntigo, filaOutraVisita, porForaOutras, porDentroOutras, sequencia, filaAnda, filaEsperado, pergunta, citacoes, veu, campos, datasMeio, calNota, incertos, conta: conta.replace(/\s*\n\s*/g, ' | '), contaEpocas, tempoVisivel, tempoNota, tempoMedias, pedidoEstado, confirmar, pedidoEstado2, galImg, menu, pedidos, erros: erros.length, errosDistintos: [...new Set(erros)].slice(0, 3) });
     await ctx.close();
   }
   await browser.close(); fs.writeFileSync(`${out}/resultado-${modo}.json`, JSON.stringify(res, null, 2)); console.log(JSON.stringify(res, null, 2));
@@ -352,6 +357,20 @@ async function rolar(page) { await page.evaluate(async () => { const passo = Mat
       if (pfo.some((o) => resto(o).slice().sort().join('|') !== resto(pf.fotos).slice().sort().join('|'))) falhas.push(q + 'em «Por fora» as fotografias de trás não são as mesmas em todas as visitas');
       if (pfo.length >= 2 && pfo.every((o) => resto(o).join('|') === resto(pf.fotos).join('|'))) falhas.push(q + 'em «Por fora» as fotografias de trás vieram pela mesma ordem em três visitas: têm de vir ao acaso');
     }
+    // Versão 11 (Diogo, 6/12/2026: «A foto com os sofás e a outra têm de fazer parte das 2 primeiras que aparecem sempre no separador
+    // por dentro. Terão de ser as primeiras. Retira de outras zonas se estiver em duplicado. Ou seja, o que fizemos com as da piscina
+    // fazemos com esta agora»): em «Por dentro» as duas primeiras são sempre a sala com as poltronas e a bancada da cozinha por baixo
+    // das vigas, por esta ordem; as outras são as mesmas, por ordem diferente; e a dos sofás já não está na fila do fecho.
+    const pd = m.porDentro, pdo = r.porDentroOutras || [], DUAS = ['interior/sala-mesa.jpg', 'interior/salao-tecto-madeira.jpg'];
+    if (!pd || pd.frente !== 2 || !(pd.frente < pd.fotos.length - 1)) falhas.push(q + '«Por dentro» não diz que as duas primeiras fotografias ficam sempre à frente (' + JSON.stringify(pd && { frente: pd.frente, fotos: pd.fotos.length }) + ')');
+    else {
+      const cab = (l) => l.slice(0, 2).join('|'), resto = (l) => l.slice(2);
+      if (cab(pd.fotos) !== DUAS.join('|')) falhas.push(q + 'em «Por dentro» as duas primeiras não são a dos sofás e a da bancada da cozinha (' + cab(pd.fotos) + ')');
+      if (pdo.length < 2 || pdo.some((o) => cab(o) !== DUAS.join('|'))) falhas.push(q + 'em «Por dentro» as duas primeiras fotografias não são as mesmas, pela mesma ordem, em todas as visitas');
+      if (pdo.some((o) => resto(o).slice().sort().join('|') !== resto(pd.fotos).slice().sort().join('|'))) falhas.push(q + 'em «Por dentro» as fotografias de trás não são as mesmas em todas as visitas');
+      if (pdo.length >= 2 && pdo.every((o) => resto(o).join('|') === resto(pd.fotos).join('|'))) falhas.push(q + 'em «Por dentro» as fotografias de trás vieram pela mesma ordem em três visitas: têm de vir ao acaso');
+    }
+    if (m.fila.concat(r.filaOutraVisita).some((x) => /interior\/sala-mesa(-m)?\.jpg$/.test(x))) falhas.push(q + 'a fotografia dos sofás continua na fila do fecho: desde a versão 11 só abre a faixa de «Por dentro»');
     // Versão 10, nota 6 («Primeira linha não deve ser tudo de seguida. Registo vem para linha à parte»): o registo numa linha só dele
     const rp = m.rodape || [];
     if (rp.length !== 2 || rp[0].registo || !rp[1].registo || /\d{4,}/.test(rp[0].texto) || !/\d{4,}\/AL/.test(rp[1].texto) || !(rp[1].topo > rp[0].topo + 8)) falhas.push(q + 'no rodapé, o registo não está numa linha só dele, por baixo da primeira (' + JSON.stringify(rp) + ')');

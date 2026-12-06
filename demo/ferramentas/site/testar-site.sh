@@ -122,6 +122,20 @@ curl -sS "http://127.0.0.1:8792/api/tarifa.php?entrada=2027-05-14&saida=2027-05-
 grep -q 'conteudo\\.en' site/.htaccess || { echo "FALHOU: o .htaccess não nega o ficheiro das palavras inglesas (conteudo.en.php)"; exit 1; }
 for f in site/sitemap.xml site/llms.txt; do grep -q '/en/' "$f" || { echo "FALHOU: $f não fala da página inglesa"; exit 1; }; done
 echo "saída até às 18h OK · registo em linha própria OK · /en/ responde, aponta para a portuguesa e fala inglês OK"
+# Versão 11 (as notas do Diogo de 6/12/2026 sobre a versão 10) que não podem voltar atrás sem se dar por isso:
+# · «A pergunta sobre animais passa para podemos levar os nossos animais?» (a resposta é a opção C, de 3/12); em inglês não muda;
+# · «A foto grande do sem pressa está muito parecida com a foto grande do por fora»: escolheu a mesa posta ao pôr do sol; a que lá
+#   estava (o alpendre com o mesmo pinheiro) não volta a abrir o capítulo;
+# · em «Por dentro», as duas primeiras fotografias são sempre a dos sofás e a da bancada da cozinha (confere-o o cenário das capturas).
+echo "== versão 11: a pergunta dos animais e a fotografia grande de «Sem pressa»"
+grep -q 'Podemos levar os nossos animais?' <<<"$P" || { echo "FALHOU: a pergunta dos animais não é «Podemos levar os nossos animais?»"; exit 1; }
+if grep -q 'Os animais também podem vir?' <<<"$P"; then echo "FALHOU: voltou a pergunta antiga dos animais («Os animais também podem vir?»)"; exit 1; fi
+grep -q 'Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.' <<<"$P" || { echo "FALHOU: a resposta dos animais deixou de ser a opção C"; exit 1; }
+grep -q 'Can we bring our pets?' <<<"$E" || { echo "FALHOU: a pergunta dos animais mudou na página inglesa (o inglês fica como estava)"; exit 1; }
+php -r '$c = require "site/conteudo.php"; foreach ($c["momentos"] as $m) $b[$m["id"]] = $m["banda"]["src"];
+  if ($b["sem-pressa"] !== "exterior/alpendre-por-do-sol.jpg") { echo "FALHOU: a fotografia grande de «Sem pressa» não é a mesa posta ao pôr do sol ({$b["sem-pressa"]})\n"; exit(1); }
+  if ($b["por-fora"] !== "exterior/piscina-pinheiro-manha.jpg") { echo "FALHOU: a fotografia grande de «Por fora» mudou ({$b["por-fora"]}); o Diogo escolheu-a a 2/12\n"; exit(1); }' || exit 1
+echo "pergunta dos animais OK · fotografia grande de «Sem pressa» OK"
 echo "== capturas"; node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8791 "$SAIDA" app
 node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8792 "$SAIDA" semapp
 # Geometria (16/11/2026): o que o iPhone do Diogo mostrou e os testes em Chromium não viam (fotografias em caixas meio vazias, campos das

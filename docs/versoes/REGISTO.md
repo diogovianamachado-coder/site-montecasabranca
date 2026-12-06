@@ -44,6 +44,55 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
+### V11 · 6/12/2026 · as três notas do Diogo sobre a versão 10
+
+- **Por publicar.** Está em `main` e vai para o ar com o «Lança» do Diogo de 6/12, depois dos testes do GitHub e do ensaio a
+  seco; a que está no ar em `novo.` é a V10.
+- **De onde vem:** a 6/12, com a V10 no iPhone, o Diogo mandou três notas e quatro capturas
+  (`docs/integracao-app/revisao-2026-12-06/`) e, no fim: «Estão todas. Vamos avançar com a versão final em pt e deixar inglês
+  como está agora. Lanca». Registo, nota a nota, com as palavras dele: `docs/integracao-app/2026-12-06_notas_do_diogo_v10.md`.
+- **O que mudou, nota a nota:**
+  1. **«A foto com os sofás e a outra têm de fazer parte das 2 primeiras que aparecem sempre no separador por dentro … Retira de
+     outras zonas se estiver em duplicado. Ou seja, o que fizemos com as da piscina fazemos com esta agora.»** Em «Por dentro», a
+     sala com as poltronas e a mesa ao fundo e a bancada da cozinha por baixo das vigas abrem sempre a faixa, por esta ordem; as
+     outras onze vêm depois, por ordem diferente em cada visita (`conteudo.php` → «Por dentro» → `'frente' => 2`). A dos sofás
+     saiu da fila do fecho, que fica com 35 (as cinco da piscina à frente e 30 ao acaso).
+  2. **«A foto grande do sem pressa está muito parecida com a foto grande do por fora. Que outras sugestões tens aqui?»** Viu
+     quatro opções lado a lado, no telemóvel e no computador, e escolheu a da mesa posta ao pôr do sol. É agora a fotografia
+     grande de «Sem pressa»; saiu da faixa do capítulo, onde era a primeira (a faixa fica com dez e abre com os dois copos à
+     sombra do alpendre). A que lá estava, o alpendre com o mesmo pinheiro da de «Por fora», fica só na galeria.
+  3. **«A pergunta sobre animais passa para podemos levar os nossos animais?»** A pergunta é agora «Podemos levar os nossos
+     animais?»; a resposta continua a ser a que ele escolheu a 3/12.
+- **O inglês fica como estava** («deixar inglês como está agora»): o ficheiro das palavras inglesas não foi tocado. A página
+  inglesa acompanha só as fotografias, que são as mesmas nas duas línguas; a pergunta dos animais já era «Can we bring our
+  pets?».
+- **Onde está:** só `conteudo.php` («Por dentro»: `'frente'` e as duas à frente · «Sem pressa»: `banda` e a faixa · `regua` sem
+  a dos sofás · `perguntas`) e `versao.json`. O código da página não mudou: o `'frente'` da versão 10 já servia qualquer capítulo.
+- **Testes novos:** o cenário das capturas confere, em três visitas, que as duas primeiras de «Por dentro» são sempre a dos sofás
+  e a da bancada, que as outras mudam de ordem e que a dos sofás já não está na fila do fecho; a bateria falha se a pergunta
+  dos animais voltar à antiga, se a resposta deixar de ser a opção C, se a pergunta inglesa mudar ou se a fotografia grande de
+  «Sem pressa» deixar de ser a mesa ao pôr do sol.
+- **Para ele ver por olho:** a fotografia grande de «Por dentro» (o salão visto pelas portas abertas) e a dos sofás, que fica
+  logo por baixo, mostram a mesma sala, uma de fora e outra de dentro.
+- **Capturas:** `docs/versoes/v11/` (a página portuguesa) e `docs/versoes/v11/en/` (a inglesa).
+- **Ordem da página:** a mesma da V10.
+
+| Parte | O que mudou face à V10 | O que o Diogo achou |
+|---|---|---|
+| 1 Capa | Igual | por dizer |
+| 2 A casa | Igual | por dizer |
+| 3 Os espaços | «Sem pressa»: a fotografia grande é a mesa posta ao pôr do sol; a faixa tem dez e abre com os dois copos à sombra. «Por dentro»: a dos sofás e a da bancada da cozinha sempre nas duas primeiras, as outras onze ao acaso | por dizer |
+| 4 Fecho e régua | Sem a fotografia dos sofás (passou para «Por dentro»): 35 fotografias | por dizer |
+| 5 Montemor, N2 e onde estamos | Igual | por dizer |
+| 6 A galeria | Igual | por dizer |
+| 7 Antes de chegar | A pergunta dos animais passa a «Podemos levar os nossos animais?» | por dizer |
+| 8 Quem já ficou | Igual | por dizer |
+| 9 Contactos e rodapé | Igual (no ensaio, «Ensaio · versão 11 · 6/12/2026») | por dizer |
+| 10 Menu completo | Igual | por dizer |
+| 11 Painel das datas | Igual | por dizer |
+| 12 Barra de baixo | Igual | por dizer |
+| A página em inglês | As mesmas fotografias nos mesmos sítios; os textos não mudam | por dizer |
+
 ### V10 · 3/12/2026 · as oito notas do Diogo sobre a versão 9 e o site em inglês
 
 - **Publicada:** 3/12/2026, às 09h17 (hora de Lisboa), com o «Lança» do Diogo dessa manhã: deploy do site n.º 36 (o n.º 35 foi o
@@ -118,7 +167,8 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 - **Por dizer pelo Diogo:** o que achou no iPhone, parte a parte (o dedo nas faixas, a piscina à frente em «Por fora» e na fila do
   fecho, o álbum inteiro com a barra, a página inglesa) · o que muda no inglês (pelo PDF) · os originais das frases do Airbnb que chegaram traduzidas, se os
   tiver (na página inglesa, nove das dez frases vão marcadas «translated»; a do Vrbo de janeiro de 2024 vai com as palavras do
-  próprio hóspede, em inglês) · se prefere a pergunta que vinha com a resposta C («Podemos levar os nossos animais?»).
+  próprio hóspede, em inglês). (A pergunta que vinha com a resposta C, «Podemos levar os nossos animais?», ficou respondida a
+  6/12: passou a ser essa, na V11.)
 - **Capturas:** `docs/versoes/v10/` (a página portuguesa) e `docs/versoes/v10/en/` (a inglesa).
 - **Ordem da página:** a mesma da V9.
 
@@ -126,11 +176,11 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 |---|---|---|
 | 1 Capa | A ligação «EN» no canto de cima (leva à página inglesa) | por dizer |
 | 2 A casa | Igual | por dizer |
-| 3 Os espaços | «Por fora»: as sete da piscina sempre à frente, as outras seis ao acaso em cada visita. As três faixas levam-se com o dedo sem arrasto e seguem com o balanço | por dizer |
-| 4 Fecho e régua | As cinco da piscina abrem sempre a régua; as outras 31 continuam ao acaso. Leva-se com o dedo sem arrasto e segue com o balanço | por dizer |
+| 3 Os espaços | «Por fora»: as sete da piscina sempre à frente, as outras seis ao acaso em cada visita. As três faixas levam-se com o dedo sem arrasto e seguem com o balanço | 6/12: «A foto com os sofás e a outra têm de fazer parte das 2 primeiras que aparecem sempre no separador por dentro» · «A foto grande do sem pressa está muito parecida com a foto grande do por fora» (feito na V11) |
+| 4 Fecho e régua | As cinco da piscina abrem sempre a régua; as outras 31 continuam ao acaso. Leva-se com o dedo sem arrasto e segue com o balanço | 6/12: a dos sofás sai daqui («Retira de outras zonas se estiver em duplicado»; feito na V11) |
 | 5 Montemor, N2 e onde estamos | Ecopista com 13 (saiu a fotografia repetida da trincheira) | por dizer |
 | 6 A galeria | Em «Ver todas as fotografias»: a barra de baixo à vista e os álbuns a trocarem-se lá dentro | por dizer |
-| 7 Antes de chegar | «A que horas podemos chegar?»: «… podem ficar até às 18h e aproveitar o dia até ao fim.» Animais: a resposta C, escolhida por ele («Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.») | por dizer |
+| 7 Antes de chegar | «A que horas podemos chegar?»: «… podem ficar até às 18h e aproveitar o dia até ao fim.» Animais: a resposta C, escolhida por ele («Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.») | 6/12: «A pergunta sobre animais passa para podemos levar os nossos animais?» (feito na V11) |
 | 8 Quem já ficou | Igual | por dizer |
 | 9 Contactos e rodapé | O registo numa linha só dele; a ligação «English» (no ensaio, «Ensaio · versão 10 · 3/12/2026») | por dizer |
 | 10 Menu completo | A ligação «English» no fundo; abre por cima do álbum inteiro | por dizer |

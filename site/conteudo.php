@@ -113,16 +113,18 @@ return [
             'id' => 'sem-pressa', 'palavra' => 'Sem pressa',
             'frase' => 'A mesa pode esperar por todos',
             'texto' => 'Sombra para os dias quentes, uma mesa para as conversas longas e o campo sempre por perto',
-            // Separador 4, vazio: fica a que estava.
-            'banda' => ['src' => 'exterior/alpendre-pinheiro.jpg', 'alt' => 'O alpendre de madeira, com a mesa posta e o pinheiro ao fundo'],
-            // Separador 5: quatro dos anúncios e sete do telemóvel do Diogo. A sombra da árvore na parede, que estava também
-            // nesta pasta, fica só em «Por fora».
+            // Versão 11 (Diogo, 6/12/2026: «A foto grande do sem pressa está muito parecida com a foto grande do por fora. Que outras
+            // sugestões tens aqui?»; das quatro opções que viu lado a lado escolheu esta): a mesa posta ao pôr do sol, que era a
+            // primeira da faixa. A que aqui estava (exterior/alpendre-pinheiro.jpg: o alpendre com o mesmo pinheiro, o mesmo chapéu e as
+            // mesmas espreguiçadeiras da fotografia grande de «Por fora») fica só na galeria.
+            'banda' => ['src' => 'exterior/alpendre-por-do-sol.jpg', 'alt' => 'Mesa posta no alpendre, com o sol a pôr-se atrás do pinheiro'],
+            // Separador 5: três dos anúncios e sete do telemóvel do Diogo. A sombra da árvore na parede, que estava também
+            // nesta pasta, fica só em «Por fora». Desde a versão 11 a faixa abre com os dois copos à sombra do alpendre.
             'fotos' => [
-                ['src' => 'exterior/alpendre-por-do-sol.jpg', 'alt' => 'Mesa posta no alpendre, com o sol a pôr-se atrás do pinheiro', 'legenda' => 'O alpendre, ao fim da tarde'],
+                ['src' => 'exterior/alpendre.jpg', 'alt' => 'Duas cadeiras brancas e copos de vinho no alpendre', 'legenda' => 'Dois copos e a tarde inteira'],
                 ['src' => 'exterior/petiscos-alpendre.jpg', 'alt' => 'Petiscos e um copo de vinho no alpendre, com o pinheiro ao fundo', 'pos' => '50% 80%'],
                 ['src' => 'exterior/alpendre-mesa-jantar.jpg', 'alt' => 'A mesa de jantar no alpendre', 'legenda' => 'Lugar para todos à mesa'],
                 ['src' => 'exterior/cao-puff-pinheiro.jpg', 'alt' => 'Um cão a dormir num pufe, com o pinheiro ao fundo', 'pos' => '50% 78%'],
-                ['src' => 'exterior/alpendre.jpg', 'alt' => 'Duas cadeiras brancas e copos de vinho no alpendre', 'legenda' => 'Dois copos e a tarde inteira'],
                 ['src' => 'exterior/copos-piscina.jpg', 'alt' => 'Dois copos na mesa, junto à piscina, com o sol baixo', 'pos' => '50% 80%'],
                 ['src' => 'exterior/alpendre-dia.jpg', 'alt' => 'Almoço no alpendre, com o campo em frente', 'legenda' => 'Almoçar com o campo em frente'],
                 ['src' => 'exterior/rede-olival-sol.jpg', 'alt' => 'O olival e o pinheiro vistos da cama de rede', 'pos' => '50% 27%'],
@@ -140,7 +142,14 @@ return [
             // para a régua do fecho).
             'banda' => ['src' => 'interior/sala-portas.jpg', 'alt' => 'O salão visto pelas portas abertas: cozinha, mesa de refeições e zona de estar'],
             // Separador 7: doze, do salão aos quartos.
+            // Versão 11 (Diogo, 6/12/2026, com a versão 10 no iPhone: «A foto com os sofás e a outra têm de fazer parte das 2
+            // primeiras que aparecem sempre no separador por dentro. Terão de ser as primeiras. Retira de outras zonas se estiver em
+            // duplicado. Ou seja, o que fizemos com as da piscina fazemos com esta agora»): a sala com as poltronas e a mesa ao fundo
+            // (estava na faixa do fecho, de onde saiu) e a bancada da cozinha por baixo das vigas abrem sempre a faixa, por esta
+            // ordem; as outras onze vêm a seguir, numa ordem diferente em cada visita. 'frente' diz quantas são as da frente.
+            'frente' => 2,
             'fotos' => [
+                ['src' => 'interior/sala-mesa.jpg', 'alt' => 'A mesa de refeições na sala'],
                 ['src' => 'interior/salao-tecto-madeira.jpg', 'alt' => 'O salão com o teto de madeira à vista'],
                 ['src' => 'interior/cozinha.jpg', 'alt' => 'A cozinha com ilha e balcão de madeira', 'legenda' => 'A cozinha, pronta para mais do que oito'],
                 ['src' => 'interior/mesa-refeicoes.jpg', 'alt' => 'A mesa de refeições para oito'],
@@ -169,8 +178,8 @@ return [
     // iguais a duas que ele pôs em «Por fora»: a casa vista do campo ao fim da tarde e o pôr do sol na piscina. As do Instagram
     // ficam para o fim («olhamos para estas no fim»).
     // Versão 10 (Diogo, 3/12/2026): a piscina à frente também aqui («Sim também», à pergunta se a regra de «Por fora» valia para
-    // esta faixa): as cinco em que se vê a piscina abrem sempre a faixa, por esta ordem (do dia para a noite); as outras 31 vêm a
-    // seguir, numa ordem diferente em cada visita, como sempre. 'frente' diz quantas são as da frente.
+    // esta faixa): as cinco em que se vê a piscina abrem sempre a faixa, por esta ordem (do dia para a noite); as outras (30 desde a
+    // versão 11) vêm a seguir, numa ordem diferente em cada visita, como sempre. 'frente' diz quantas são as da frente.
     'regua' => [
         'titulo' => 'Há mais casa para descobrir',
         'ligacao' => ['Passear pelo Monte', '#galeria'],
@@ -213,7 +222,7 @@ return [
             ['src' => 'interior/lareira-acesa.jpg', 'alt' => 'A lareira acesa, no inverno', 'pos' => '50% 56%'],
             ['src' => 'quartos/quarto-casal-comoda.jpg', 'alt' => 'Quarto de casal, com cómoda e cadeira de baloiço'],
             ['src' => 'quinta/olival.jpg', 'alt' => 'O olival'],
-            ['src' => 'interior/sala-mesa.jpg', 'alt' => 'A mesa de refeições na sala'],
+            // (a mesa de refeições na sala, que aqui estava, abre desde a versão 11 a faixa de «Por dentro»: Diogo, 6/12/2026)
             ['src' => 'quinta/cao-campo.jpg', 'alt' => 'Um cão à solta no campo'],
             ['src' => 'exterior/casa-lua.jpg', 'alt' => 'A casa sob a lua'],
         ],
@@ -476,8 +485,9 @@ return [
         // até às 18h»): a frase da saída passou a dizer-se como no painel das datas.
         ['A que horas podemos chegar?', 'A entrada é a partir das 16h, sem receção e sem pressa: o Diogo envia antes as indicações para entrarem sozinhos. A saída é até às 11h. Se ninguém entrar nesse dia, podem ficar até às {saida_tardia} e aproveitar o dia até ao fim.'],
         ['Qual é a estadia mínima?', 'Duas noites, quase todo o ano. De 18 de julho a 31 de agosto, sete noites, de sábado a sábado.'],
-        // Diogo, 3/12/2026, depois de ver as versões anteriores desta resposta: «Opção c para os animais» (a de outubro).
-        ['Os animais também podem vir?', 'Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.'],
+        // Diogo, 3/12/2026, depois de ver as versões anteriores desta resposta: «Opção c para os animais» (a de outubro). A 6/12, a
+        // pergunta que vinha com essa opção: «A pergunta sobre animais passa para podemos levar os nossos animais?» (versão 11).
+        ['Podemos levar os nossos animais?', 'Os animais de companhia são bem-vindos. Falem com o Diogo antes da estadia para combinar os pormenores.'],
         ['Como podemos pedir as nossas datas?', 'Escolham as datas no calendário e falem connosco por WhatsApp ou email. O pedido só fica confirmado depois de falarem com o Diogo.'],
     ],
 
