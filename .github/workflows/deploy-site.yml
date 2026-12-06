@@ -387,6 +387,9 @@ jobs:
               grep -q 'NIF 516499769' /tmp/pagina.html && echo "NIF no rodapé OK" || echo "::warning::o rodapé não tem o NIF"
               grep -q 'id="pedido-privacidade"' /tmp/pagina.html && echo "linha da privacidade no pedido OK" || echo "::warning::falta a linha da privacidade no pedido de datas"
               MD=$(curl -s $K -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/api/medir.php"); [ "$MD" = "405" ] && echo "contador a postos (405 a um GET) OK" || echo "::warning::a porta do contador respondeu HTTP $MD a um GET (esperado 405)"
+              # Como o servidor vê quem visita: «direta» (o endereço de quem pede) ou «intermedia» (o pedido chega por uma máquina do alojamento e o
+              # endereço vem no fim do X-Forwarded-For). Só informa; o site trata os dois casos (inc/util.php → mcb_ip()).
+              RD=$(curl -s $K -D - -o /dev/null --max-time 20 "$SITE_URL/api/medir.php" | tr -d '\r' | grep -i '^x-mcb-rede:' | head -1); echo "como o servidor vê quem visita → ${RD:-(sem resposta)}"
               OC=$(curl -s $K --max-time 20 "$SITE_URL/api/ocupacao.php" | head -c 400)
               if grep -q '"app":false' <<<"$OC"; then echo "::notice::o calendário ainda NÃO vem da app (a porta #189 não respondeu): o site mostra o de exemplo no ensaio, ou «calendário indisponível»"; else echo "o calendário vem da app OK"; fi
               grep -q '"fonte":"app"' <<<"$(curl -s $K --max-time 20 "$SITE_URL/api/tarifa.php?entrada=2027-05-14&saida=2027-05-17&pax=6")" && echo "a conta vem da app OK" || echo "::notice::a conta ainda é a do site (a porta #190 da app não respondeu)"

@@ -76,7 +76,8 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
      de IA, Linktree, direto, campanhas marcadas no endereço), o país (pelo fuso horário do browser, não pelo IP), o aparelho,
      por onde passam na página, até onde descem, quanto tempo ficam, e o caminho até ao pedido (abrir as datas → ver um valor →
      pedir; toques no WhatsApp, no email e no telefone; que meses procuram). O IP e a identificação do browser não ficam escritos;
-     o número de visitante só vale um dia. Os robôs (Google, Bing, ChatGPT, Claude, Perplexity, pré-visualizações do WhatsApp…)
+     o número de visitante só vale um dia (e é feito com o endereço certo mesmo quando o pedido chega por uma máquina
+     intermédia do alojamento: `inc/util.php` → `mcb_ip()`). Os robôs (Google, Bing, ChatGPT, Claude, Perplexity, pré-visualizações do WhatsApp…)
      contam-se à parte, pelo nome. De hora a hora os totais (só números) seguem para a app, onde o Diogo os vê em … → KPI → Site.
      Quem pede ao browser para não ser seguido não é contado. **Para um aparelho deixar de contar (os do Diogo): abrir uma vez o
      site com `?medir=nao` no fim do endereço.** Desenho e razões em `docs/integracao-app/2026-12-06_contador_do_site.md`.
@@ -89,7 +90,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
   `docs/conteudos/2026-12-07_ingles_linhas_novas_v12.md`, fora do Word que o Diogo tem para rever (os números das linhas desse Word
   não mudam).
 - **Testes novos:** o `.htaccess` provado num Apache a sério (`provar-htaccess.sh`, 36 verificações) · o contador com visitas
-  inventadas e os totais conferidos um a um (`provar-medida.php`, 120 verificações) · a versão 12 na página a correr, em cada
+  inventadas e os totais conferidos um a um (`provar-medida.php`, 130 verificações, incluindo o endereço de quem visita quando o pedido chega por uma máquina intermédia do alojamento) · a versão 12 na página a correr, em cada
   motor (`medida.cjs`: nada pedido a outros sítios, as letras chegam, NIF e linhas da privacidade nas duas línguas, sem cookies
   nem nada guardado, o que o contador regista bate com o que se fez e não tem nada que identifique, os robôs à parte, os totais a
   saírem para a app) · um pedido que a app não consegue receber fica anotado no site.

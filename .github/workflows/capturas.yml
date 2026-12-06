@@ -3,6 +3,15 @@
 # e as capturas a 390 e 1280 px. Sem deploy, sem publicação, sem segredos. O workflow de deploy do
 # site é o deploy-site.yml (7/11/2026), manual e só com o «Lança» do Diogo. Desde 7/11 há um segundo job, «site», que testa
 # a pasta site/ (o site em PHP): sintaxe, arranque com uma app de ensaio pelo contrato das portas, capturas 390/1280 com e sem app.
+#
+# 7/12/2026 · preparação para o repositório voltar a privado (resposta n.º 5 do Diogo de 6/12: «Ok»). Num repositório privado os
+# minutos do GitHub Actions e o espaço dos artefactos têm limite. Duas poupanças, sem tirar nenhum teste:
+#   1. cada trabalho calcula uma «impressão» do que testa (as pastas e os ficheiros de que os testes dependem). Se essa mesma
+#      impressão já passou nos testes numa corrida anterior, os passos pesados não se repetem (um commit só de memória ou de registo
+#      fica verde num minuto em vez de quinze). A marca só se guarda DEPOIS de os testes passarem, por isso «verde sem repetir»
+#      quer sempre dizer «este conteúdo exato já foi testado e passou». O travão do deploy-site.yml continua a ver uma corrida verde
+#      do commit exato.
+#   2. as capturas dos testes só se guardam quando alguma coisa falha (é quando servem), por cinco dias.
 name: Capturas
 
 on:
@@ -40,19 +49,38 @@ jobs:
             echo "design=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Este conteúdo já passou nos testes? (a demo e as páginas do design)
+        id: impressao
+        run: |
+          H=$(for c in demo/site demo/base demo/r3 design/site demo/ferramentas/demo.py demo/ferramentas/captura.cjs demo/versao.json .github/workflows/capturas.yml; do git rev-parse -q --verify "HEAD:$c" || echo "sem-$c"; done | sha256sum | cut -c1-40)
+          echo "chave=demo-verde-$H" >> "$GITHUB_OUTPUT"; echo "impressão do que este trabalho testa: $H"
+      - uses: actions/cache/restore@v4
+        id: verde
+        with:
+          path: .verde-demo
+          key: ${{ steps.impressao.outputs.chave }}
+          lookup-only: true
+      - name: Já testado
+        if: steps.verde.outputs.cache-hit == 'true'
+        run: echo "::notice::a demo e as páginas do design não mudaram desde uma corrida que passou nos testes; os testes não se repetem."
+
       - uses: actions/setup-python@v5
+        if: steps.verde.outputs.cache-hit != 'true'
         with:
           python-version: "3.12"
 
       - uses: actions/setup-node@v4
+        if: steps.verde.outputs.cache-hit != 'true'
         with:
           node-version: "22"
 
       - name: Testes da demo
+        if: steps.verde.outputs.cache-hit != 'true'
         run: python3 demo/ferramentas/demo.py testar
 
       - name: Contrato do design (páginas do ChatGPT em design/site)
         id: contrato
+        if: steps.verde.outputs.cache-hit != 'true'
         run: |
           if ls design/site/*.html > /dev/null 2>&1; then
             python3 demo/ferramentas/demo.py testar --design 2>&1 | tee contrato.log
@@ -63,22 +91,25 @@ jobs:
 
       - name: Instalar Playwright e Chromium
         id: playwright
+        if: steps.verde.outputs.cache-hit != 'true'
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
 
       - name: Servir a demo construída
+        if: steps.verde.outputs.cache-hit != 'true'
         run: |
           python3 demo/ferramentas/demo.py servir 8787 > servir.log 2>&1 &
           for i in $(seq 1 20); do curl -sf http://127.0.0.1:8787/ > /dev/null && break; sleep 0.5; done
           curl -sI http://127.0.0.1:8787/ | head -1
 
       - name: Capturas 390 e 1280 px
+        if: steps.verde.outputs.cache-hit != 'true'
         run: node demo/ferramentas/captura.cjs --base http://127.0.0.1:8787 --saida demo/_saida/capturas
 
       - name: Ensaio das páginas do design (montar sem tocar na demo, servir, capturar)
         id: ensaio
-        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verde.outputs.cache-hit != 'true' && steps.playwright.outcome == 'success' }}
         run: |
           if ls design/site/*.html > /dev/null 2>&1; then
             python3 demo/ferramentas/demo.py montar --para demo/_saida/ensaio | tee montar.log
@@ -90,21 +121,37 @@ jobs:
             echo "design/site sem páginas: sem ensaio"
           fi
 
+      # As capturas guardam-se quando alguma coisa falha (é quando servem) ou quando há uma entrega nova em design/site (S36: o issue
+      # aponta para elas). Cinco dias; se o espaço dos artefactos estiver cheio, o trabalho não fica vermelho por isso.
       - name: Guardar capturas
-        if: always()
+        if: ${{ !cancelled() && steps.verde.outputs.cache-hit != 'true' && (failure() || steps.mudou.outputs.design == 'true') }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: capturas-demo-${{ github.sha }}
           path: demo/_saida/capturas
           if-no-files-found: ignore
+          retention-days: 5
 
       - name: Guardar capturas do ensaio do design
-        if: always()
+        if: ${{ !cancelled() && steps.verde.outputs.cache-hit != 'true' && (failure() || steps.mudou.outputs.design == 'true') }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ensaio-design-${{ github.sha }}
           path: demo/_saida/capturas-ensaio
           if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Marcar este conteúdo como testado
+        if: ${{ success() && steps.verde.outputs.cache-hit != 'true' }}
+        run: mkdir -p .verde-demo && printf '%s %s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" > .verde-demo/passou
+      - uses: actions/cache/save@v4
+        if: ${{ success() && steps.verde.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .verde-demo
+          key: ${{ steps.impressao.outputs.chave }}
 
       - name: Issue com o resultado da entrega do design (S36)
         if: ${{ always() && github.event_name == 'push' && steps.mudou.outputs.design == 'true' }}
@@ -147,12 +194,39 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      # O que a bateria testa: a pasta site/, as ferramentas dos testes, a galeria de onde vêm as fotografias (a bateria confere que
+      # site/fotos é igual a ela) e este ficheiro. O registo de versões (que a bateria também lê) confere-se sempre, no passo
+      # seguinte: é ele que muda nos commits de registo, e não pede browsers.
+      - name: Este conteúdo já passou nos testes? (site/ e as ferramentas dos testes)
+        id: impressao
+        run: |
+          H=$(for c in site demo/ferramentas/site demo/ferramentas/fotos design/fotos/galeria .github/workflows/capturas.yml; do git rev-parse -q --verify "HEAD:$c" || echo "sem-$c"; done | sha256sum | cut -c1-40)
+          echo "chave=site-verde-$H" >> "$GITHUB_OUTPUT"; echo "impressão do que este trabalho testa: $H"
+      - name: A versão tem número, ficha no registo e entrada em versoes.json
+        run: |
+          N=$(php -r '$v=json_decode((string)file_get_contents("site/versao.json"),true); echo is_array($v)&&isset($v["versao"])&&is_int($v["versao"])?$v["versao"]:"";')
+          [ -n "$N" ] || { echo "::error::site/versao.json não tem o número da versão"; exit 1; }
+          grep -q "^### V$N · " docs/versoes/REGISTO.md || { echo "::error::falta a ficha «### V$N · …» em docs/versoes/REGISTO.md"; exit 1; }
+          php -r '$v=json_decode((string)file_get_contents("docs/versoes/versoes.json"),true); exit(is_array($v)&&isset($v[$argv[1]])?0:1);' "$N" || { echo "::error::a versão $N não está em docs/versoes/versoes.json"; exit 1; }
+          echo "versão $N com ficha e registo OK"
+      - uses: actions/cache/restore@v4
+        id: verde
+        with:
+          path: .verde-site
+          key: ${{ steps.impressao.outputs.chave }}
+          lookup-only: true
+      - name: Já testado
+        if: steps.verde.outputs.cache-hit == 'true'
+        run: echo "::notice::a pasta site/ e as ferramentas dos testes não mudaram desde uma corrida que passou em Chromium e em WebKit; a bateria não se repete."
       - uses: actions/setup-node@v4
+        if: steps.verde.outputs.cache-hit != 'true'
         with:
           node-version: "22"
       - name: Versões
+        if: steps.verde.outputs.cache-hit != 'true'
         run: php --version | head -1 && node --version
       - name: Instalar Playwright, Chromium e WebKit
+        if: steps.verde.outputs.cache-hit != 'true'
         # WebKit (16/11/2026): é o motor do Safari e de todos os browsers do iPhone. A versão 2 passou em Chromium e falhou no iPhone.
         # Se a instalação passar dos 6 minutos (espelho do Ubuntu lento), pára, troca para o espelho principal do Ubuntu e repete,
         # outra vez com limite. 3/12/2026: a segunda tentativa não tinha limite e ficou 20 minutos pendurada numa ligação parada
@@ -177,13 +251,26 @@ jobs:
             timeout 540 npx playwright install --with-deps chromium webkit
           fi
       - name: Testar o site (sintaxe · portas · capturas 390/1280 com e sem app · geometria e página em inglês em Chromium e WebKit)
+        if: steps.verde.outputs.cache-hit != 'true'
         env:
           MOTORES: chromium webkit
         run: bash demo/ferramentas/site/testar-site.sh demo/_saida/capturas-site
-      - name: Guardar capturas do site
-        if: always()
+      # As capturas da bateria só se guardam quando ela falha (é quando servem para ver o que correu mal), por cinco dias.
+      - name: Guardar capturas do site (só quando a bateria falha)
+        if: ${{ failure() && steps.verde.outputs.cache-hit != 'true' }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: capturas-site-${{ github.sha }}
           path: demo/_saida/capturas-site
           if-no-files-found: ignore
+          retention-days: 5
+      - name: Marcar este conteúdo como testado
+        if: ${{ success() && steps.verde.outputs.cache-hit != 'true' }}
+        run: mkdir -p .verde-site && printf '%s %s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" > .verde-site/passou
+      - uses: actions/cache/save@v4
+        if: ${{ success() && steps.verde.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .verde-site
+          key: ${{ steps.impressao.outputs.chave }}

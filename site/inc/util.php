@@ -364,6 +364,27 @@ function icone(string $nome, string $class = 'ico'): string
     return '<svg class="' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$nome] ?? '') . '</svg>';
 }
 
+/**
+ * O endereço de quem visita (versão 12). Serve para o número de visitante do dia do contador (que não guarda o endereço) e para os
+ * limites da porta dos pedidos da app. Normalmente é o REMOTE_ADDR. Se o pedido chegou por uma máquina intermédia do próprio
+ * alojamento (o REMOTE_ADDR é um endereço privado ou reservado), vale o endereço que essa máquina acrescentou ao fim do
+ * X-Forwarded-For (o que um visitante escrever nesse cabeçalho fica sempre antes, e não conta), ou o X-Real-IP.
+ * Devolve [endereço, 'direta' | 'intermedia' | 'sem-ip'].
+ */
+function mcb_ip(array $srv): array
+{
+    $ra = trim((string)($srv['REMOTE_ADDR'] ?? ''));
+    $valido = static fn(string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP) !== false;
+    $publico = static fn(string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+    if ($ra !== '' && $publico($ra)) return [$ra, 'direta'];
+    $lista = array_reverse(array_values(array_filter(array_map('trim', explode(',', substr((string)($srv['HTTP_X_FORWARDED_FOR'] ?? ''), 0, 400))), $valido)));
+    foreach ($lista as $ip) if ($publico($ip)) return [$ip, 'intermedia'];        // do fim para o princípio: o primeiro endereço público
+    $xr = trim((string)($srv['HTTP_X_REAL_IP'] ?? ''));
+    if ($xr !== '' && $publico($xr)) return [$xr, 'intermedia'];
+    if ($ra !== '' && $valido($ra)) return [$ra, 'direta'];                       // sem nada melhor: o próprio (rede local, testes)
+    return ['', 'sem-ip'];
+}
+
 /** Resposta JSON das APIs. */
 function json_saida(array $dados, int $codigo = 200, int $cache = 0): never
 {

@@ -78,7 +78,9 @@ Diogo, como tudo o que é legal.
 
 - `demo/ferramentas/site/provar-medida.php`: visitas inventadas (três pessoas, quatro visitas, cinco páginas, robôs, um pedido) e
   os totais conferidos um a um; o que fica escrito não tem IP, identificação do browser, fuso nem endereços; o sal muda de um dia
-  para o outro. **120 verificações.**
+  para o outro. O endereço de quem visita também se prova: pedido direto, por uma máquina intermédia do alojamento (vale o que ela acrescenta no
+  fim do `X-Forwarded-For`; o que o visitante lá escrever não conta), e dois telemóveis iguais atrás dela são dois visitantes.
+  **130 verificações.**
 - `demo/ferramentas/site/medida.cjs` (Chromium e WebKit): uma visita vinda do Google, do princípio ao pedido, fica contada como
   deve; uma campanha do Instagram na página inglesa também; quem pede para não ser seguido não é contado; `?medir=nao` e
   `?medir=sim`; um robô conta-se à parte; os totais chegam à app de ensaio só como contagens.

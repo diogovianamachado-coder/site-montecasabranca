@@ -273,7 +273,7 @@ final class Medida
             $ev = [];
             foreach ((array)($in['e'] ?? []) as $k => $q) if (is_string($k) && in_array($k, self::ACOES, true)) $ev[$k] = max(0, min(99, (int)$q));
             $linha = [
-                'k' => 'v', 't' => $t, 'v' => $v, 'u' => self::visitante((string)($srv['REMOTE_ADDR'] ?? ''), $ua, $dia),
+                'k' => 'v', 't' => $t, 'v' => $v, 'u' => self::visitante(mcb_ip($srv)[0], $ua, $dia),
                 'l' => (($in['l'] ?? 'pt') === 'en') ? 'en' : 'pt',
                 'c' => $canal, 'o' => $nome, 'p' => $pais, 'a' => $ap, 's' => $so, 'b' => $br, 'n' => $n,
                 'd' => max(0, min(14400, (int)($in['d'] ?? 0))), 'r' => max(0, min(100, (int)($in['r'] ?? 0))),

@@ -155,6 +155,25 @@ certo(count($sais) === 1 && basename($sais[0]) === 'sal-2027-03-11.txt', 'o sal 
 certo(is_file(dirname(Medida::pasta()) . '/.htaccess'), 'a pasta da cache tem o .htaccess que a fecha');
 certo(Medida::sitio() === 'novo', 'o sítio é «novo» quando o endereço é o do ensaio', Medida::sitio());
 
+// ---- 5b. o endereço de quem visita: o do pedido; por uma máquina intermédia do alojamento, o que ela acrescentou no fim
+$ip = static fn(array $s): array => mcb_ip($s);
+certo($ip(['REMOTE_ADDR' => '85.240.1.2']) === ['85.240.1.2', 'direta'], 'pedido direto: vale o endereço de quem pede', $ip(['REMOTE_ADDR' => '85.240.1.2']));
+certo($ip(['REMOTE_ADDR' => '85.240.1.2', 'HTTP_X_FORWARDED_FOR' => '9.9.9.9']) === ['85.240.1.2', 'direta'], 'pedido direto: um X-Forwarded-For escrito pelo visitante não conta');
+certo($ip(['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => '85.240.1.2']) === ['85.240.1.2', 'intermedia'], 'por uma máquina do alojamento: vale o endereço que ela acrescentou');
+certo($ip(['REMOTE_ADDR' => '127.0.0.1', 'HTTP_X_FORWARDED_FOR' => '9.9.9.9, 85.240.1.2']) === ['85.240.1.2', 'intermedia'], 'vale o último da lista (o que o visitante escreveu fica antes e não conta)');
+certo($ip(['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => '85.240.1.2, 10.0.0.9']) === ['85.240.1.2', 'intermedia'], 'duas máquinas do alojamento em fila: o último endereço público');
+certo($ip(['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => 'lixo, <script>', 'HTTP_X_REAL_IP' => '2001:8a0:1::7']) === ['2001:8a0:1::7', 'intermedia'], 'sem lista válida: o X-Real-IP (também em IPv6)');
+certo($ip(['REMOTE_ADDR' => '::1']) === ['::1', 'direta'], 'rede local sem mais nada: o próprio endereço');
+certo($ip([]) === ['', 'sem-ip'], 'sem endereço nenhum');
+// dois telemóveis iguais, atrás da mesma máquina do alojamento, são dois visitantes (e o mesmo telemóvel é sempre o mesmo)
+$dia5b = '2027-03-12'; $t5b = strtotime('2027-03-12 10:00:00 Europe/Lisbon');
+Medida::registar(['v' => 'aaaaaaaaaaaaaaa1', 'l' => 'pt', 'd' => 3], ['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => '85.240.1.2', 'HTTP_USER_AGENT' => $IPHONE], $t5b);
+Medida::registar(['v' => 'aaaaaaaaaaaaaaa2', 'l' => 'pt', 'd' => 3], ['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => '85.240.7.7', 'HTTP_USER_AGENT' => $IPHONE], $t5b + 60);
+Medida::registar(['v' => 'aaaaaaaaaaaaaaa3', 'l' => 'pt', 'd' => 3], ['REMOTE_ADDR' => '10.0.0.5', 'HTTP_X_FORWARDED_FOR' => '85.240.1.2', 'HTTP_USER_AGENT' => $IPHONE], $t5b + 120);
+$T5b = Medida::agregar($dia5b);
+certo(($T5b['visitantes'] ?? 0) === 2 && ($T5b['visitas'] ?? 0) === 2 && ($T5b['paginas'] ?? 0) === 3, 'atrás de uma máquina intermédia: dois telemóveis iguais são dois visitantes; o mesmo, um só', ['visitantes' => $T5b['visitantes'] ?? null, 'visitas' => $T5b['visitas'] ?? null, 'paginas' => $T5b['paginas'] ?? null]);
+certo(!str_contains((string)file_get_contents(Medida::pasta() . "/$dia5b.jsonl"), '85.240.'), 'o endereço que veio no X-Forwarded-For também não fica escrito');
+
 // ---- 6. a entrega à app
 $r = Medida::entregar(true);
 if ($app === 'http://127.0.0.1:9') {

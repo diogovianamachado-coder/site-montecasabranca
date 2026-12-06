@@ -165,6 +165,10 @@ for f in playfair-display-latin-400-normal playfair-display-latin-400-italic sou
 done
 [ "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/api/medir.php)" = "405" ] || { echo "FALHOU: a porta do contador aceita outra coisa além de POST"; exit 1; }
 [ "$(curl -sS -o /dev/null -w '%{http_code}' -X POST -d 'isto não é um resumo' http://127.0.0.1:8791/api/medir.php)" = "204" ] || { echo "FALHOU: a porta do contador não responde 204 a um POST"; exit 1; }
+# Como o servidor vê quem visita: pedido direto, ou por uma máquina intermédia do alojamento (vale o fim do X-Forwarded-For). Aqui o
+# pedido vem da própria máquina (endereço local): sem mais nada é «direta»; com o cabeçalho de uma máquina intermédia é «intermedia».
+curl -sS -D - -o /dev/null http://127.0.0.1:8791/api/medir.php | tr -d '\r' | grep -qi '^X-Mcb-Rede: direta$' || { echo "FALHOU: a porta do contador não diz como vê quem visita (X-Mcb-Rede: direta)"; exit 1; }
+curl -sS -D - -o /dev/null -H 'X-Forwarded-For: 85.240.1.2' http://127.0.0.1:8791/api/medir.php | tr -d '\r' | grep -qi '^X-Mcb-Rede: intermedia$' || { echo "FALHOU: atrás de uma máquina intermédia a porta do contador devia dizer «intermedia»"; exit 1; }
 php demo/ferramentas/site/provar-medida.php http://127.0.0.1:8799 || exit 1
 for QUEM in chave avaria; do
   R=$(curl -sS -X POST -H 'Content-Type: application/json' -d "{\"nome\":\"Ensaio\",\"email\":\"$QUEM@exemplo.pt\",\"entrada\":\"2027-05-14\",\"saida\":\"2027-05-17\",\"pax\":6,\"preco_mostrado\":1170,\"lingua\":\"pt\"}" http://127.0.0.1:8791/api/prereserva.php)

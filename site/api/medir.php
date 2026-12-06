@@ -6,7 +6,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../inc/util.php';
 require_once __DIR__ . '/../inc/medida.php';
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') { http_response_code(405); header('Allow: POST'); exit; }
+// Um GET não conta nada (405). Diz só, num cabeçalho, como o servidor está a ver quem visita: «direta» (o endereço de quem pede) ou
+// «intermedia» (o pedido chegou por uma máquina do alojamento e o endereço veio no X-Forwarded-For). Nunca o endereço em si.
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') { http_response_code(405); header('Allow: POST'); header('X-Mcb-Rede: ' . mcb_ip($_SERVER)[1]); exit; }
 
 $bruto = (string)file_get_contents('php://input', false, null, 0, 4096);
 

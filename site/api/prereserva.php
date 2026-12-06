@@ -61,7 +61,7 @@ $pedido = [
     'mensagem' => $mensagem ?: null, 'preco_mostrado' => isset($in['preco_mostrado']) ? round((float)$in['preco_mostrado'], 2) : null,
     'lingua' => $lingua,
     'origem' => preg_replace('/[^a-z_-]/', '', (string)($in['origem'] ?? 'site')) ?: 'site',
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'segundos_a_preencher' => $segundos, 'armadilha' => '',
+    'ip' => mcb_ip($_SERVER)[0], 'segundos_a_preencher' => $segundos, 'armadilha' => '',
 ];
 if (!empty($in['confirmo_preco'])) $pedido['confirmo_preco'] = true;
 
