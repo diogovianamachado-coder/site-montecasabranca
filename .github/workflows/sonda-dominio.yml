@@ -65,3 +65,33 @@ jobs:
             V=$(curl -s -o /dev/null --max-time 20 -w '%{ssl_verify_result}' "https://$n/"); rc=$?
             if [ "$rc" = "0" ] && [ "$V" = "0" ]; then echo "  o certificado serve para este nome: sim"; else echo "  o certificado serve para este nome: NÃO (curl $rc, verificação $V)"; fi
           done
+
+      # A 6/12/2026 a primeira sonda mostrou que montecasabranca.pt aponta para uma máquina diferente da da app e do ensaio.
+      # Aqui pergunta-se à máquina da app e do ensaio o que responderia se o endereço a sério apontasse para ela (sem mexer no DNS:
+      # é só dizer ao pedido para onde ir), e lê-se quanto tempo os outros servidores guardam a resposta do DNS.
+      - name: E se o endereço a sério apontasse para a máquina da app e do ensaio?
+        run: |
+          set +e
+          IP=$(dig +short A novo.montecasabranca.pt | head -1); HOJE=$(dig +short A montecasabranca.pt | head -1)
+          echo "máquina do ensaio e da app: $IP · o endereço a sério aponta hoje para: $HOJE"
+          for n in montecasabranca.pt www.montecasabranca.pt; do
+            for esq in http https; do
+              if [ "$esq" = "https" ]; then porta=443; else porta=80; fi
+              echo "== $esq://$n/ pedido à máquina $IP"
+              curl -sk -o /tmp/corpo -D /tmp/cab --max-time 25 --resolve "$n:$porta:$IP" "$esq://$n/"; rc=$?
+              if [ "$rc" != "0" ]; then echo "  sem resposta (curl $rc)"; continue; fi
+              head -1 /tmp/cab | tr -d '\r' | sed 's/^/  /'
+              grep -i -E '^(location|server|content-type|x-robots-tag):' /tmp/cab | tr -d '\r' | sed 's/^/  /'
+              echo "  corpo: $(wc -c < /tmp/corpo) bytes"
+              grep -a -i -o -E "<title>[^<]*</title>|linktr\.ee[^\"' <]*" /tmp/corpo | sort -u | head -4 | cut -c1-160 | sed 's/^/  no corpo: /'
+            done
+            echo "== certificado que essa máquina mostra para $n"
+            echo | timeout 20 openssl s_client -connect "$IP:443" -servername "$n" 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName 2>/dev/null | grep -v '^$' | sed 's/^/  /'
+          done
+          echo "== nomes das máquinas"
+          for ip in $IP $HOJE; do echo "  $ip → $(dig +short -x "$ip" | tr '\n' ' ')"; done
+          echo "== o que dizem os servidores de nomes do domínio (com o tempo que a resposta pode ficar guardada, em segundos)"
+          NS=$(dig +short NS montecasabranca.pt | head -1)
+          for q in "A montecasabranca.pt" "CNAME www.montecasabranca.pt" "A novo.montecasabranca.pt" "A app.montecasabranca.pt" "SOA montecasabranca.pt"; do
+            dig +noall +answer $q "@$NS" | sed 's/^/  /'
+          done
