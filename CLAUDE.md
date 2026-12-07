@@ -2527,3 +2527,11 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   Linktree) e «Web Hosting Advanced» (o da app, do ensaio e da pasta do site). O painel é do mesmo fabricante do da
   Register.it (a Amen é do mesmo grupo): se a «Configuração DNS» abrir com duas partes, a que interessa é a dos registos (A,
   CNAME, MX, TXT), não a dos servidores de nomes. Nada de identificadores da conta no repositório, que é público.
+  **7/12 (23h20–23h30) · O ENDEREÇO A SÉRIO JÁ ABRE O SITE.** O Diogo chegou à tabela certa (`controlpanel.amen.pt` → «DOMÍNIO e
+  DNS» → «Configuração DNS» → «Editar zona DNS», que abre «Registros DNS» em `wlcp.amen.pt`; «Modificar servidores DNS» não se
+  toca) e mudou a linha A de `montecasabranca.pt` de `81.88.53.38` para `213.158.93.89` (TTL 900; «Salve»). «Sonda do endereço»,
+  corrida n.º 4 (run 47943791986), minutos depois: `montecasabranca.pt` e `www.` → `213.158.93.89`; `http://` e `www.` vão dar a
+  `https://montecasabranca.pt/` (HTTP 200); `/en/`, `robots.txt` e `sitemap.xml` respondem 200. **Falta o certificado:** a máquina
+  ainda mostra o dela (`tb-be04-…teamblue-ops.net`), logo os browsers avisam. Pedido ao Diogo: Local → «Domínios e SSL» → «+»
+  azul (Let's Encrypt) e depois o interruptor «HTTPS». Depois do «feito»: «Verificar o site (só lê)» destino raiz sem `maquina`,
+  REGISTO («O que está em cada sítio») e `versoes.json`, `?medir=nao` nos aparelhos dele, e as pesquisas (Search Console, Bing).
