@@ -2482,3 +2482,28 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   `site/llms.txt` e em `conteudo.en.php` → `'schema'` para as linhas 317 a 339, onde a bateria exige que «8 to 10» venha sempre
   com «beds for 8»); mostrar-lhe antes de publicar; é uma versão nova (a 15), primeiro no ensaio e depois no endereço a sério.
   **Por dizer pelo Diogo:** o Word corrigido, quando quiser · «feito» ao registo do endereço na Amen · o resto de antes.
+  **7/12 (22h50–23h15) · «Agora faz um pdf em português com o site com fitos para servir de guia»** («fitos» = «fotos»). Lido
+  assim: um guia para quem revê a tradução ver cada texto no seu sítio e cada fotografia ao lado da sua descrição. **Feito e
+  enviado na conversa: `docs/conteudos/2026-12-07_guia_do_site_em_portugues.pdf`** (29 páginas, 6,3 MB). O que tem: folha de
+  rosto com o modo de usar e a tabela «onde está cada linha» · **o site em português, parte a parte** (capa, cartaz, os três
+  capítulos, fecho, Montemor e a ecopista, Nacional 2, onde estamos, «Antes de chegar» com as sete respostas abertas, quem já
+  ficou, galeria, contactos), no computador, a 1000 px, **com o número de cada linha do documento do inglês numa marca laranja
+  ao lado do texto** · no telemóvel, a barra de baixo, o menu, o botão «Voltar onde estava» e o painel das datas, como abre e
+  com os dias escolhidos e a conta feita (aí as marcas vão dentro da linha, antes do texto, porque não há margem) · uma
+  fotografia aberta em grande, que é onde se lê a descrição · **as 156 fotografias do site, uma a uma, com o número da linha
+  que as descreve e a descrição em português** (20 por folha) · a última folha, «As linhas que não têm imagem», por grupos e
+  com o porquê (o título e a descrição do Google, as outras nove frases, os avisos do painel, o que o site escreve sozinho, os
+  rótulos, o Livro de Reclamações desligado, o que só as máquinas leem, o `llms.txt`). **106 linhas marcadas nas imagens, 156
+  nas fotografias, 78 sem imagem** (339 − 261).
+  **Ferramentas** (`demo/ferramentas/site/guia/`): `guia.sh [linhas.json] [saída.pdf]` monta uma cópia do site como no ensaio
+  (sem as portas da app: calendário e tempo de exemplo, conta do site; porta 8796) e corre `guia.cjs` (fotografa e marca: procura
+  cada texto do documento dentro da sua parte da página, comparando sem espaços nem maiúsculas; um texto leva uma marca só;
+  das frases de quem já ficou só se procura a frase; pistas pelo rótulo «onde» para as linhas que não estão escritas tal e
+  qual na página), `guia.py` (corta as capturas altas numa linha lisa, faz as miniaturas, monta a folha) e `ingles_pdf.cjs`
+  (que passou a aceitar o texto do rodapé como terceiro argumento). **Os números saem da base das linhas: o guia refaz-se com
+  a mesma base do PDF e do Word que a pessoa tem na mão**, e sempre que mudarem textos, fotografias ou a base.
+  **Achados ao fazer:** as perguntas de «Antes de chegar» têm `name` no `<details>` (abrir uma fecha as outras): para as
+  fotografar todas abertas tira-se o `name` · no site montado sem app a nota do calendário é a de exemplo (linha 93); no site a
+  sério é a 92: está dito na última folha · «Capturas» n.º 115 (o commit das ferramentas do inglês, bateria inteira) ficou
+  verde em Chromium e em WebKit.
+  **Por dizer pelo Diogo:** o Word corrigido, quando quiser · «feito» ao registo do endereço na Amen · o resto de antes.

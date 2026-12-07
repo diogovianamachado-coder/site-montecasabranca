@@ -7,6 +7,8 @@
 //      node demo/ferramentas/site/ingles_word.cjs linhas.json docs/conteudos/AAAA-MM-DD_ingles_ao_lado_do_portugues.docx
 //      python3 demo/ferramentas/site/ingles_do_word.py <o Word devolvido> linhas.json     (diz o que mudou, linha a linha)
 // Os números das linhas são os mesmos no PDF, no Word e no --json: saem todos daqui.
+// O guia que acompanha estes documentos (o site em português, fotografado parte a parte, com o número de cada linha ao lado do
+// texto, e as fotografias do anexo uma a uma): bash demo/ferramentas/site/guia/guia.sh
 // Lê os textos como a página os lê (site/conteudo.php e site/conteudo.en.php, pelas funções de site/inc/util.php): se um texto
 // mudar num dos ficheiros, volta-se a correr e o documento fica certo. Cada linha tem um número, para se poder dizer «linha 23: …».
 // A negrito, na coluna inglesa, as expressões por que se procura em inglês (para os motores de busca e os assistentes).
