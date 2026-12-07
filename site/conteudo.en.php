@@ -150,7 +150,6 @@ return [
             'rodape_registo' => 'Registration no. {registo}',
             'nif' => 'Tax no. (NIF) {nif}',
             'livro_reclamacoes' => 'Complaints book (Livro de Reclamações)',
-            'sem_cookies' => 'This site uses no cookies. Visits are counted without identifying anyone.',
         ],
 
         // ---- 10. Painel «Check availability» ----

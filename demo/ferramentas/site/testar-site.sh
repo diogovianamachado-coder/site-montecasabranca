@@ -155,7 +155,15 @@ grep -q 'Ângulos Castiços, Unipessoal Lda · NIF 516499769 · ' <<<"$P" || { e
 grep -q 'Tax no. (NIF) 516499769' <<<"$E" || { echo "FALHOU: o rodapé inglês não tem o NIF"; exit 1; }
 grep -q 'id="pedido-privacidade">Os vossos contactos servem só para vos respondermos' <<<"$P" || { echo "FALHOU: falta a linha da privacidade no pedido de datas"; exit 1; }
 grep -q 'id="pedido-privacidade">We only use your contact details to reply to you' <<<"$E" || { echo "FALHOU: falta a linha da privacidade no pedido de datas da página inglesa"; exit 1; }
-grep -q 'Este site não usa cookies' <<<"$P" && grep -q 'This site uses no cookies' <<<"$E" || { echo "FALHOU: falta a linha «sem cookies» no rodapé (numa das línguas)"; exit 1; }
+# Versão 13 (Diogo, 7/12/2026: «O contador de visitas não é para ficar online. É um elemento técnico oculto que dará informações de
+# kpi à app»): a página não anuncia o contador em lado nenhum. A linha «Este site não usa cookies. As visitas contam-se sem
+# identificar ninguém.», que a versão 12 tinha no rodapé, não pode voltar; nem outra frase à vista que fale de visitas contadas.
+if grep -qi 'não usa cookies\|uses no cookies\|visitas contam-se\|visits are counted\|contador de visitas\|visitor counter' <<<"$P$E"; then echo "FALHOU: a página voltou a falar do contador de visitas (é uma peça técnica escondida; Diogo, 7/12/2026)"; exit 1; fi
+if grep -q 'sem_cookies' site/conteudo.php site/conteudo.en.php site/partes/contactos.php; then echo "FALHOU: a linha «sem cookies» voltou aos textos ou ao rodapé"; exit 1; fi
+# O título e a descrição da página portuguesa dizem os dois sítios por onde se procura (decisão das palavras da zona, 25/10/2026).
+grep -q '<title>Monte Casa Branca · [^<]*Montemor-o-Novo[^<]*Évora[^<]*</title>' <<<"$P" || { echo "FALHOU: o título da página portuguesa não diz Montemor-o-Novo e Évora"; exit 1; }
+grep -q '<meta name="description" content="[^"]*até 8 pessoas[^"]*animais bem-vindos[^"]*Montemor-o-Novo[^"]*25 minutos de Évora[^"]*1 h de Lisboa' <<<"$P" || { echo "FALHOU: a descrição da página portuguesa não diz as 8 pessoas, os animais, Montemor-o-Novo, Évora e Lisboa"; exit 1; }
+grep -q '25 minutos de Évora' site/llms.txt && grep -q 'Comporta a 50 minutos; Alqueva a 1 hora' site/llms.txt || { echo "FALHOU: o llms.txt em português não diz as distâncias (Évora, Comporta, Alqueva)"; exit 1; }
 if grep -qi 'livroreclamacoes\|Livro de Reclama' <<<"$P$E"; then echo "FALHOU: o Livro de Reclamações apareceu na página (o Diogo quer-o preparado, mas desligado)"; exit 1; fi
 php -r '$f = require "site/inc/factos.php"; $l = $f["livro_reclamacoes"] ?? null; exit(is_array($l) && $l["mostrar"] === false && str_starts_with((string)$l["url"], "https://www.livroreclamacoes.pt/") ? 0 : 1);' || { echo "FALHOU: o Livro de Reclamações não está preparado e desligado em inc/factos.php"; exit 1; }
 if grep -qi 'fonts.googleapis\|fonts.gstatic' <<<"$P$E" || grep -rqi 'fonts.googleapis\|fonts.gstatic' site --include='*.php' --include='*.css' --include='*.js'; then echo "FALHOU: o site voltou a pedir letras ao Google Fonts"; exit 1; fi

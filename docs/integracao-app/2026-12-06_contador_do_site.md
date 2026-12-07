@@ -63,16 +63,20 @@ Fica por fazer quando o endereço a sério estiver no ar; são dois minutos em c
 
 ## 5. Decisões minhas, para o Diogo confirmar ou mudar
 
-1. **A linha «Este site não usa cookies. As visitas contam-se sem identificar ninguém.»** no rodapé, em letra pequena. Não foi
-   pedida; é a forma honesta de dizer que há um contador.
+1. ~~A linha «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» no rodapé, em letra pequena.~~
+   **Decidido pelo Diogo a 7/12/2026: não fica.** «O contador de visitas não é para ficar online. É um elemento técnico oculto
+   que dará informações de kpi à app». Saiu na versão 13, nas duas línguas: a página não fala do contador em lado nenhum, e a
+   bateria de testes falha se voltar a falar. O contador em si não mudou. (Do lado legal: não usa cookies nem guarda nada no
+   aparelho de quem visita, por isso não pede aviso de cookies; se um dia o site tiver uma página de privacidade, a menção cabe
+   lá. Confirma-se com quem aconselha o Diogo, como tudo o que é legal.)
 2. **Respeitar quem pede para não ser seguido.** Perde-se uma pequena parte das visitas; em troca, ninguém pode dizer que o site
    conta quem pediu para não ser contado.
 3. **O país pelo fuso horário**, e não pelo IP: é menos fino (não distingue Portugal de quem está de férias cá com o telemóvel no
    fuso de casa… que são poucos), mas não obriga a tratar o IP de ninguém.
 4. **45 dias de ficheiros no site**, e para sempre só os totais na app.
 
-O texto das duas linhas de privacidade (a do pedido de datas e a do rodapé) é uma proposta: confirma-se com quem aconselha o
-Diogo, como tudo o que é legal.
+O texto da linha de privacidade do pedido de datas é uma proposta: confirma-se com quem aconselha o Diogo, como tudo o que é
+legal. (A do rodapé saiu na versão 13.)
 
 ## 6. Provas
 

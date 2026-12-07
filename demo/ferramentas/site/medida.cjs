@@ -3,7 +3,8 @@
 // colocar» e «Colocar um contador de leads do site. Quem vê, de onde, por onde, tempo de permanência e outras KPI que usualmente os
 // especialistas querem ver num site».
 //   1. a página não pede nada a outro sítio: as letras são do próprio site (assets/fontes/) e chegam;
-//   2. o rodapé tem o NIF e a linha «sem cookies»; o Livro de Reclamações não aparece (está preparado e desligado);
+//   2. o rodapé tem o NIF; a página não anuncia o contador (versão 13: é uma peça escondida); o Livro de Reclamações não aparece
+//      (está preparado e desligado);
 //      o pedido de datas tem a linha da privacidade, à vista, sem sair do ecrã;
 //   3. uma visita normal não deixa nada no aparelho: nem cookies, nem nada guardado;
 //   4. o contador: um browser comandado por um programa não é contado; com ?medir=ensaio é, e o que fica registado bate com o que
@@ -52,7 +53,7 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
         const carregadas = []; document.fonts.forEach((f) => { if (f.status === 'loaded') carregadas.push(f.family.replace(/["']/g, '') + ' ' + peso(f.weight) + ' ' + f.style); });
         const prontas = {}; for (const [nome, regra] of [['Playfair Display 400 normal', '400 20px "Playfair Display"'], ['Source Sans 3 400 normal', '400 16px "Source Sans 3"'], ['Source Sans 3 600 normal', '600 16px "Source Sans 3"']]) { try { prontas[nome] = document.fonts.check(regra); } catch (e) { prontas[nome] = false; } }
         let guardado = -1; try { guardado = localStorage.length + sessionStorage.length; } catch (e) {}
-        return { legal: Array.from(document.querySelectorAll('#contactos .legal')).map((e) => e.textContent.replace(/\s+/g, ' ').trim()), cookies: txt('.rodape-privacidade'),
+        return { legal: Array.from(document.querySelectorAll('#contactos .legal')).map((e) => e.textContent.replace(/\s+/g, ' ').trim()), anuncia: /não usa cookies|uses no cookies|visitas contam-se|visits are counted|contador de visitas|visitor counter/i.test(document.body.innerText),
           livro: document.querySelectorAll('.rodape-livro, a[href*="livroreclamacoes"]').length, privacidade: txt('#pedido-privacidade'),
           titulo: getComputedStyle(document.querySelector('h1')).fontFamily, corpo: getComputedStyle(document.body).fontFamily, carregadas: Array.from(new Set(carregadas)).sort(), prontas,
           comandado: navigator.webdriver === true,
@@ -68,7 +69,8 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
       if (p.letras.some((x) => !x.startsWith('200')) || p.letras.length < 3) falhas.push(onde + 'os ficheiros das letras não responderam todos 200: ' + p.letras.join(', '));
       const nif = lingua === 'en' ? 'Tax no. (NIF) 516499769' : 'NIF 516499769';
       if (!v.legal.some((x) => x.includes(nif) && x.includes('Ângulos Castiços'))) falhas.push(onde + `o rodapé não tem «${nif}» ao pé da firma (${v.legal.join(' | ')})`);
-      if (!v.cookies || !(lingua === 'en' ? /no cookies/i : /não usa cookies/i).test(v.cookies)) falhas.push(onde + 'falta a linha «sem cookies» no rodapé');
+      // Versão 13 (Diogo, 7/12/2026): o contador é uma peça técnica escondida; a página não o anuncia em lado nenhum.
+      if (v.anuncia) falhas.push(onde + 'a página fala do contador de visitas ou de cookies (o contador não se anuncia: é uma peça escondida)');
       if (v.livro) falhas.push(onde + 'o Livro de Reclamações apareceu (está preparado, mas desligado)');
       if (!v.privacidade || !(lingua === 'en' ? /only use your contact details to reply/i : /servem só para vos respondermos/i).test(v.privacidade)) falhas.push(onde + 'falta a linha da privacidade no pedido de datas');
       if (cookies.length || v.cookie) falhas.push(onde + 'a visita deixou cookies: ' + JSON.stringify(cookies.map((c) => c.name)) + ' ' + v.cookie);
@@ -76,7 +78,7 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
       if (v.comandado && p.medir.length) falhas.push(onde + 'um browser comandado por um programa foi contado sem ?medir=ensaio');
       r.comandado = v.comandado;   // (um motor que não diga que é comandado conta-se como uma pessoa: aí não há nada a exigir)
       if (v.rolagem > 1) falhas.push(onde + `a página rola na horizontal (${v.rolagem} px)`);
-      r[`${nome}-${lingua}`] = { letras: v.carregadas, legal: v.legal[0], cookies: v.cookies, privacidade: v.privacidade };
+      r[`${nome}-${lingua}`] = { letras: v.carregadas, legal: v.legal[0], privacidade: v.privacidade };
       await ctx.close();
     }
   }
@@ -228,5 +230,5 @@ const esperarResumos = async (p, n, prazo = 9000) => { const fim = Date.now() + 
   fs.writeFileSync(`${out}/resultado-v12-${motor}.json`, JSON.stringify(r, null, 2));
   console.log(JSON.stringify(r, null, 2));
   if (falhas.length) { console.error('FALHOU (versão 12):\n  ' + falhas.join('\n  ')); process.exit(1); }
-  console.log(`OK · versão 12 em ${motor}: letras do próprio site, nada pedido a outros sítios, NIF e linhas da privacidade, sem cookies, e o contador a contar o que deve (e só isso)`);
+  console.log(`OK · versão 12 em ${motor}: letras do próprio site, nada pedido a outros sítios, NIF e linha da privacidade no pedido, nenhum cookie, o contador sem se anunciar na página e a contar o que deve (e só isso)`);
 })().catch((e) => { console.error(e); process.exit(1); });

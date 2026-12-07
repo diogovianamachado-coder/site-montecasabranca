@@ -1,0 +1,95 @@
+name: Pedido de ensaio (escreve na app)
+
+# Manual. Faz UM pedido de datas ao site publicado, como um visitante faria no formulário, para provar de ponta a ponta que o pedido
+# entra na app (porta #191): fica um cartão em Avisos → «Pedidos do site» e sai um aviso para o telemóvel do Diogo.
+# ESCREVE na app (um pedido a sério, com o nome «ENSAIO do site (podes ignorar)»): por isso pede uma confirmação escrita e só se
+# corre com o Diogo avisado. Não cria reserva nem segura datas (um pedido do site nunca o faz); desfaz-se com «Ignorar» no cartão.
+# Não entra no servidor nem conhece a chave: a chave está no config.php do site, no servidor, e é o site que fala com a app.
+# Nasceu a 7/12/2026, para a prova de ponta a ponta antes de o site ir para o endereço a sério.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: "Escreve «pedido de ensaio» para confirmar: cria um pedido a sério na app (cartão em Avisos e aviso no telemóvel)"
+        type: string
+        required: true
+      destino:
+        description: "A que site pedir: novo = novo.montecasabranca.pt (ensaio) · raiz = montecasabranca.pt"
+        type: choice
+        options: [novo, raiz]
+        default: novo
+      maquina:
+        description: "Só para a raiz antes de mudar o DNS: pedir diretamente a esta máquina (IP), sem validar o certificado. Vazio = como um visitante"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  pedido:
+    name: Pedido de ensaio a ${{ inputs.destino }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ inputs.destino == 'raiz' && 'https://montecasabranca.pt' || 'https://novo.montecasabranca.pt' }}
+      MAQUINA: ${{ inputs.maquina }}
+      CONFIRMAR: ${{ inputs.confirmar }}
+    steps:
+      - name: Confirmação escrita
+        run: |
+          set -eu
+          if [ "$CONFIRMAR" != "pedido de ensaio" ]; then echo "::error::não confirmado: para correr, escreve «pedido de ensaio» no campo «confirmar». Nada foi pedido."; exit 1; fi
+          echo "confirmado: vai ser feito UM pedido de ensaio a $SITE_URL"
+
+      - name: Antes de mudar o DNS? (pedir diretamente à máquina indicada)
+        if: ${{ inputs.maquina != '' }}
+        run: |
+          set -eu
+          if ! [[ "$MAQUINA" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then echo "::error::«maquina» tem de ser um IP (por exemplo o de novo.montecasabranca.pt)"; exit 1; fi
+          H=${SITE_URL#https://}
+          { for p in 80 443; do echo "resolve = \"$H:$p:$MAQUINA\""; done; echo "insecure"; } > ~/.curlrc
+          echo "::notice::os pedidos a $H vão diretamente à máquina $MAQUINA e o certificado não é validado"
+
+      # Duas noites de semana, livres, daqui a dez semanas ou mais (longe de qualquer estadia próxima e fora do verão, onde a estadia
+      # é de sábado a sábado). A conta pede-se ao site, como o painel das datas faz; o valor vai no pedido, para a app o conferir.
+      - name: Escolher duas noites livres e pedir a conta
+        run: |
+          set -eu
+          OC=$(curl -s --max-time 30 "$SITE_URL/api/ocupacao.php")
+          if ! jq -e '.ok == true' > /dev/null <<<"$OC"; then echo "::error::o calendário do site não respondeu: ${OC:0:160}"; exit 1; fi
+          if jq -e '.exemplo == true or .app == false' > /dev/null <<<"$OC"; then echo "::error::o calendário do site não vem da app (exemplo ou app em baixo): não faz sentido fazer o pedido de ensaio. ${OC:0:160}"; exit 1; fi
+          ACHOU=""
+          for s in 10 11 12 13 14 15 16 17 18 19 20 21; do
+            E=$(date -u -d "tuesday +$s weeks" +%F); S=$(date -u -d "$E +2 days" +%F)
+            M=$(date -u -d "$E" +%m%d); if [ "$M" \> "0710" ] && [ "$M" \< "0905" ]; then continue; fi   # fora do verão
+            # livre? (os períodos ocupados vêm como [de, ate[, com a saída de fora)
+            if jq -e --arg e "$E" --arg s "$S" '[.ocupado[]? | select(.de < $s and .ate > $e)] | length == 0' > /dev/null <<<"$OC"; then
+              TA=$(curl -s --max-time 30 "$SITE_URL/api/tarifa.php?entrada=$E&saida=$S&pax=2")
+              if jq -e '.ok == true and (.total | type == "number")' > /dev/null <<<"$TA"; then ACHOU=1; break; fi
+            fi
+          done
+          if [ -z "$ACHOU" ]; then echo "::error::não encontrei duas noites livres com conta entre as 10 e as 21 semanas; nada foi pedido"; exit 1; fi
+          TOTAL=$(jq -r '.total' <<<"$TA"); FONTE=$(jq -r '.fonte // "?"' <<<"$TA")
+          echo "datas do ensaio: $E → $S · 2 pessoas · total $TOTAL € (conta: $FONTE)"
+          { echo "ENTRADA=$E"; echo "SAIDA=$S"; echo "TOTAL=$TOTAL"; } >> "$GITHUB_ENV"
+
+      - name: Fazer o pedido (como o formulário do site)
+        run: |
+          set -eu
+          ID=$(cat /proc/sys/kernel/random/uuid)
+          CORPO=$(jq -n --arg id "$ID" --arg e "$ENTRADA" --arg s "$SAIDA" --argjson t "$TOTAL" '{pedido_id: $id, nome: "ENSAIO do site (podes ignorar)", email: "geral@montecasabranca.pt",
+            entrada: $e, saida: $s, pax: 2, mensagem: "Pedido de ensaio feito a partir do GitHub para provar a ligação do site à app. Não é de um hóspede: podes tocar em «Ignorar».",
+            preco_mostrado: $t, lingua: "pt", origem: "ensaio", segundos_a_preencher: 30, armadilha: ""}')
+          R=$(curl -s --max-time 40 -o /tmp/resposta.json -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data "$CORPO" "$SITE_URL/api/prereserva.php") || true
+          echo "o site respondeu HTTP ${R:-000}"
+          jq '{ok, erro, codigo, estado, total, mensagem}' /tmp/resposta.json || { echo "::error::a resposta do site não é JSON: $(head -c 200 /tmp/resposta.json)"; exit 1; }
+          OK=$(jq -r '.ok' /tmp/resposta.json); COD=$(jq -r '.codigo // empty' /tmp/resposta.json); ERRO=$(jq -r '.erro // empty' /tmp/resposta.json)
+          if [ "$OK" = "true" ] && [ -n "$COD" ]; then
+            echo "::notice::O PEDIDO ENTROU NA APP com o n.º $COD ($ENTRADA → $SAIDA). Está em Avisos → «Pedidos do site», com o nome «ENSAIO do site (podes ignorar)»; desfaz-se com «Ignorar»."
+          elif [ "$ERRO" = "sem_app" ]; then
+            echo "::error::o pedido NÃO entrou na app: o site anotou-o e mandou-o por email (o motivo está em cache/pedidos.log, no servidor do site). Causas habituais: o site sem a chave, ou o SQL da app por aplicar."; exit 1
+          else
+            echo "::error::o pedido não foi aceite (${ERRO:-sem motivo}): $(jq -r '.mensagem // empty' /tmp/resposta.json)"; exit 1
+          fi

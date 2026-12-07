@@ -16,8 +16,14 @@ declare(strict_types=1);
 return [
 
     // ---- Cabeça da página (SEO) --------------------------------------------
-    'titulo' => 'Monte Casa Branca · Casa inteira no Alentejo, Montemor-o-Novo',
-    'descricao' => 'Uma casa inteira no Alentejo: 4 quartos, até 8 pessoas, piscina 10 × 5 m. Montemor-o-Novo, a 1 h de Lisboa.',
+    // Versão 13 (7/12/2026): o título e a descrição passaram a dizer «Évora» e «animais». São o que os motores de busca e os
+    // assistentes leem primeiro, e o teste de captação desse dia mostrou que, em português, quem procura «casa para 8 com piscina
+    // perto de Évora» não encontra nenhuma página que diga tudo de uma vez. As palavras são as da decisão do Diogo de 25/10/2026
+    // (Évora, Alentejo, Montemor-o-Novo, «a 1 h de Lisboa»); a inglesa já as tinha. Até à versão 12: «Monte Casa Branca · Casa
+    // inteira no Alentejo, Montemor-o-Novo» e «Uma casa inteira no Alentejo: 4 quartos, até 8 pessoas, piscina 10 × 5 m.
+    // Montemor-o-Novo, a 1 h de Lisboa.»
+    'titulo' => 'Monte Casa Branca · Casa inteira com piscina em Montemor-o-Novo, perto de Évora',
+    'descricao' => 'Uma casa inteira no Alentejo: 4 quartos, até 8 pessoas, piscina 10 × 5 m, animais bem-vindos. Em Montemor-o-Novo, a 25 minutos de Évora e a 1 h de Lisboa.',
     'imagem_partilha' => 'exterior/piscina-dia.jpg',
 
     // ---- Menus ----------------------------------------------------------------
@@ -532,8 +538,8 @@ return [
         'nif' => 'NIF {nif}',
         // Só aparece quando inc/factos.php → 'livro_reclamacoes' → 'mostrar' for true (está preparado e desligado).
         'livro_reclamacoes' => 'Livro de Reclamações',
-        // O site conta as visitas sem cookies e sem saber quem as faz (inc/medida.php): diz-se aqui, em letra pequena.
-        'sem_cookies' => 'Este site não usa cookies. As visitas contam-se sem identificar ninguém.',
+        // (A linha «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» esteve aqui na versão 12 e saiu na 13:
+        // o contador é uma peça técnica escondida, não se anuncia na página; Diogo, 7/12/2026.)
     ],
 
     // ---- 10. Painel «Verificar disponibilidade» --------------------------------------------

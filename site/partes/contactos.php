@@ -20,9 +20,14 @@
            Sem ligações para as plataformas (Diogo, 15/11/2026: «não quero links para as plataformas»). -->
       <?php // Versão 12 (Diogo, 6/12/2026: «NIF sim»): o NIF da firma a seguir ao nome dela. ?>
       <p class="legal"><?= e($F['firma']) ?> · <?= e(str_replace('{nif}', $F['nif'], $K['nif'])) ?> · <?= e($m['rua']) ?>, <?= e($m['localidade']) ?>, <?= e($m['codigo_postal']) ?> <?= e($m['concelho']) ?><?= mcb_lingua() === 'en' ? ', Portugal' : '' ?></p>
-      <?php // O site não usa cookies e conta as visitas sem saber quem as faz (inc/medida.php): diz-se aqui, na letra pequena.
-            // O Livro de Reclamações eletrónico está preparado e desligado (inc/factos.php → 'livro_reclamacoes' → 'mostrar'). ?>
-      <p class="legal rodape-privacidade"><?= e($K['sem_cookies']) ?><?php if (!empty($F['livro_reclamacoes']['mostrar'])): ?> · <a class="rodape-livro" href="<?= e($F['livro_reclamacoes']['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($K['livro_reclamacoes']) ?></a><?php endif; ?></p>
+      <?php // O contador de visitas (inc/medida.php) não se anuncia na página: é uma peça técnica, escondida, que dá números à app
+            // (Diogo, 7/12/2026: «O contador de visitas não é para ficar online. É um elemento técnico oculto que dará informações
+            // de kpi à app»). A linha «Este site não usa cookies. As visitas contam-se…», que esteve aqui na versão 12, saiu na 13.
+            // O Livro de Reclamações eletrónico está preparado e desligado (inc/factos.php → 'livro_reclamacoes' → 'mostrar'):
+            // só quando for ligado é que esta linha existe. ?>
+      <?php if (!empty($F['livro_reclamacoes']['mostrar'])): ?>
+      <p class="legal rodape-privacidade"><a class="rodape-livro" href="<?= e($F['livro_reclamacoes']['url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($K['livro_reclamacoes']) ?></a></p>
+      <?php endif; ?>
       <?php [$lt, $ln, $lh, $lc] = $C['lingua']['outra']; // a outra língua, também aqui ?>
       <p class="legal rodape-lingua"><a class="lingua" href="<?= e($lh) ?>" hreflang="<?= e($lc) ?>" lang="<?= e($lc) ?>"><?= e($ln) ?></a></p>
       <?php if (!empty($ENSAIO_VERSAO)): // só no ensaio: o número da versão publicada (docs/versoes/REGISTO.md)

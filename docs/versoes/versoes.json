@@ -70,5 +70,11 @@
   "estado": "a que está no ar em novo.",
   "commit": "5a850a48e3f254c2d4afbc7048df3741ee02b70c",
   "etiqueta": "novo-v12"
+ },
+ "13": {
+  "data": "7/12/2026",
+  "estado": "por publicar (em main; com o «Lança» de 7/12)",
+  "commit": "",
+  "etiqueta": ""
  }
 }

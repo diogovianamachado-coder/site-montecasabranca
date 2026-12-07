@@ -198,3 +198,17 @@ Decreto-Lei n.º 74/2017, de 21 de junho (`diariodarepublica.pt/dr/detalhe/decre
 Decreto-Lei n.º 156/2005 (`diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2005-34431675`). A página do Turismo de
 Portugal não se abre da máquina desta sessão (rede fechada a esse endereço): o que está acima vem dos resultados da pesquisa, e a
 frase exata da página fica por ler pelo Diogo ou pelo contabilista.
+
+## 10. Três recados do Diogo (7/12/2026, 00h26) e o que se seguiu
+
+> O contador de visitas não é para ficar online. É um elemento técnico oculto que dará informações de kpi à app
+> Fazer o teste de captação pelas lmm de pesquisa por locais e Montemor e Évora
+> Mantém a versão demo ainda ativa para poder comparar.
+> Lança
+
+| Recado | O que ficou |
+|---|---|
+| **O contador não se anuncia na página.** | Versão 13 do site: saiu do rodapé a linha «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» (e a inglesa), que eu tinha posto sem ele pedir. O contador continua a contar, escondido, e a dar os números à app (… → KPI → Site). A bateria de testes falha se a página voltar a falar dele. |
+| **Teste de captação pelos assistentes, por locais.** | Feito a 7/12, como linha de base antes do live: `2026-12-07_teste_captacao_llm_linha_de_base.md`. Pelo nome o Monte encontra-se (Booking, Airbnb, município); por local, em português, não aparece; em inglês, na pesquisa funda, sai em primeiro pelo anúncio do Airbnb. Por causa do teste, o título e a descrição da página portuguesa passaram a dizer «Évora» (versão 13). Repete-se duas e seis semanas depois de o endereço mudar. |
+| **A demo fica ativa para comparar.** | Regra: **`novo.montecasabranca.pt` continua no ar depois de o site ir para o endereço a sério**, fora dos motores de busca, como hoje. Cada versão continua a ir primeiro a `novo.` e só depois ao endereço a sério; os dois sítios têm pastas, configuração e contagens separadas (na app, «montecasabranca.pt» e «o ensaio» vêem-se à parte). Nada a fazer: é como o envio já está feito. |
+| **«Lança»** | Era o da app, que eu tinha pedido: **envio da app n.º 161, 7/12 às 00h28** (portas #189, #190 e #191 e o KPI do site, #201). Logo a seguir o ensaio passou a receber da app o calendário a sério e a conta («Verificar o site (só lê)» n.º 12). Para os pedidos entrarem na app falta ele aplicar os dois SQL (… → Dados técnicos → Versão → «Aplicar 2 ficheiros») e um envio do site para `novo.`, que liga a chave; esse envio é o da versão 13. |

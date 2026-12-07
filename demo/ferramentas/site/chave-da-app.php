@@ -5,28 +5,35 @@
 // Onde a app a tem: config.php → 'site_chave' (se alguém a pôs à mão) ou privado/site_chave.php (criada pela app na primeira
 // visita do site ao calendário). Sem chave na app, o site fica como está (os pedidos seguem por email, como antes).
 // Sai com 0 e uma frase a dizer o que fez; só sai com 1 se ia deixar o config.php do site estragado (e nesse caso não lhe toca).
-// Com o endereço da app (3.º argumento), confere no fim que a app aceita a chave: faz-lhe um pedido VAZIO, que ela recusa por
-// falta de dados (422) se a chave estiver certa e por falta de autorização (401) se não estiver. Nada fica escrito na app.
+// Com o endereço da app (3.º argumento), confere no fim que a app aceita a chave E que já consegue guardar pedidos: faz-lhe um
+// pedido que nunca pode ser aceite (datas de 2020). Com a chave errada a app recusa-o logo (401); com a chave certa procura-o na
+// tabela dos pedidos e só depois o recusa por ser no passado (409 «passado»): se a tabela ainda não existir (falta aplicar o SQL em
+// … → Dados técnicos → Versão → «Aplicar»), responde 503. Não fica nenhum pedido guardado; no caso do 503 a app escreve uma linha
+// no registo de erros dela, e mais nada. (Até 7/12/2026 a conferência era um pedido vazio, que a app recusava por falta de campos
+// antes de tocar na tabela: dizia «a postos» mesmo com o SQL por aplicar.)
 declare(strict_types=1);
 
 $site = rtrim((string)($argv[1] ?? ''), '/');
 $app = rtrim((string)($argv[2] ?? ''), '/');
 $appUrl = rtrim((string)($argv[3] ?? ''), '/');
 
-/** Pergunta à app se aceita a chave (um pedido vazio: 422 = aceita, 401 = recusa). Nunca escreve a chave. */
+/** Pergunta à app se aceita a chave e se já guarda pedidos (um pedido com datas de 2020: 409 «passado» = tudo a postos). Nunca escreve a chave. */
 function conferir_na_app(string $appUrl, string $chave): void
 {
     if ($appUrl === '' || !preg_match('#^https?://#', $appUrl)) return;
-    $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\nX-Site-Chave: {$chave}\r\n", 'content' => '{}', 'timeout' => 10, 'ignore_errors' => true]]);
+    $corpo = json_encode(['pedido_id' => '00000000-0000-4000-8000-000000000000', 'nome' => 'Conferência do envio do site', 'email' => 'conferencia@montecasabranca.pt',
+        'entrada' => '2020-01-06', 'saida' => '2020-01-08', 'pax' => 2, 'lingua' => 'pt', 'origem' => 'conferencia']);
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\nX-Site-Chave: {$chave}\r\n", 'content' => $corpo, 'timeout' => 10, 'ignore_errors' => true]]);
     $r = @file_get_contents($appUrl . '/site_prereserva.php', false, $ctx);
     $cod = 0;
     foreach ($http_response_header ?? [] as $h) if (preg_match('#^HTTP/\S+\s+(\d{3})#', $h, $m)) $cod = (int)$m[1];
     $j = is_string($r) ? json_decode($r, true) : null;
     $erro = is_array($j) ? (string)($j['erro'] ?? '') : '';
-    if ($cod === 422 && $erro === 'campos') echo "chave: a app aceita a chave do site (porta dos pedidos a postos)\n";
+    if ($cod === 409 && $erro === 'passado') echo "chave: a app aceita a chave do site e já guarda pedidos (porta dos pedidos a postos)\n";
     elseif ($cod === 401) echo "chave: ATENÇÃO, a app recusou a chave do site (HTTP 401)\n";
     elseif ($cod === 404) echo "chave: a app ainda não tem a porta dos pedidos (HTTP 404): falta o envio da app\n";
-    elseif ($cod === 503) echo "chave: a app tem a porta dos pedidos mas ainda não a consegue usar (HTTP 503): falta aplicar o SQL em Versão → «Aplicar»\n";
+    elseif ($cod === 503) echo "chave: a app aceita a chave mas AINDA NÃO GUARDA PEDIDOS (HTTP 503): falta aplicar o SQL na app, em … → Dados técnicos → Versão → «Aplicar»; até lá os pedidos do site seguem por email\n";
+    elseif ($cod === 429) echo "chave: a app aceita a chave e já guarda pedidos (respondeu com o limite de pedidos do dia, HTTP 429)\n";
     else echo "chave: a app respondeu HTTP {$cod}" . ($erro !== '' ? " ({$erro})" : '') . " ao pedido de conferência\n";
 }
 if ($site === '' || $app === '') { echo "chave: faltam as pastas (site e app)\n"; exit(1); }

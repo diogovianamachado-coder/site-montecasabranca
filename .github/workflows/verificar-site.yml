@@ -125,7 +125,8 @@ jobs:
           done
           grep -q 'NIF 516499769' /tmp/pagina.html && grep -q 'Tax no. (NIF) 516499769' /tmp/pagina-en.html && echo "NIF no rodapé, nas duas línguas OK" || echo "::warning::o NIF não está no rodapé (numa das línguas)"
           grep -q 'id="pedido-privacidade"' /tmp/pagina.html && grep -q 'id="pedido-privacidade"' /tmp/pagina-en.html && echo "linha da privacidade no pedido, nas duas línguas OK" || echo "::warning::falta a linha da privacidade no pedido de datas"
-          grep -q 'Este site não usa cookies' /tmp/pagina.html && echo "linha «sem cookies» no rodapé OK" || echo "::warning::falta a linha «sem cookies» no rodapé"
+          # Versão 13 (Diogo, 7/12/2026): o contador é uma peça técnica escondida; a página não o anuncia.
+          if grep -qi 'não usa cookies\|uses no cookies\|visitas contam-se\|visits are counted' /tmp/pagina.html /tmp/pagina-en.html; then echo "::warning::a página fala do contador de visitas (a linha do rodapé saiu na versão 13)"; else echo "a página não anuncia o contador (peça escondida) OK"; fi
           if grep -qi 'livroreclamacoes' /tmp/pagina.html /tmp/pagina-en.html; then echo "::notice::o Livro de Reclamações está à vista na página (ligado em inc/factos.php)"; else echo "Livro de Reclamações: preparado e desligado (não aparece) OK"; fi
           CK=$(curl -s -o /dev/null -D - --max-time 20 "$SITE_URL/" | grep -ci '^set-cookie:'); [ "$CK" = "0" ] && echo "a página não manda cookies OK" || echo "::warning::a página manda $CK cookie(s)"
           MD=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$SITE_URL/api/medir.php"); [ "$MD" = "405" ] && echo "contador a postos (405 a um GET) OK" || echo "::warning::a porta do contador respondeu HTTP $MD a um GET (esperado 405)"

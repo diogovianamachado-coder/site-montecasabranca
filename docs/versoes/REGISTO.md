@@ -44,6 +44,46 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
+### V13 · 7/12/2026 · o contador sem se anunciar na página, e «Évora» no que os motores de busca leem
+
+- **Por publicar** (em `main`). Vai para `novo.` com o «Lança» do Diogo de 7/12.
+- **De onde vem:** a resposta do Diogo de 7/12/2026 (00h26) à pergunta «a linha do rodapé fica?»: «O contador de visitas não é
+  para ficar online. É um elemento técnico oculto que dará informações de kpi à app · Fazer o teste de captação pelas lmm de
+  pesquisa por locais e Montemor e Évora · Mantém a versão demo ainda ativa para poder comparar. · Lança».
+- **O que se vê de diferente na página:**
+
+| N.º | Parte | O que mudou | O que o Diogo achou |
+|---|---|---|---|
+| 9 | Contactos e rodapé | Saiu a linha «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» (e a inglesa). A letra pequena volta a ser a firma, o NIF e a morada, e por baixo a ligação para a outra língua. O contador continua a contar, escondido. | por dizer |
+
+- **O que mudou e não se vê na página (vê-se no separador do browser, nos resultados dos motores de busca e quando se partilha a
+  ligação numa mensagem):**
+  1. **O título da página portuguesa:** «Monte Casa Branca · Casa inteira com piscina em Montemor-o-Novo, perto de Évora» (era
+     «Monte Casa Branca · Casa inteira no Alentejo, Montemor-o-Novo»).
+  2. **A descrição da página portuguesa:** «Uma casa inteira no Alentejo: 4 quartos, até 8 pessoas, piscina 10 × 5 m, animais
+     bem-vindos. Em Montemor-o-Novo, a 25 minutos de Évora e a 1 h de Lisboa.» (era «Uma casa inteira no Alentejo: 4 quartos, até
+     8 pessoas, piscina 10 × 5 m. Montemor-o-Novo, a 1 h de Lisboa.»). É também a descrição que vai nos dados para os motores de
+     busca (JSON-LD).
+  3. **O `llms.txt` em português** passou a dizer o mesmo que o inglês já dizia: «a 25 minutos de Évora» logo na primeira linha,
+     e Comporta (50 minutos) e Alqueva (1 hora) na linha «À volta».
+  O porquê está no teste de captação de 7/12 (`docs/integracao-app/2026-12-07_teste_captacao_llm_linha_de_base.md`): em
+  português, quem pergunta por «casa para 8 com piscina perto de Évora» ou «em Montemor-o-Novo» não encontra hoje nenhuma página
+  que diga tudo de uma vez, e a página portuguesa do Monte não dizia «Évora» no sítio que os motores de busca leem primeiro. As
+  palavras são as da decisão do Diogo de 25/10/2026 (Évora, Alentejo, Montemor-o-Novo, «a 1 h de Lisboa»). A página inglesa já
+  as tinha e não mudou.
+- **O contador não mudou:** continua sem cookies, sem guardar o IP nem a identificação do browser, sem serviços de fora, e a
+  entregar à app só os totais de cada dia (… → KPI → Site). Deixou só de se anunciar na página.
+- **Decisões minhas, ditas ao Diogo:** a linha saiu inteira (também a frase dos cookies, que só lá estava por causa do contador) ·
+  o título e a descrição novos da página portuguesa (voltam atrás numa linha, se ele preferir os de antes).
+- **O inglês:** saiu a linha inglesa do rodapé; o resto fica como está («deixar inglês como está agora», 6/12). O Word que o Diogo
+  tem para rever não muda de números.
+- **Testes:** a bateria passa a falhar se a página voltar a falar do contador ou de cookies (`testar-site.sh` e, em cada motor,
+  `medida.cjs`); confere o título, a descrição e o `llms.txt` novos. A verificação do servidor («Verificar o site (só lê)»)
+  avisa se a linha voltar.
+- **Fora da página, no envio:** a conferência da chave que liga o site à app passou a dizer também se a app já guarda pedidos
+  (isto é, se o SQL da app já foi aplicado): `demo/ferramentas/site/chave-da-app.php`.
+- **Capturas:** `docs/versoes/v13/` (a página portuguesa) e `docs/versoes/v13/en/` (a inglesa).
+
 ### V12 · 7/12/2026 · para o endereço a sério: letras do próprio site, NIF e privacidade, pedidos a entrarem na app e o contador de visitas
 
 - **Publicada:** 7/12/2026, às 00h14 (hora de Lisboa): deploy do site n.º 41 (o n.º 40 foi o ensaio a seco), commit `5a850a4`,
@@ -76,7 +116,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 | N.º | Parte | O que mudou | O que o Diogo achou |
 |---|---|---|---|
-| 9 | Contactos e rodapé | Na letra pequena: «Ângulos Castiços, Unipessoal Lda · **NIF 516499769** · a morada» e, por baixo, uma linha nova: «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» O Livro de Reclamações está preparado e **desligado** (não aparece). | por dizer |
+| 9 | Contactos e rodapé | Na letra pequena: «Ângulos Castiços, Unipessoal Lda · **NIF 516499769** · a morada» e, por baixo, uma linha nova: «Este site não usa cookies. As visitas contam-se sem identificar ninguém.» O Livro de Reclamações está preparado e **desligado** (não aparece). | A linha nova não fica: «O contador de visitas não é para ficar online. É um elemento técnico oculto que dará informações de kpi à app» (7/12). Saiu na versão 13. |
 | 11 | O painel das datas | Por baixo dos botões do pedido, a **linha da privacidade**: «Os vossos contactos servem só para vos respondermos. Não os passamos a ninguém e apagamo-los quando pedirem.» Um pedido aceite passa a responder «Recebemos o vosso pedido para … (n.º N). O Diogo responde em breve por WhatsApp ou email.» (é a app que o diz). | por dizer |
 | toda a página | As letras | São as mesmas (Playfair Display e Source Sans 3), mas servidas pelo próprio site: a página deixa de pedir seja o que for ao Google e as letras aparecem mais depressa. | por dizer |
 
