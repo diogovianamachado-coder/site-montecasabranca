@@ -243,6 +243,12 @@ saltar para o Linktree.
 
 **Desfaz-se** repondo `81.88.53.38` na mesma linha: o Linktree volta em cerca de 15 minutos. O correio não muda em nenhum dos casos.
 
+**Um cuidado ao olhar:** a máquina antiga manda para o Linktree com um salto «permanente» (301), que os browsers decoram. No
+telemóvel e no computador de quem já abriu o endereço (os do Diogo incluídos), `montecasabranca.pt` pode continuar a ir dar ao
+Linktree durante uns dias, mesmo com tudo certo. O primeiro olhar faz-se numa janela privada do browser. («Sonda do endereço
+(só lê)», corrida n.º 3, 7/12 às 22h33: o registo A ainda é `81.88.53.38`, não há registo IPv6 e o `www` é um atalho para o
+endereço.)
+
 ### Depois de o endereço abrir o site (meu, salvo onde diz Diogo)
 
 - Verificação pelo endereço a sério e registo («O que está em cada sítio», `versoes.json`).

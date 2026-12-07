@@ -2453,3 +2453,10 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   tocar em «Ignorar» no cartão do ensaio, quando o vir · passar o repositório a privado (é ele) · quando calhar, a ficha do Google
   (texto pronto) · o Livro de Reclamações no endereço a sério · o Word do inglês · o resto de antes. **Para o fecho da sessão:**
   S37 (páginas à parte só para quem chega pela pesquisa). **Próxima sugestão: S37.**
+  **7/12 (22h33) · «Sonda do endereço (só lê)», corrida n.º 3 (run 47935100611), o estado antes da mudança:** `montecasabranca.pt` → A
+  `81.88.53.38` (guardado 900 s), sem registo IPv6; `www.` é um atalho (CNAME) para o endereço; `novo.` e `app.` → `213.158.93.89`;
+  correio e servidores de nomes como a 6/12. **A máquina antiga responde `301 Moved Permanently` para `linktr.ee/monte_casa_branca`:**
+  é um salto «permanente», que os browsers de quem já lá foi decoram. Depois de o registo mudar, o telemóvel e o computador do
+  Diogo (e de quem já abriu o endereço) podem continuar a ir dar ao Linktree durante uns dias: **o primeiro olhar faz-se numa
+  janela privada**, e a prova que conta é a minha verificação pelo endereço a sério. Certificados lidos: endereço na máquina antiga
+  até 28/1/2027 · ensaio até 6/2/2027 · **app até 7/1/2027** (reler a meio de dezembro: o alojamento costuma renovar sozinho).
