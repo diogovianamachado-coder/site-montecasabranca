@@ -2519,3 +2519,11 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   certificado não é «Reemitir» (como foi no `novo.`, onde o Let's Encrypt vinha «Habilitado»); é ligar o Let's Encrypt no «+»
   azul de «Visão geral do SSL» e depois o interruptor «HTTPS», e só depois de o registo apontar para o alojamento. O registo
   IPv6 não é preciso. Secção 11 do documento do live atualizada.
+  **7/12 (23h16) · captura do painel de controlo do domínio e «Aqui?»: sim, é aí.** `controlpanel.amen.pt` → `montecasabranca.pt`
+  → «DOMÍNIO e DNS» → bloco «Gestão» (Redireccionar e subdomínios · Associação de domínio · Transferir domínios · Alojamento
+  Estático · **Configuração DNS** · Dados e documentos · Alteração Proprietário do Domínio). Dito ao Diogo: tocar em
+  «Configuração DNS», mandar a captura do que aparecer antes de mudar, e não mexer nas outras opções. A conta tem dois
+  alojamentos: «WordPress Free» (leitura minha, por confirmar: é a máquina antiga, `81.88.53.38`, onde está o salto para o
+  Linktree) e «Web Hosting Advanced» (o da app, do ensaio e da pasta do site). O painel é do mesmo fabricante do da
+  Register.it (a Amen é do mesmo grupo): se a «Configuração DNS» abrir com duas partes, a que interessa é a dos registos (A,
+  CNAME, MX, TXT), não a dos servidores de nomes. Nada de identificadores da conta no repositório, que é público.

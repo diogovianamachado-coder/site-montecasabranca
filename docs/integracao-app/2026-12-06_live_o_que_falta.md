@@ -254,6 +254,18 @@ geral · Local · Segurança · Avançado) não tem os registos de DNS. Tem, no 
 abaixo». Os registos mudam-se na gestão do **domínio**, noutra parte da área de cliente da Amen (uma tabela com linhas A,
 CNAME, MX e TXT); ainda não vi esse ecrã. O registo IPv6 (AAAA) não é preciso: `app` e `novo` também não o têm.
 
+**Onde é (captura do Diogo, 7/12 às 23h16, «Aqui?»):** `controlpanel.amen.pt` → painel de controlo de `montecasabranca.pt` →
+«DOMÍNIO e DNS» («Gerir os seus domínios, verificar e definir a sua configuração de DNS»). No bloco «Gestão» há sete opções:
+Redireccionar e subdomínios · Associação de domínio · Transferir domínios · Alojamento Estático · **Configuração DNS** · Dados e
+documentos · Alteração Proprietário do Domínio. **É a «Configuração DNS».** A coluna da direita mostra os produtos da conta:
+o domínio `montecasabranca.pt`; em «Serviços de Alojamento», «WordPress Free»; em «WordPress & Web Hosting», «Web Hosting
+Advanced»; e, por ativar, «Domínio Gratuito com o Hosting». Leitura minha, por confirmar: a máquina antiga
+(`lhwp3288.webapps.net`, `81.88.53.38`) é o produto «WordPress Free», a que o endereço está hoje associado, e é lá (ou em
+«Redireccionar e subdomínios») que vive o salto para o Linktree; o alojamento onde estão a app, o ensaio e a pasta do site é o
+«Web Hosting Advanced». O caminho continua a ser o mais curto: mudar só a linha A em «Configuração DNS». «Associação de
+domínio» e «Redireccionar e subdomínios» não se tocam sem ver primeiro o que fazem (podem mexer em mais do que uma linha, as
+do correio incluídas). O ecrã da «Configuração DNS» ainda não foi visto: o Diogo manda a captura antes de mudar.
+
 **Um cuidado ao olhar:** a máquina antiga manda para o Linktree com um salto «permanente» (301), que os browsers decoram. No
 telemóvel e no computador de quem já abriu o endereço (os do Diogo incluídos), `montecasabranca.pt` pode continuar a ir dar ao
 Linktree durante uns dias, mesmo com tudo certo. O primeiro olhar faz-se numa janela privada do browser. («Sonda do endereço
