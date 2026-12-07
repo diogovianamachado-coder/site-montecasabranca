@@ -2493,8 +2493,8 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   fotografia aberta em grande, que é onde se lê a descrição · **as 156 fotografias do site, uma a uma, com o número da linha
   que as descreve e a descrição em português** (20 por folha) · a última folha, «As linhas que não têm imagem», por grupos e
   com o porquê (o título e a descrição do Google, as outras nove frases, os avisos do painel, o que o site escreve sozinho, os
-  rótulos, o Livro de Reclamações desligado, o que só as máquinas leem, o `llms.txt`). **106 linhas marcadas nas imagens, 156
-  nas fotografias, 78 sem imagem** (339 − 261).
+  rótulos, o Livro de Reclamações desligado, o que só as máquinas leem, o `llms.txt`). **105 linhas marcadas nas imagens, 156
+  nas fotografias, 78 sem imagem** (339 ao todo).
   **Ferramentas** (`demo/ferramentas/site/guia/`): `guia.sh [linhas.json] [saída.pdf]` monta uma cópia do site como no ensaio
   (sem as portas da app: calendário e tempo de exemplo, conta do site; porta 8796) e corre `guia.cjs` (fotografa e marca: procura
   cada texto do documento dentro da sua parte da página, comparando sem espaços nem maiúsculas; um texto leva uma marca só;
