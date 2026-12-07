@@ -46,7 +46,25 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V12 · 7/12/2026 · para o endereço a sério: letras do próprio site, NIF e privacidade, pedidos a entrarem na app e o contador de visitas
 
-- **Estado:** por publicar (em `main`; a seguir vai para o ensaio `novo.` e, com a app ligada, para a pasta do endereço a sério).
+- **Publicada:** 7/12/2026, às 00h14 (hora de Lisboa): deploy do site n.º 41 (o n.º 40 foi o ensaio a seco), commit `5a850a4`,
+  **etiqueta `novo-v12`**. É a que está no ar em `novo.`, em português e em inglês. Enviada ao abrigo da resposta n.º 6 do Diogo de
+  6/12 («Podes avançar quando estiver pronto. Não é necessário esperar.»). Face à V11 mudaram de conteúdo 12 ficheiros
+  (`.htaccess`, `conteudo.php`, `conteudo.en.php`, `index.php`, `versao.json`, `api/prereserva.php`, `assets/css/site.css`,
+  `assets/js/site.js`, `inc/factos.php`, `inc/util.php`, `partes/contactos.php`, `partes/dock.php`), entraram 12 (`api/medir.php`,
+  `inc/medida.php` e a pasta `assets/fontes/` com as oito letras e as duas licenças) e não saiu nenhum; 77 720 255 bytes, iguais ao
+  byte à pasta `site/`; a lista do envio foi igual à do ensaio. Testes «Capturas» n.º 105 (`c9bb7f3`, o último commit que mexeu em
+  `site/`) verdes em Chromium e em WebKit; a n.º 106 (`5a850a4`) ficou verde em 20 segundos, por o conteúdo já ter passado.
+- **Verificação depois do envio:** HTTP 200 à primeira; mostra «Ensaio · versão 12 · 07/12/2026»; fora dos motores de busca nas duas
+  línguas; o `config.php` do servidor ficou como estava; a página já não pede nada ao Google Fonts e as letras respondem
+  (`font/woff2`, guardadas um ano); NIF e linha da privacidade no sítio; o contador a postos e **a escrever no servidor**; o servidor
+  vê o endereço de quem visita diretamente (`X-Mcb-Rede: direta`). **O site ainda não está ligado à app** (as portas dela esperam o
+  «Lança» do Diogo na app): o calendário é o de exemplo, a conta é a do site e os pedidos seguem por email, como na versão 11; o
+  passo da chave disse «a app ainda não tem a chave». «Verificar o site (só lê)», corrida n.º 11: página portuguesa em 1,4 s e
+  inglesa em 0,9 s, a apontarem uma para a outra; **as 312 fotografias respondem todas**; nada de cookies; `cache/medida/`,
+  `cache/pedidos.log`, `inc/medida.php` e `config.php*` não se servem (403); previsão, conta, calendário e médias do tempo em cerca de
+  0,5 s cada; certificado válido até 6/2/2027; o arquivo do Open-Meteo responde (1 826 dias).
+- **Por fazer para a versão 12 ficar completa no ensaio:** depois do «Lança» da app e de «Aplicar 2 ficheiros», um envio a sério
+  para `novo.` (nada muda no site; o passo da chave liga-o à app) e a prova de um pedido de ponta a ponta.
 - **De onde vem:** as respostas do Diogo de 6/12/2026 à lista «o que falta decidir para entrar em live»
   (`docs/integracao-app/2026-12-06_live_o_que_falta.md`, secção 9): «1. Sim» (ligar o site à app antes do live) · «2. O Linktree
   vai desaparecer depois deste processo. Pode co-existir mas depois é para acabar» · «3. NIF sim. Linha da privacidade sim. Ando
@@ -99,7 +117,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 ### V11 · 6/12/2026 · as três notas do Diogo sobre a versão 10
 
 - **Publicada:** 6/12/2026, às 20h09 (hora de Lisboa), com o «Lança» do Diogo desse dia: deploy do site n.º 38 (o n.º 37 foi o
-  ensaio a seco), commit `577a603`, **etiqueta `novo-v11`**. É a que está no ar em `novo.`, em português
+  ensaio a seco), commit `577a603`, **etiqueta `novo-v11`**. **Esteve no ar em `novo.` de 6/12 a 7/12/2026** (até à versão 12), em português
   (`novo.montecasabranca.pt`) e em inglês (`novo.montecasabranca.pt/en/`). Face à V10 mudaram de conteúdo só 2 ficheiros
   (`conteudo.php` e `versao.json`); nada entrou nem saiu; 77 488 695 bytes; a lista do envio foi igual à do ensaio. Testes
   «Capturas» n.º 98 (`577a603`) verdes à primeira no Chromium e no WebKit.

@@ -61,12 +61,14 @@
  },
  "11": {
   "data": "6/12/2026",
-  "estado": "a que está no ar em novo.",
+  "estado": "esteve no ar em novo. de 6/12 a 7/12/2026",
   "commit": "577a603f141c27dc1ec3c79da5586f72338f20e6",
   "etiqueta": "novo-v11"
  },
  "12": {
   "data": "7/12/2026",
-  "estado": "por publicar"
+  "estado": "a que está no ar em novo.",
+  "commit": "5a850a48e3f254c2d4afbc7048df3741ee02b70c",
+  "etiqueta": "novo-v12"
  }
 }

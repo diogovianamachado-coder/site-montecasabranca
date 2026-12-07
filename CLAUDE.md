@@ -2080,3 +2080,104 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   com o rato, as fotografias do Zenfolio em falta, a alta resolução do Rodrigo, a versão de 2 400 px, a ideia do menu, a ligação
   de partilha do Google Maps, as ligações da ecopista e da N2, `tempo_clima()`, a cópia do FACTOS para a app, a v1.3 do acordo,
   S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Próxima sugestão: S37.**
+
+- **6/12/2026 (22h) → 7/12 (madrugada) · AS RESPOSTAS DO DIOGO À LISTA DO LIVE (1 a 7) · AS PORTAS DO SITE FEITAS NA APP · O CONTADOR
+  DO SITE E O KPI «SITE» NA APP · A VERSÃO 12 ESTÁ NO AR EM `novo.montecasabranca.pt` (deploy n.º 41, commit `5a850a4`, etiqueta
+  `novo-v12`) · o endereço a sério continua a abrir o Linktree.**
+  **(0) As palavras dele** (6/12, cerca das 22h, às decisões D1 a D6 e um pedido novo): «1. Sim · 2. O Linktree vai desaparecer depois
+  deste processo. Pode co-existir mas depois é para acabar · 3. NIF sim. Linha da privacidade sim. Ando livro de reclamações online
+  deixa preparado mas não vamos colocar. Preciso perceber melhor se faz sentido. · 4. Sim está confirmado. · 5. Ok · 6. Podes avançar
+  quando estiver pronto. Não é necessário esperar. · 7. Colocar um contador de leeds do site. Quem vê, de onde, por onde, tempo de
+  permanecia e outras kpi que usualmente os especialistas querem ver num site. E coloca na app um novo kpi para medir o site».
+  Quadro com o que cada resposta deu: `docs/integracao-app/2026-12-06_live_o_que_falta.md`, secção 9.
+  **(1) «1. Sim» = ligar o site à app antes do live: FEITO NA APP, a partir desta conversa** (o repositório `appmontecasabranca` junto
+  com escrita; trabalho pelas regras da app; memória lá, no fim do `CLAUDE.md` dela). Commits da app: `ebc9b50` (portas **#189**
+  calendário, **#190** conta, **#191** pedidos, e duas correções antigas) · `dd75dcb` (**#201**, o KPI do site) · `ac3980e` (registo).
+  Contrato das portas **v1.2** (cópia em `docs/integracao-app/contrato_portas_v1.md`). **Decisões tomadas ao escrever, ditas ao Diogo:**
+  um pedido do site **não é uma reserva e não segura datas** (uma reserva «por confirmar» sai logo no calendário que as plataformas
+  leem; um formulário público fechava-lhes as datas a quem quisesse): fica em Avisos → «Pedidos do site», com aviso no telemóvel, e é
+  o Diogo (ou o DVM com o «sim») que cria a reserva · no site, «ocupado» é o que as plataformas já veem · a chave que liga o site à
+  app nasce na app (`privado/site_chave.php`) e nunca passa pela conversa nem pelo GitHub. **Dois defeitos antigos da app, achados ao
+  ler e corrigidos:** «Esqueci-me da palavra-passe» dava erro desde 23/10 (deploy n.º 117 da app); e os avisos no telemóvel lançados
+  pelo relógio da Amen, pela ficha, pela equipa e pelo «aviso de ensaio» falhavam desde 3/10 (uma função que só existia nas páginas
+  com moldura) → corrigido, e o que estiver em fila há mais de dois dias fecha-se sem ser enviado. **Estado da app:** testes do GitHub
+  («Capturas» n.º 167) verdes, com as portas provadas numa base MySQL a sério; **ensaio a seco do envio n.º 160 lido** (13 ficheiros
+  mudam, 9 entram, nada sai; `config.php` e `privado/` de fora). **Falta o «Lança» da app, que é do Diogo**, e depois … → Dados
+  técnicos → Versão → «Aplicar 2 ficheiros». Até lá o site funciona como na versão 11 (calendário de exemplo no ensaio, conta feita
+  pelo site, pedidos por email).
+  **(2) «7.» = o contador do site e o KPI na app.** O contador vive no site (`site/inc/medida.php`, `site/api/medir.php`, bloco
+  «Medição» do `site.js`): **sem cookies, sem nada guardado no aparelho de quem visita, sem serviços de fora**; o IP e a identificação
+  do browser nunca ficam escritos; o número de visitante só vale um dia (um «sal» por dia, apagado no dia seguinte); o país vem do
+  fuso horário do browser. Conta visitas e visitantes, de onde vêm (pesquisa, direto, redes, assistentes de IA, mensagens, email,
+  Linktree, plataformas, turismo, campanhas marcadas no endereço), aparelho, língua, por onde passam, até onde descem, quanto tempo
+  ficam, e o caminho até ao pedido (abrir as datas → ver um valor → pedir; toques no WhatsApp, email e telefone; meses procurados).
+  Os robôs contam-se à parte, pelo nome. Quem pede ao browser para não ser seguido não é contado; os browsers dos testes só com
+  `?medir=ensaio`. **O alojamento responde por nginx (há uma máquina intermédia à frente do site):** o endereço de quem visita lê-se
+  com `mcb_ip()` (`inc/util.php`): o do pedido ou, se o pedido chegou por uma máquina do alojamento, o que ela acrescentou no fim do
+  `X-Forwarded-For`; um GET a `api/medir.php` diz no cabeçalho `X-Mcb-Rede` como o servidor vê quem visita («direta» ou «intermedia»). **Para o Diogo não se contar a si: abrir uma vez o site com `?medir=nao` em cada aparelho dele** (`?medir=sim`
+  repõe). Um ficheiro por dia em `cache/medida/` (45 dias); de hora a hora os **totais** (só números) seguem para a app (porta
+  `site_medida.php`, #201), onde se vêem em **… → KPI → Site** (período, seis números, visitas dia a dia e sete caixas). O ensaio e o
+  endereço a sério contam-se à parte. Desenho, razões e as quatro decisões minhas: `docs/integracao-app/2026-12-06_contador_do_site.md`.
+  Dica dada ao Diogo: nas ligações do Instagram, do Linktree e da ficha do Google usar `?utm_source=instagram|linktree|googlemaps`.
+  **(3) A versão 12 do site** (ficha em `docs/versoes/REGISTO.md`). À vista, pouco: **NIF** na letra pequena do rodapé («Tax no.
+  (NIF)» em inglês) · a linha **«Este site não usa cookies. As visitas contam-se sem identificar ninguém.»** (decisão minha, dita ao
+  Diogo; tira-se numa linha) · a **linha da privacidade** por baixo dos botões do pedido («Os vossos contactos servem só para vos
+  respondermos. Não os passamos a ninguém e apagamo-los quando pedirem.») · o **Livro de Reclamações preparado e desligado**
+  (`inc/factos.php` → `livro_reclamacoes.mostrar`). Sem se ver: **as letras são servidas pelo próprio site** (`assets/fontes/`, oito
+  woff2; a página já não pede nada a outros sítios) · um pedido aceite responde o que a app disser («Recebemos o vosso pedido para …
+  (n.º N)»); se a app não responder ou recusar a chave, o pedido **não se perde**: fica em `cache/pedidos.log` com o motivo e segue por
+  email · **a chave lê-se da app dentro do servidor, no envio** (`demo/ferramentas/site/chave-da-app.php`, passo «A chave dos pedidos»
+  do `deploy-site.yml`; só em envios a sério) · `.htaccess`: `www.` → sem www (301), `config.*` fechado, letras guardadas um ano.
+  **Textos novos em inglês** (três linhas, minhas): `docs/conteudos/2026-12-07_ingles_linhas_novas_v12.md`; **o PDF, o Word e o
+  `…linhas.json` de 3/12 não se refazem** (o Word que o Diogo tem usa esses números). **Testes novos:** `provar-htaccess.sh` (Apache a
+  sério, 36 verificações; a sessão tem o Apache instalado) · `provar-medida.php` (130) · `medida.cjs` em cada motor (nada pedido a
+  outros sítios, letras, NIF e privacidade nas duas línguas, sem cookies, o contador conta o que se fez e não guarda o que identifica,
+  os totais chegam à app de ensaio só como contagens) · a bateria começa o contador do zero em cada corrida.
+  **(4) «3.» = o Livro de Reclamações, explicado** (`2026-12-06_live_o_que_falta.md`, secção 9.1, com as fontes): é obrigação legal
+  para quem tem site (DL 74/2017, que alterou o DL 156/2005: «devem divulgar nos respetivos sítios na Internet, em local visível e de
+  forma destacada, o acesso à Plataforma Digital») e o Turismo de Portugal diz que o alojamento local está abrangido; implica a firma
+  registada em `livroreclamacoes.pt`. Leitura minha, dita ao Diogo: no ensaio não faz diferença; no endereço a sério faz sentido ligar,
+  depois de ele confirmar o registo na plataforma. **A decisão é dele; continua desligado.**
+  **(5) «4.» fotografias confirmadas** (`docs/fotografia/creditos.md`, com a data) · **«2.» o Linktree** deixa de abrir no endereço
+  quando o DNS mudar; coexiste em `linktr.ee/…` e depois acaba (dele) · **«6.»** lido como: envio a versão para o ensaio e, com a
+  cadeia completa, para a pasta do endereço a sério, sem esperar por uma noite marcada; a mudança do DNS no painel da Amen e o «Lança»
+  da app são dele.
+  **(6) O envio da versão 12 para o ensaio.** Bateria local verde → commit `cede35d` → «Capturas» n.º 103 **vermelha só no teste da versão 12 em WebKit**, e por culpa do teste
+  (os dois motores usam a mesma identificação de «iPhone 14» e contam para o mesmo ficheiro do dia: a visita do segundo juntava-se à
+  do primeiro) → `007c1ff` (um visitante de ensaio novo em cada corrida) → `c9bb7f3` (o endereço de quem visita e o `capturas.yml`
+  novo) → «Capturas» n.º 104 (`007c1ff`) e **n.º 105 (`c9bb7f3`) verdes em Chromium e em WebKit**; a n.º 106 (`5a850a4`, só o workflow do envio) verde em 20 segundos, sem repetir a bateria → **ensaio a seco
+  n.º 40** (run 47720855940), lido de ponta a ponta: versão 12 nova em «novo»; mudam de conteúdo 12 ficheiros (`.htaccess`, `conteudo.php`, `conteudo.en.php`, `index.php`, `versao.json`, `api/prereserva.php`, `assets/css/site.css`, `assets/js/site.js`, `inc/factos.php`, `inc/util.php`, `partes/contactos.php`, `partes/dock.php`), entram 12 (`api/medir.php`, `inc/medida.php` e `assets/fontes/` com as oito letras e as duas licenças), nada sai; 77 720 255 bytes, iguais ao byte à pasta `site/` (367 ficheiros) → **envio a sério n.º 41** (run 47720978764), às 00h14 de 7/12:
+  lista igual à do ensaio; `config.php` ficou como estava; o passo da chave disse «a app respondeu HTTP 404 ao pedido do calendário» e «a app ainda não tem a chave» (esperado: a app ainda não foi enviada); HTTP 200 à primeira; previsão, conta (`fonte: site`) e médias do tempo (à primeira) OK; a página não pede nada ao Google Fonts; letras `200 font/woff2`; NIF e linha da privacidade; contador a postos (405 a um GET) e **a escrever no servidor**; `X-Mcb-Rede: direta` (na Amen o PHP vê diretamente o endereço de quem visita); `/en/` em inglês; `noindex`, `robots.txt` de bloqueio e «Ensaio · versão 12» OK; **etiqueta `novo-v12` criada pelo próprio deploy** → **«Verificar o site (só lê)», corrida n.º 11** (run 47721129172): página portuguesa HTTP 200 em 1,4 s (192 427 bytes) e inglesa em 0,9 s (196 864 bytes), a apontarem uma para a outra; sem ligações para as plataformas; as letras com `cache-control: public, max-age=31536000, immutable`; a página não manda cookies; `cache/medida/`, `cache/pedidos.log`, `inc/medida.php`, `config.php` e `config.php.bak` não se servem (403); **as 312 fotografias respondem todas**; previsão, conta, calendário e médias em cerca de 0,5 s cada; certificado do ensaio válido até 6/2/2027; o arquivo do Open-Meteo, pedido do GitHub, em 9,6 s e 3,2 s (1 826 dias). Ficha da V12 «Publicada»; a V11
+  esteve no ar de 6/12 a 7/12; `versoes.json` com o commit completo (`5a850a48e3f254c2d4afbc7048df3741ee02b70c`). **A partir daqui qualquer mudança em `site/` é a
+  versão 13.**
+  **(7) «5. Ok» = repositório privado: preparado, por fazer.** `capturas.yml`: cada trabalho calcula uma impressão do que testa
+  (`site/`, as ferramentas dos testes, a galeria; no outro, a demo e `design/site`) e **não repete a bateria de um conteúdo que já
+  passou** (marca guardada com `actions/cache` só depois de os testes passarem; um commit de registo fica verde num minuto); a versão,
+  a ficha e o `versoes.json` conferem-se sempre; as capturas dos testes só se guardam quando falham, por cinco dias. Provado na corrida n.º 106. **A mudança para privado não se faz desta sessão** (o acesso da sessão ao GitHub recusa mexer nas definições do repositório: «Repository settings writes are not permitted»): é do Diogo, em GitHub → o repositório → Settings → General → no fundo, «Danger Zone» → «Change repository visibility» → «Change to private». Depois disso contam os minutos do GitHub Actions (2 000 por mês no plano gratuito; uma bateria completa gasta cerca de 19, um commit de registo 2).
+  **(8) O que falta para o endereço a sério, pela ordem:** 1.º «Lança» da app (Diogo) e «Aplicar 2 ficheiros» · 2.º um envio a sério
+  para `novo.` (o passo da chave liga o site à app; nada mais muda) e a prova de ponta a ponta (T4 do `LEIA-ME_189_191.md` da app: cria
+  um cartão e um aviso a sério, por isso faz-se com o Diogo avisado) · 3.º envio para a pasta do endereço a sério (ensaio a seco e
+  depois `confirmar_raiz: montecasabranca.pt`), verificado com `maquina=213.158.93.89` · 4.º o Diogo muda o registo A de
+  `montecasabranca.pt` no painel da Amen e manda emitir o certificado · 5.º verificação pelo endereço a sério, `raiz-v12`, Google
+  Search Console e Bing, ligações com `?utm_source=`.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · 36 real · 37 ensaio · 38 real · 39 ensaio a seco para a raiz · 40 ensaio · **41 real**.
+  **Lições:** (0) dois motores na mesma bateria contam para o mesmo ficheiro do dia do contador e usam a mesma identificação de
+  aparelho: cada visita de ensaio leva uma identificação única (`' Ensaio/' + Date.now()`); a falha só apareceu no GitHub porque aqui
+  só há Chromium; (a) o que só corre no GitHub (o motor do Safari) reforça-se antes de enviar: esperas pelo que se quer ver em vez de
+  intervalos fixos, e nada que dependa de como cada motor escreve um valor; (b) duas baterias em menos de meia hora juntavam as
+  visitas de ensaio do contador numa só (mesmo visitante): a bateria limpa `cache/medida` ao começar; (c) a hora certa lê-se com
+  `date -u` (Lisboa, no inverno, é a mesma): a noção do tempo dentro da sessão engana; (d) a página do Turismo de Portugal não se abre
+  da sessão (rede): o que é legal confirma-se pela pesquisa e diz-se ao Diogo o que ficou por ler; (e) trabalho em dois repositórios:
+  cada comando começa por `cd` para o repositório certo; (f) uma captura de uma caixa mais alta do que o ecrã apanha os elementos
+  fixos (barra, botão do DVM) a meio: escondem-se antes de fotografar.
+  **Por dizer pelo Diogo:** o «Lança» da app · passar o repositório do site a privado (é ele, nas definições do GitHub) · se a
+  linha «sem cookies» fica · se liga o Livro de Reclamações no endereço a sério ·
+  o que achou da versão 12 no iPhone (o rodapé, a linha por baixo do pedido, se as letras aparecem iguais e mais depressa) · o Word
+  do inglês, quando quiser · tudo o que vinha de antes (a V11 no iPhone, as fotografias do Instagram, `V1` e `Interior` dos anúncios,
+  as datas ao meio, as frases de «Quem já ficou» com o rato, as fotografias do Zenfolio em falta, a alta resolução do Rodrigo, a versão
+  de 2 400 px, a ideia do menu, a ligação de partilha do Google Maps, as ligações da ecopista e da N2, `tempo_clima()`, a cópia do
+  FACTOS para a app, a v1.3 do acordo, S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Melhorias registadas, por
+  fazer:** email → app e WhatsApp → app (as mensagens a caírem na app para o DVM responder) · #192 avaliações no site · reler o
+  certificado da app a meio de dezembro (acaba a 7/1/2027). **Próxima sugestão: S37.**
