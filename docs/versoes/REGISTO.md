@@ -44,7 +44,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
-**O que está em cada sítio (7/12/2026, 22h30):** no ensaio (`novo.montecasabranca.pt`), a versão 14 · na pasta do endereço a
+**O que está em cada sítio (7/12/2026, 22h30):** no ensaio (`novo.montecasabranca.pt`), a versão 14 · na pasta do endereço a **Desde 7/12/2026, às 23h50, `montecasabranca.pt` (com e sem `www`) abre a versão 14 com certificado válido (até 7/3/2027); o Linktree deixou de abrir no endereço. Verificação n.º 17 pelo endereço a sério: tudo certo.**
 sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, etiqueta `raiz-v14`); o endereço ainda aponta para a
 máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
 endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.

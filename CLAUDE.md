@@ -2535,3 +2535,19 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   ainda mostra o dela (`tb-be04-…teamblue-ops.net`), logo os browsers avisam. Pedido ao Diogo: Local → «Domínios e SSL» → «+»
   azul (Let's Encrypt) e depois o interruptor «HTTPS». Depois do «feito»: «Verificar o site (só lê)» destino raiz sem `maquina`,
   REGISTO («O que está em cada sítio») e `versoes.json`, `?medir=nao` nos aparelhos dele, e as pesquisas (Search Console, Bing).
+  **7/12/2026 (23h55) · O SITE ESTÁ LIVE EM `montecasabranca.pt` (versão 14, commit `0ad9ee4`, etiqueta `raiz-v14`).** O «+» azul
+  de «Visão geral do SSL» era para colar um certificado de fora (erro meu; o Diogo fechou a janela sem escrever nada); o que liga
+  o Let's Encrypt é o interruptor «HTTPS» de «Configurações SSL» (ligado às 23h30; a linha passou a «Habilitado» e o certificado
+  saiu às 23h50, cerca de 20 minutos depois; válido até 7/3/2027 para `montecasabranca.pt` e `www.`). **«Verificar o site (só
+  lê)», corrida n.º 17** (run 47948362462, destino raiz, sem `maquina`): página em 1,4 s, `/en/` em 1,2 s; `http://`, `http://www.`
+  e `https://www.` vão dar a `https://montecasabranca.pt/`; sem `noindex`; `robots.txt` com o sitemap; `sitemap.xml` e `llms.txt`;
+  endereço canónico certo; calendário e conta a virem da app; as 312 fotografias respondem; contador a postos; nada pedido a
+  outros sítios. (A n.º 16, às 23h49, falhou só por o certificado ainda não ter saído.) Sonda: 6 corridas e mais as da vigia.
+  **O salto antigo para o Linktree** está no alojamento antigo («WordPress Free», `lhwp3288.webapps.net`, `81.88.53.38`):
+  `controlpanel.amen.pt` → «DOMÍNIO e DNS» → «Redireccionar e subdomínios» → bloco «WordPress Free» → «ADMINISTRAR» → «Redirects»
+  (301 de `montecasabranca.pt`, com `www`, para `linktr.ee/montecasabranca`). O Diogo quis só saber onde está; não se apaga
+  (serve de volta atrás: repor o número antigo na linha A). Na mesma página, o «Web Hosting Advanced» já é o «Alojamento
+  primário»; «Definir como Alojamento Primário» não se toca. No painel do alojamento há um quinto site, `semear.montecasabranca.pt`,
+  que não é deste projeto. **A seguir:** `?medir=nao` nos aparelhos do Diogo · Search Console e Bing (com ele) · IndexNow
+  (versão 15, técnica) · ligações com `?utm_source=` · repetir o teste de captação a 21/12 e a 18/1 · o `index.html` de espera
+  na pasta da raiz. **Próxima sugestão: S37.**
