@@ -1,9 +1,9 @@
 # O que só as máquinas leem · os termos de pesquisa, escondidos (versão 14 do site)
 
-**7/12/2026.** Escrito pelo Claude, a pedido do Diogo. Este documento mostra, palavra por palavra, tudo o que o site diz aos motores
-de busca e aos assistentes (ChatGPT, Copilot, Gemini, Claude, Perplexity) e que **não se vê na página**.
+**7/12/2026.** Escrito a teu pedido. Mostra, palavra por palavra, tudo o que o site diz aos motores de busca e aos assistentes
+(ChatGPT, Copilot, Gemini, Claude, Perplexity) e que **não se vê na página**.
 
-## 1. O pedido, com as palavras do Diogo
+## 1. O teu pedido, com as tuas palavras
 
 > «Não estou a perceber as tuas perguntas de alteração. Queres alterar o site? Depois de meses atrás da versão final? Não vai
 > acontecer. Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa para 8-10
@@ -135,8 +135,8 @@ pessoas» ainda não fechou o tamanho do grupo, e uma casa para 8 serve-lhe se f
 Porquê tanto cuidado: os assistentes repetem o que leem. Se lessem «casa para 10», respondiam isso a quem perguntasse, e chegavam
 pedidos de grupos de dez a contar com dez camas. Os testes do site falham se esta regra for quebrada.
 
-**Uma pergunta em aberto, do Diogo:** se a casa receber mesmo 9 ou 10 pessoas (por exemplo com camas a mais, ou crianças), isso passa
-a ser um facto e escreve-se com todas as letras, na página e aqui. Até ele o dizer, fica «camas para 8, e berço a pedido».
+**Uma pergunta para ti:** a casa recebe mesmo 9 ou 10 pessoas (por exemplo com camas a mais, ou crianças)? Se sim, isso passa a
+ser um facto e escreve-se com todas as letras. Até me dizeres, fica «camas para 8, e berço a pedido».
 
 ## 6. A prova de que a página não mudou
 
@@ -161,7 +161,7 @@ A única linha diferente é a do rodapé do ensaio («Ensaio · versão 14»). P
 
 Quem vai na estrada e procura «alojamento perto de mim» ou «onde dormir em Montemor-o-Novo» está a ver o **mapa** (Google Maps no
 Android e em quase todos os carros; Mapas da Apple no iPhone). O mapa não lê o site: lê a **ficha do negócio**. O Monte já tem ficha
-no Google (5,0). Três coisas na ficha fazem a casa aparecer a quem passa, e são do Diogo, no painel do Google:
+no Google (5,0). Três coisas na ficha fazem a casa aparecer a quem passa, e são tuas, no painel do Google:
 
 1. **O site na ficha:** `https://montecasabranca.pt/?utm_source=googlemaps` (no dia em que o endereço mudar; assim a app mostra quantas
    visitas vêm do mapa, em … → KPI → Site).
@@ -186,7 +186,7 @@ no Google (5,0). Três coisas na ficha fazem a casa aparecer a quem passa, e sã
 > website.
 
 O mesmo texto serve para a ficha nos Mapas da Apple (Apple Business Connect) e no Bing (Bing Places), que o Copilot usa e o ChatGPT
-também, em parte. Nenhuma das três se faz a partir desta sessão: são painéis do Diogo.
+também, em parte. Nenhuma das três se faz a partir desta sessão: são painéis teus.
 
 ## 8. O que não se fez, e porquê
 

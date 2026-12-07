@@ -46,7 +46,10 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V14 · 7/12/2026 · os termos de pesquisa só no que as máquinas leem; a página que se vê não muda
 
-- **Por publicar** (em `main`; espera o «Lança» do Diogo). A que está no ar em `novo.` continua a ser a V13.
+- **Por publicar** (em `main`, commit `a03f29a`; espera o «Lança» do Diogo). A que está no ar em `novo.` continua a ser a V13.
+  Testes «Capturas» n.º 110 verdes em Chromium e em WebKit. **Ensaio a seco do deploy n.º 44** (7/12/2026, 09h23), lido: mudam de
+  conteúdo só 6 ficheiros (`conteudo.php`, `conteudo.en.php`, `index.php`, `llms.txt`, `versao.json`, `inc/factos.php`); nada
+  entra nem sai; 77 735 732 bytes, iguais ao byte à pasta `site/` (367 ficheiros); nada foi enviado.
 - **De onde vem:** as palavras do Diogo de 7/12/2026 (manhã), depois de ler o teste de captação pelos assistentes e as minhas
   perguntas: «Não estou a perceber as tuas perguntas de alteração. Queres alterar o site? Depois de meses atrás da versão final?
   Não vai acontecer. Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa

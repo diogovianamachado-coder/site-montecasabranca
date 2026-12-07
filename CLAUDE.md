@@ -2288,3 +2288,72 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   a ligação de partilha do Google Maps, as ligações da ecopista e da N2, `tempo_clima()`, a cópia do FACTOS para a app, a v1.3 do
   acordo, S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Melhorias registadas, por fazer:** email → app e
   WhatsApp → app · #192 avaliações no site · reler o certificado da app a meio de dezembro (acaba a 7/1/2027). **Próxima sugestão: S37.**
+
+- **7/12/2026 (manhã, 08h30–09h30, hora de Lisboa) · «QUERES ALTERAR O SITE? … NÃO VAI ACONTECER. DEIXA EM OFF OU ESCONDIDO OS TERMOS» ·
+  VERSÃO 14 EM `main`, POR PUBLICAR (espera o «Lança») · a página que se vê é a versão final.**
+  **(0) As palavras do Diogo** (resposta ao ponto da situação da versão 13 e à pergunta «Onde fica o Monte?»): «Não estou a perceber as
+  tuas perguntas de alteração. Queres alterar o site? Depois de meses atrás da versão final? Não vai acontecer. Deixa em off ou
+  escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa para 8-10 pessoas. Da para fazer este
+  tipo de associação? Preciso que a das a entre em pesquisas ou por localização, ou seja quando alguém está a passar na zona ou
+  quando procura para ir a Évora. Este é um processo de pesquisa portanto» («a das a» = «a casa»).
+  **REGRAS QUE FICAM:** (a) **a página que se vê é a versão final: não lhe proponho mais alterações** (nem perguntas novas, nem
+  textos, nem títulos de secção); o que ele vir e quiser mudar, diz ele; (b) **o que for para os motores de busca e os assistentes vai
+  onde não se vê** (a cabeça do HTML e o `llms.txt`), só com factos verdadeiros; (c) **nada de texto escondido dentro da página**
+  (os motores de busca castigam-no); (d) perguntas ao Diogo só as que o travam a ele ou a mim, uma de cada vez, em linguagem de casa
+  e não de site (a minha resposta anterior tinha quatro secções e três pedidos, e ele deixou de perceber o que era para decidir).
+  **(1) A versão 14** (ficha em `docs/versoes/REGISTO.md`; tudo o que ficou escondido, palavra por palavra e nas duas línguas, em
+  `docs/integracao-app/2026-12-07_o_que_as_maquinas_leem.md`). Textos e regras em `site/conteudo.php` e `site/conteudo.en.php` →
+  `'schema'`; o `index.php` monta-os na cabeça da página: **a casa** (`VacationRental`, agora com `@id` `…/#casa`): descrição
+  comprida (`schema.descricao`, com Montemor-o-Novo, o distrito de Évora, as distâncias, a N2, a A6, a ecopista e para que serve),
+  `addressRegion` = «Évora» (`inc/factos.php` → `morada.distrito`; era «Alentejo»), `containedInPlace` (Montemor-o-Novo → Distrito
+  de Évora → Alentejo), `hasMap`, `additionalProperty` (as cinco distâncias de `distancias` e os acessos) · **a página** (bloco
+  novo `WebPage`): `about` → a casa, `mentions` (doze lugares; sete com a página da Wikipédia conferida), `keywords` (as pesquisas a
+  que a casa responde: 13 em português, 12 em inglês) · **a localização da página** (`geo.region` PT-07, `geo.placename`,
+  `geo.position`, `ICBM`; `inc/factos.php` → `geo_regiao`) · **`llms.txt`**: «## Para quem procura» e «### If you are looking for»,
+  sete pesquisas com a resposta verdadeira a cada uma. O título e a descrição que aparecem no Google ficam os da V13.
+  **(2) «Casa para 8-10 pessoas»:** a lotação continua a ser a dos factos (camas para 8; `occupancy.maxValue` 8; o painel deixa
+  escolher até 8). «8 a 10 pessoas» entra como termo de pesquisa, **sempre na mesma frase que «camas para 8»** (descrição, pesquisas e
+  `llms.txt`, nas duas línguas), e nenhuma frase promete 9 ou 10. **Por confirmar pelo Diogo:** se a casa recebe mesmo 9 ou 10
+  pessoas (aí passa a facto e escreve-se). Nota minha, por conferir: julgo que a lei do alojamento local deixa uma moradia com 4
+  quartos ter lotação até 10 (dois por quarto e mais dois na sala); a lotação registada do 126450/AL não a conheço e não a fui
+  procurar. Pode ser daí que vem o «8-10» dele.
+  **(3) A prova de que a página não mudou** (antes de lhe pedir o «Lança»): a V13 (`c44f6c8`) e a V14 abertas lado a lado no
+  computador de testes, nas duas línguas, a 390 e a 1280: os mesmos 197 textos, 462 descrições e rótulos, 281 fotografias, 40
+  ligações, 15 listas de fotografias em grande, os mesmos textos do `site.js` e 1 738 elementos; só muda a linha «Ensaio · versão
+  14». Ferramentas novas: `demo/ferramentas/site/versao/o-que-se-ve.cjs` e `comparar-o-que-se-ve.py` (a ordem das fotografias de
+  algumas faixas muda em cada visita, por isso comparam conjuntos e não ordens; a V13 contra si mesma dá igual).
+  **(4) Testes:** `demo/ferramentas/site/conferir-maquinas.php` (novo, na bateria, bloco «versão 14»): os termos na cabeça das duas
+  páginas e no `llms.txt`; lotação = factos; «8 a 10» sempre com «camas para 8» e nenhuma promessa de 9 ou 10; as perguntas do
+  `FAQPage` iguais às de «Antes de chegar»; os termos novos fora do corpo da página; sem texto escondido; sem `meta keywords`.
+  Provado com cinco erros postos de propósito numa cópia (falhou nos cinco). `verificar-site.yml` avisa se os dados não estiverem no
+  servidor. Bateria local verde (Chromium, do princípio ao fim, sem avisos PHP); «Capturas» n.º 110 verde em Chromium e em WebKit (16 minutos).
+  **(5) O que não se fez, e porquê** (está no documento, secção 8): texto escondido na página · `meta keywords` · perguntas a mais
+  no `FAQPage` · instruções aos assistentes · mexer nas descrições das fotografias (leem-se ao abrir em grande).
+  **(6) Factos de geografia pública** (FACTOS.md, secção 5; conferidos pela Wikipédia através da pesquisa, porque a rede da sessão
+  não abre a Wikipédia): Montemor-o-Novo é um concelho do distrito de Évora (PT-07) e fica na A6 (Marateca–Caia) e na N2. As páginas
+  de referência usadas: en `Montemor-o-Novo`, pt `Évora_(Portugal)` (a pt `Évora` simples não é o artigo da cidade), en `Évora`, pt
+  `Distrito_de_Évora`, en `Évora_District`, pt `EN2` (é esse o título, não `Estrada_Nacional_2`), pt `A6_(autoestrada)`, en
+  `A6_motorway_(Portugal)`, pt `Castelo_de_Montemor-o-Novo`, pt `Templo_romano_de_Évora`. Alentejo, Lisboa, a ecopista, Alqueva e
+  Comporta vão só com o nome (páginas por conferir).
+  **(7) «Quando alguém está a passar na zona»:** quem vai na estrada procura no mapa do telemóvel, e o mapa lê a ficha do negócio
+  (Google, Apple, Bing), não o site. O texto para a ficha (583 caracteres em português, 531 em inglês; o limite do Google é 750,
+  sem ligações), a ligação com `?utm_source=googlemaps` e os atributos a marcar estão na secção 7 do documento. São painéis do
+  Diogo. **Dito-lhe numa linha; não lhe pedi nada.** Enviada na conversa uma folha de duas páginas com os termos que ficaram
+  (`2026-12-07_o_que_o_site_diz_as_maquinas.pdf`; fica só na pasta de trabalho; faz-se com `pandoc` e o `pdf-folha.cjs`).
+  **(8) No GitHub:** commit `a03f29a` (a versão 14) → «Capturas» n.º 110 verde → **ensaio a seco do deploy n.º 44** (run 47789364069), lido de ponta a ponta: versão 14 nova em «novo» (a etiqueta `novo-v14` nasce no envio a sério); mudam de conteúdo só `conteudo.php`, `conteudo.en.php`, `index.php`, `llms.txt`, `versao.json` e `inc/factos.php`; os outros 361 ficheiros só pela data; nada entra nem sai; 77 735 732 bytes, iguais ao byte à pasta `site/` (367 ficheiros); **nada enviado.** **O envio a sério (será o n.º 45) espera o «Lança».** O commit que junta este registo só mexe em documentos: `site/` fica igual ao do ensaio n.º 44.
+  **Deploys do site:** … 42 ensaio · 43 real (V13) · **44 ensaio**.
+  **Lições:** (a) depois de meses de afinação por olho, perguntar «entra mais uma pergunta na página?» é reabrir o que ele fechou:
+  o que é técnico (motores de busca, assistentes) resolve-se onde não se vê e mostra-se feito; (b) uma resposta com quatro secções e
+  três pedidos esconde a única coisa que ele tinha de fazer («Aplicar 2 ficheiros»): primeiro a decisão ou o pedido, sozinho; o
+  resto em documento; (c) antes de citar uma página da Wikipédia confere-se o título (dois dos que eu dava por certos estavam
+  errados); (d) a hora da máquina anda devagar: `date -u` antes de escrever horas.
+  **No dia do «Lança» da V14:** conferir a data (hoje 7/12; noutro dia, acertá-la em `site/versao.json`, no título da ficha `### V14 · …` e
+  em `versoes.json`, e refazer as capturas do rodapé em `docs/versoes/v14/` e `v14/en/`) · «Capturas» verde do commit que estiver em
+  `main` · ensaio a seco e envio a sério para `novo.` · ler o registo · «Verificar o site (só lê)» (será a n.º 14; passa a conferir os
+  dados para as máquinas e o `llms.txt`) · escrever na ficha e em `versoes.json` a data, o n.º do deploy, o commit completo e a etiqueta
+  `novo-v14` (a V13 passa a «esteve no ar de 7/12 a …»).
+  **Por dizer pelo Diogo:** «Lança» da V14 · **«Aplicar 2 ficheiros» na app (continua por fazer; é o que trava o pedido de ensaio e o
+  envio para o endereço a sério)** · se a casa recebe 9 ou 10 pessoas · quando calhar, a ficha do Google (texto pronto) · o resto de
+  antes (as quatro perguntas aos assistentes, o Vrbo e o Booking, o Livro de Reclamações, o repositório privado, `?medir=nao`, o Word
+  do inglês). **Deixou de estar em aberto:** a pergunta «Onde fica o Monte?» (não entra) · o título e a descrição da V13 (ficam: são
+  do que não se vê). **Próxima sugestão: S37.**
