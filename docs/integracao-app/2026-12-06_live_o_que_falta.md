@@ -236,12 +236,23 @@ saltar para o Linktree.
    linhas `app` e `novo` já têm). Só essa linha. Não se toca nas do correio (MX e TXT) nem nas de `app` e `novo`. O `www` é um
    atalho para o endereço e vai atrás sozinho. Se a linha não estiver lá tal e qual (por exemplo, se o painel mostrar um
    «redirecionamento» para o Linktree em vez de um registo A), não mexer: uma captura desse ecrã e eu digo onde é.
-2. **O certificado.** Uns 20 minutos depois, no painel do alojamento (onde se criou o `novo.`): `montecasabranca.pt` → «Gerir»
-   → Let's Encrypt → «Reemitir certificado». Até sair, quem abrir o endereço pode ver um aviso do browser durante uns minutos.
+2. **O certificado.** Uns 15 minutos depois, no painel do alojamento (`wlcp.amen.pt`, o do `novo.`), em Local → «Domínios e
+   SSL», no site `montecasabranca.pt`. **Pelas capturas do Diogo de 7/12 (22h52), aí o certificado não está só por emitir: está
+   desligado** («Visão geral do SSL»: Let's Encrypt «Desativado», validade «Não aplicável»; «Configurações SSL»: HTTPS desligado,
+   HTTP/2 e «Forcing HTTPS» ligados). Por isso, em vez de «Reemitir certificado»: o botão azul «+» de «Visão geral do SSL» para
+   ligar o Let's Encrypt e, a seguir, o interruptor «HTTPS». Só resulta depois de o registo do endereço apontar para o
+   alojamento. Até sair, quem abrir o endereço pode ver um aviso do browser durante uns minutos.
 3. **Dizer-me «feito».** Eu verifico pelo endereço a sério (certificado, `http` e `www`, as duas línguas, fotografias,
    calendário, conta) e escrevo o registo.
 
 **Desfaz-se** repondo `81.88.53.38` na mesma linha: o Linktree volta em cerca de 15 minutos. O correio não muda em nenhum dos casos.
+
+**Onde NÃO é (capturas do Diogo, 7/12 às 22h52, «É por aqui?»):** o painel do alojamento (`wlcp.amen.pt`; separadores Visão
+geral · Local · Segurança · Avançado) não tem os registos de DNS. Tem, no site `montecasabranca.pt` (caminho `/www`, com
+`www.` como «Alias»), a janela «Endereços IP», que só diz para onde apontar: IPv4 `213.158.93.89` (confirma o número) e IPv6
+`2a01:8107:fff0:10c2:0:2:b160:1d7f`, com a frase «deve criar os registos A(AAA) necessários, apontando para o endereço IP
+abaixo». Os registos mudam-se na gestão do **domínio**, noutra parte da área de cliente da Amen (uma tabela com linhas A,
+CNAME, MX e TXT); ainda não vi esse ecrã. O registo IPv6 (AAAA) não é preciso: `app` e `novo` também não o têm.
 
 **Um cuidado ao olhar:** a máquina antiga manda para o Linktree com um salto «permanente» (301), que os browsers decoram. No
 telemóvel e no computador de quem já abriu o endereço (os do Diogo incluídos), `montecasabranca.pt` pode continuar a ir dar ao

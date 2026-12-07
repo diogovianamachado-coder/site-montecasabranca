@@ -2507,3 +2507,15 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   sério é a 92: está dito na última folha · «Capturas» n.º 115 (o commit das ferramentas do inglês, bateria inteira) ficou
   verde em Chromium e em WebKit.
   **Por dizer pelo Diogo:** o Word corrigido, quando quiser · «feito» ao registo do endereço na Amen · o resto de antes.
+  **7/12 (23h15) · seis capturas do painel da Amen e «É por aqui?»** (tiradas às 22h52, em `wlcp.amen.pt`). **Resposta: ainda
+  não.** É o painel do **alojamento** (Visão geral · Local: Instalar CMS, Domínios e SSL, FTP, SSH, Base de dados, Backups,
+  Registros e estatísticas · Segurança: Filtros da Web, Autopatch, Pastas seguras · Avançado: Configurações do PHP, Desempenho e
+  cache, Cronjobs, Índice e páginas de erro). O que mostra do site `montecasabranca.pt`: caminho `/www`; `montecasabranca.pt`
+  «Hoved» e `www.` «Alias», os dois ligados; **Let's Encrypt «Desativado»** (validade «Não aplicável»); **HTTPS desligado**,
+  HTTP/2 e «Forcing HTTPS» ligados; e a janela «Endereços IP» com IPv4 `213.158.93.89` e IPv6
+  `2a01:8107:fff0:10c2:0:2:b160:1d7f` e a frase «deve criar os registos A(AAA) necessários, apontando para o endereço IP
+  abaixo». **O registo A não se muda aí:** muda-se na gestão do domínio (DNS), noutra parte da área de cliente da Amen, que
+  ainda não vi; pedi-lhe a captura dessa tabela antes de mexer. **Correção ao que lhe tinha dito:** no site principal o
+  certificado não é «Reemitir» (como foi no `novo.`, onde o Let's Encrypt vinha «Habilitado»); é ligar o Let's Encrypt no «+»
+  azul de «Visão geral do SSL» e depois o interruptor «HTTPS», e só depois de o registo apontar para o alojamento. O registo
+  IPv6 não é preciso. Secção 11 do documento do live atualizada.
