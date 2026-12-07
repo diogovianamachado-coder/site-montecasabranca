@@ -2357,3 +2357,10 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   antes (as quatro perguntas aos assistentes, o Vrbo e o Booking, o Livro de Reclamações, o repositório privado, `?medir=nao`, o Word
   do inglês). **Deixou de estar em aberto:** a pergunta «Onde fica o Monte?» (não entra) · o título e a descrição da V13 (ficam: são
   do que não se vê). **Próxima sugestão: S37.**
+  **7/12 (09h26) · «Implrtante»** (uma palavra só, chegada no fim da minha resposta; escrita antes de a ler): lida como o fim da frase
+  anterior, que tinha ficado em «portanto» («Este é um processo de pesquisa, portanto importante»). **Fica como prioridade dele: a casa
+  ser encontrada nas pesquisas, por localização (quem passa na zona) e por Évora.** Não é um «Lança». Respondido em poucas linhas, com
+  a ordem do que pesa: 1.º o site estar em `montecasabranca.pt` (hoje as pesquisas não o conhecem; falta o «Aplicar 2 ficheiros» dele na
+  app, e depois o passo da Amen) · 2.º os termos escondidos (V14, pronta, à espera do «Lança») · 3.º a ficha do Google (texto pronto).
+  Para o fecho da sessão, como sugestão e não antes (ele não quer propostas de alteração agora): páginas à parte só para quem chega
+  pela pesquisa («casa perto de Évora para grupos», «onde ficar em Montemor-o-Novo», «uma paragem na N2»), sem tocar na página aprovada.
