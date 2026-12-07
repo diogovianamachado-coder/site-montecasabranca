@@ -419,6 +419,21 @@ jobs:
           done
           echo "::error::o site não respondeu em $SITE_URL"; exit 1
 
+      # Versão 12: o contador guarda um ficheiro por dia em cache/medida/. A verificação acima pediu a página com o curl, que o site
+      # conta como um robô: se o ficheiro de hoje existe, o contador consegue escrever no servidor. Diz só sim ou não (os números
+      # do contador nunca vêm para este registo). Só informa.
+      - name: O contador consegue escrever no servidor? (só diz sim ou não)
+        if: ${{ env.DRY_RUN == '0' }}
+        run: |
+          set +e; set -u
+          SSH="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes $DEPLOY_USER@$DEPLOY_HOST"
+          DIA=$(TZ=Europe/Lisbon date +%F)
+          if $SSH "test -s '$SITE_PATH/cache/medida/$DIA.jsonl'"; then
+            echo "o contador está a escrever no servidor (há registo de hoje) OK"
+          else
+            echo "::warning::o contador ainda não escreveu nada hoje em cache/medida/ (a pasta cache/ pode não deixar escrever); os pedidos de datas e a página não dependem disto"
+          fi
+
       # A etiqueta marca o commit que foi mesmo para o servidor: é o registo de que «a versão N é isto». Falhar aqui não desfaz o envio.
       - name: Etiquetar a versão publicada (novo-v<N> ou raiz-v<N>)
         if: ${{ env.DRY_RUN == '0' }}
