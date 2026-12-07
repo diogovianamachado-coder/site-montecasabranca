@@ -212,3 +212,45 @@ frase exata da página fica por ler pelo Diogo ou pelo contabilista.
 | **Teste de captação pelos assistentes, por locais.** | Feito a 7/12, como linha de base antes do live: `2026-12-07_teste_captacao_llm_linha_de_base.md`. Pelo nome o Monte encontra-se (Booking, Airbnb, município); por local, em português, não aparece; em inglês, na pesquisa funda, sai em primeiro pelo anúncio do Airbnb. Por causa do teste, o título e a descrição da página portuguesa passaram a dizer «Évora» (versão 13). Repete-se duas e seis semanas depois de o endereço mudar. |
 | **A demo fica ativa para comparar.** | Regra: **`novo.montecasabranca.pt` continua no ar depois de o site ir para o endereço a sério**, fora dos motores de busca, como hoje. Cada versão continua a ir primeiro a `novo.` e só depois ao endereço a sério; os dois sítios têm pastas, configuração e contagens separadas (na app, «montecasabranca.pt» e «o ensaio» vêem-se à parte). Nada a fazer: é como o envio já está feito. |
 | **«Lança»** | Era o da app, que eu tinha pedido: **envio da app n.º 161, 7/12 às 00h28** (portas #189, #190 e #191 e o KPI do site, #201). Logo a seguir o ensaio passou a receber da app o calendário a sério e a conta («Verificar o site (só lê)» n.º 12). Para os pedidos entrarem na app faltava ele aplicar os dois SQL (… → Dados técnicos → Versão → «Aplicar 2 ficheiros») e um envio do site para `novo.`, que liga a chave. **O envio foi o da versão 13 (n.º 43, 7/12 às 07h55): a chave ficou ligada**, e a conferência disse que a app «ainda não guarda pedidos», isto é, **os dois SQL continuam por aplicar**. Depois de aplicados: o pedido de ensaio de ponta a ponta (workflow «Pedido de ensaio (escreve na app)») e, a seguir, o envio para a pasta do endereço a sério. |
+
+## 11. O site na pasta do endereço a sério (7/12/2026, 22h08–22h30) e o passo que falta
+
+O Diogo mandou a captura da app com os dois SQL aplicados («Aplicados: 2026-12-06_191_site_pedidos.sql (3 comandos) ·
+2026-12-07_201_site_medidas.sql (1 comando).» · «Tudo aplicado · 8 ficheiros») e a palavra «Lanca». Com a resposta n.º 6 dele de
+6/12 («Podes avançar quando estiver pronto. Não é necessário esperar.»), a cadeia da secção 4 seguiu até ao fim do que é meu.
+
+| Passo | O que aconteceu |
+|---|---|
+| **A versão 14 no ensaio** | Ensaio a seco n.º 45 e envio n.º 46 (22h15), etiqueta `novo-v14`. A conferência do envio disse «a app aceita a chave do site e já guarda pedidos». «Verificar o site (só lê)» n.º 14: tudo certo, 312 fotografias. |
+| **Um pedido de ponta a ponta** | Workflow «Pedido de ensaio (escreve na app)», corrida n.º 1 (22h19), feito ao `novo.`: 16 → 18/fev/2027, 2 pessoas, 680 € (a conta veio da app). O site respondeu «Recebemos o vosso pedido para 16–18/fev/2027 (n.º 1)». **Entrou na app com o n.º 1**: Avisos → «Pedidos do site», nome «ENSAIO do site (podes ignorar)»; desfaz-se com «Ignorar». O aviso no telemóvel fica para depois das 8h (a app cala os avisos das 22h às 8h). |
+| **O site na pasta do endereço a sério** | Ensaio a seco n.º 47 e envio n.º 48 (22h22), com a confirmação escrita, etiqueta `raiz-v14`. A pasta só tinha a página de espera do painel, que ficou onde estava (sem efeito) e com cópia em `cache/antes-do-site-20261207-222228/`. Entraram os 367 ficheiros; nada foi apagado. A configuração foi escrita pelo envio (calendário a sério) e a chave dos pedidos veio da app, dentro do servidor. |
+| **A verificação dessa pasta** | «Verificar o site (só lê)» n.º 15, pedida diretamente à máquina do alojamento (213.158.93.89): página nas duas línguas, sem a linha do ensaio e sem `noindex`; `robots.txt` a deixar entrar e a apontar o mapa do site; `http://` e `www.` a irem dar a `https://montecasabranca.pt/`; calendário e conta a virem da app; 312 fotografias. |
+
+**O que o público vê agora:** o mesmo de ontem. `montecasabranca.pt` continua a apontar para a máquina antiga (81.88.53.38) e a
+saltar para o Linktree.
+
+### O passo do Diogo, no painel da Amen
+
+1. **O registo do endereço.** Nos registos de DNS do domínio `montecasabranca.pt`, a linha do tipo **A** do próprio domínio
+   (aparece como `montecasabranca.pt` ou `@`), que hoje tem **`81.88.53.38`**, passa a **`213.158.93.89`** (o número que as
+   linhas `app` e `novo` já têm). Só essa linha. Não se toca nas do correio (MX e TXT) nem nas de `app` e `novo`. O `www` é um
+   atalho para o endereço e vai atrás sozinho. Se a linha não estiver lá tal e qual (por exemplo, se o painel mostrar um
+   «redirecionamento» para o Linktree em vez de um registo A), não mexer: uma captura desse ecrã e eu digo onde é.
+2. **O certificado.** Uns 20 minutos depois, no painel do alojamento (onde se criou o `novo.`): `montecasabranca.pt` → «Gerir»
+   → Let's Encrypt → «Reemitir certificado». Até sair, quem abrir o endereço pode ver um aviso do browser durante uns minutos.
+3. **Dizer-me «feito».** Eu verifico pelo endereço a sério (certificado, `http` e `www`, as duas línguas, fotografias,
+   calendário, conta) e escrevo o registo.
+
+**Desfaz-se** repondo `81.88.53.38` na mesma linha: o Linktree volta em cerca de 15 minutos. O correio não muda em nenhum dos casos.
+
+### Depois de o endereço abrir o site (meu, salvo onde diz Diogo)
+
+- Verificação pelo endereço a sério e registo («O que está em cada sítio», `versoes.json`).
+- **Diogo:** abrir `montecasabranca.pt/?medir=nao` uma vez em cada aparelho dele, para não se contar a si.
+- As pesquisas: Google Search Console e Bing Webmaster Tools (precisam da conta dele e da prova de que o domínio é dele; o mapa
+  do site é `https://montecasabranca.pt/sitemap.xml`); o aviso direto aos motores de busca (IndexNow) pede um ficheiro-chave
+  dentro do site, logo uma versão 15 só técnica, primeiro no ensaio e depois no endereço a sério.
+- As ligações com `?utm_source=` (Instagram, ficha do Google, o Linktree enquanto existir), para o KPI «Site» da app saber de
+  onde vêm as visitas.
+- Repetir o teste de captação pelos assistentes duas e seis semanas depois.
+- A página de espera do painel (`index.html`) continua na pasta, sem efeito; tira-se quando calhar.

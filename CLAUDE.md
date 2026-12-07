@@ -2364,3 +2364,92 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   app, e depois o passo da Amen) · 2.º os termos escondidos (V14, pronta, à espera do «Lança») · 3.º a ficha do Google (texto pronto).
   Para o fecho da sessão, como sugestão e não antes (ele não quer propostas de alteração agora): páginas à parte só para quem chega
   pela pesquisa («casa perto de Évora para grupos», «onde ficar em Montemor-o-Novo», «uma paragem na N2»), sem tocar na página aprovada.
+
+- **7/12/2026 (22h08–22h35, hora de Lisboa) · «APLICAR 2 FICHEIROS» FEITO PELO DIOGO E «Lanca» · A VERSÃO 14 ESTÁ NO AR EM
+  `novo.montecasabranca.pt` (deploy n.º 46, commit `0ad9ee4`, etiqueta `novo-v14`) · O PRIMEIRO PEDIDO DO SITE ENTROU NA APP (o de
+  ensaio, n.º 1) · O SITE ESTÁ NA PASTA DO ENDEREÇO A SÉRIO (deploy n.º 48, etiqueta `raiz-v14`) e ainda não se vê: falta o Diogo
+  mudar o registo do endereço no painel da Amen.**
+  **(0) O que ele mandou** (22h08): uma captura da app, … → Dados técnicos → Versão, com «Aplicados: 2026-12-06_191_site_pedidos.sql
+  (3 comandos) · 2026-12-07_201_site_medidas.sql (1 comando).», «Deploy n.º 161 · 7/dez/2026 às 00:27 · 403b75f», PHP 8.4.28 e
+  «SQL das etapas · Tudo aplicado · 8 ficheiros»; e a palavra «Lanca». **Lido assim:** os dois SQL da app estão aplicados (era o
+  passo dele que travava a cadeia); «Lança» = a versão 14 para o ensaio; e, pela resposta n.º 6 de 6/12 («Podes avançar quando
+  estiver pronto. Não é necessário esperar.») e pelo que lhe tinha escrito de manhã («a seguir faço um pedido de ensaio […] a
+  seguir levo o site para a pasta do endereço a sério e digo-te o passo da Amen»), a cadeia seguiu até à pasta do endereço a
+  sério. O que muda o que o público vê (o registo do endereço na Amen) continua a ser dele.
+  **(1) A versão 14 no ensaio.** Antes: `date -u` (22h10, ainda 7/12, a data da versão), `main` = `0ad9ee4`, «Capturas» n.º 112
+  verde. **Ensaio a seco n.º 45** (run 47931722361), lido: mudam de conteúdo só os 6 ficheiros esperados (`conteudo.php`,
+  `conteudo.en.php`, `index.php`, `llms.txt`, `versao.json`, `inc/factos.php`), 361 só pela data, nada entra nem sai, 77 735 732
+  bytes iguais ao byte à pasta `site/` → **envio a sério n.º 46** (run 47931903767), às 22h15: lista igual; `config.php` ficou
+  como estava; **«chave: a app aceita a chave do site e já guarda pedidos (porta dos pedidos a postos)»**; HTTP 200 à primeira;
+  médias do tempo à primeira; calendário e conta a virem da app; `/en/` em inglês; `noindex`, `robots.txt` de bloqueio e
+  «Ensaio · versão 14» OK; **etiqueta `novo-v14` criada pelo próprio deploy** → **«Verificar o site (só lê)», corrida n.º 14**
+  (run 47932140604): página portuguesa em 1,0 s (196 776 bytes), inglesa em 1,0 s (201 112 bytes); «o que só as máquinas leem
+  (Évora, Montemor-o-Novo, as pesquisas) está na cabeça das duas páginas OK»; «os termos novos não estão no que se vê OK»;
+  `llms.txt` com as pesquisas nas duas línguas; as 312 fotografias respondem todas; portas em cerca de 0,5 s; certificado do
+  ensaio válido até 6/2/2027.
+  **(2) O pedido de ensaio de ponta a ponta** (workflow «Pedido de ensaio (escreve na app)», corrida n.º 1, run 47932818478, às
+  22h19, feito ao `novo.`, com a confirmação escrita «pedido de ensaio»; o Diogo tinha sido avisado duas vezes de manhã e aplicou
+  os SQL a seguir): escolheu 16 → 18/fev/2027 pelo calendário da app, pediu a conta ao site (680 €, `fonte: app`) e fez o pedido
+  como o formulário. O site respondeu «Recebemos o vosso pedido para 16–18/fev/2027 (n.º 1). O Diogo responde em breve por
+  WhatsApp ou email.» **«O PEDIDO ENTROU NA APP com o n.º 1».** Está em Avisos → «Pedidos do site», com o nome «ENSAIO do site
+  (podes ignorar)»; desfaz-se com «Ignorar». **O aviso no telemóvel não tocou à noite:** na app, o aviso de um pedido do site não
+  é «urgente» e, das 22h às 8h, fica em fila até à primeira ronda depois das 8h (8h10); sai mesmo que o cartão já tenha sido
+  ignorado entretanto (`lib/site.php` → `sitePedidoPush()`, `lib/push.php` → `pushNoite()`; lido, não mexido).
+  **(3) O site na pasta do endereço a sério.** **Ensaio a seco n.º 47** (run 47933092971, destino raiz): travões da raiz OK (não
+  é um subsite, não é a pasta-mãe, não tem a app lá dentro); a pasta tinha uma só coisa, `index.html`, 691 bytes, de 5/8/2026 (a
+  página de espera do painel); entrariam os 367 ficheiros em 16 pastas, nada sairia; versão 14 nova em «raiz» → **envio a sério
+  n.º 48** (run 47933256129, com `confirmar_raiz: montecasabranca.pt`), às 22h22: «guardados 1 ficheiros do cimo da pasta em
+  cache/antes-do-site-20261207-222228»; 77 174 600 bytes enviados; `config.php` escrito pelo envio (`SITE_URL` =
+  `https://montecasabranca.pt`, calendário de exemplo desligado); «chave: a chave da app ficou escrita no config.php do site» e
+  «a app aceita a chave do site e já guarda pedidos»; a verificação foi feita diretamente na máquina do alojamento («o endereço
+  a sério ainda aponta para outra máquina (81.88.53.38)»): HTTP 200 à primeira (**a regra `DirectoryIndex index.php` do
+  `.htaccess` ganha à página de espera, que ficou na pasta**), sem `noindex`, `robots.txt` a deixar entrar e a apontar o sitemap,
+  sem a linha do ensaio, calendário a sério; **etiqueta `raiz-v14` criada pelo próprio deploy** → **«Verificar o site (só lê)»,
+  corrida n.º 15** (run 47933500108, destino raiz, `maquina=213.158.93.89`): página em 0,5 s (196 451 bytes) e inglesa em 0,6 s
+  (200 773 bytes); sem `X-Robots-Tag`; `sitemap.xml` e `llms.txt` a responder; endereço canónico `https://montecasabranca.pt/`;
+  `http://montecasabranca.pt/`, `http://www.` e `https://www.` vão todos dar a `https://montecasabranca.pt/` (o `www` por 301,
+  com o caminho inteiro); as 312 fotografias respondem todas; portas em cerca de 0,3 s; o certificado que a máquina mostra para
+  esses nomes é o dela (válido até 20/10/2027), não o do endereço: **o certificado do endereço só pode ser emitido depois de o
+  registo mudar.** Não se fez um segundo pedido de ensaio pela raiz (a conferência da chave já prova a ligação à app e o código é
+  o mesmo do ensaio; um segundo cartão era só ruído para o Diogo).
+  **(4) Onde está a cadeia.** 1 app enviada ✓ · 2 SQL aplicados ✓ (Diogo, 7/12, cerca das 22h05) · 3 chave ligada ✓ (ensaio e
+  raiz) · 4 pedido de ensaio dentro da app ✓ · 5 site na pasta do endereço a sério, verificado ✓ · **6 o Diogo muda o registo do
+  endereço na Amen** (o registo do tipo A de `montecasabranca.pt`, que hoje tem `81.88.53.38`, passa a `213.158.93.89`; nada mais:
+  nem as linhas do correio, MX e TXT, nem as de `app` e `novo`; o `www` é um atalho para o endereço e vai atrás) **e, uns 20
+  minutos depois, manda emitir o certificado** (painel do alojamento → `montecasabranca.pt` → «Gerir» → Let's Encrypt → «Reemitir
+  certificado», como fez no `novo.`) · 7 eu verifico pelo endereço a sério e trato do que vem depois. **Desfaz-se** repondo o
+  número antigo (o Linktree volta em cerca de 15 minutos). Não sei em que ecrã do painel da Amen está o registo (nunca vi o do
+  DNS): por isso lhe pedi a captura se a linha não estiver lá tal e qual.
+  **(5) No dia em que ele disser «feito»:** 1.º «Sonda do endereço (só lê)» (o endereço já aponta para `213.158.93.89`?) · 2.º
+  «Verificar o site (só lê)», destino raiz, **sem** `maquina` (certificado válido para `montecasabranca.pt` e `www.`; `http` e
+  `www`; página nas duas línguas; fotografias; portas) · 3.º escrever no REGISTO («O que está em cada sítio») e em `versoes.json`
+  que o endereço já abre o site, com a hora · 4.º dizer-lhe para abrir `montecasabranca.pt/?medir=nao` uma vez em cada aparelho
+  dele (o contador do endereço a sério é à parte do do ensaio) · 5.º as pesquisas, que são a prioridade dele: Google Search
+  Console e Bing Webmaster Tools (precisam dele: a conta e a prova de que o domínio é dele; o mapa do site é
+  `https://montecasabranca.pt/sitemap.xml`), e o aviso direto aos motores (IndexNow), que pede um ficheiro-chave dentro do site,
+  logo uma versão 15 só técnica, primeiro no ensaio e depois no endereço a sério · 6.º as ligações com `?utm_source=` (Instagram,
+  ficha do Google, o Linktree enquanto existir) · 7.º repetir o teste de captação pelos assistentes duas e seis semanas depois ·
+  8.º um pedido de ensaio pelo endereço a sério só se alguma coisa na verificação o pedir, e com ele avisado.
+  **(6) Registo.** Ficha da V14 «Publicada» (ensaio e pasta do endereço a sério), a V13 «esteve no ar em `novo.` a 7/12, das
+  07h55 às 22h15», a linha nova «O que está em cada sítio» por baixo de «## Versões», e `versoes.json` com `commit` e
+  `commit_raiz` (`0ad9ee445b23b97e4f7c2b05f1784b65019141e2`), `etiqueta` `novo-v14` e `etiqueta_raiz` `raiz-v14`. Secção 11 em
+  `docs/integracao-app/2026-12-06_live_o_que_falta.md`. Na memória da app: os SQL aplicados, o pedido n.º 1 e o estado do site.
+  **A partir daqui qualquer mudança em `site/` é a versão 15:** vai primeiro ao ensaio («Lança») e só depois ao endereço a sério
+  (com palavras dele que o digam e o campo `confirmar_raiz`); o `novo.` fica no ar para comparar.
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · 36 real · 37 ensaio · 38 real · 39 ensaio a seco para a raiz · 40 ensaio · 41 real · 42 ensaio · 43 real ·
+  44–45 ensaios · **46 real (V14 no ensaio)** · 47 ensaio a seco para a raiz · **48 real para a pasta do endereço a sério (V14)**.
+  «Verificar o site (só lê)»: 15 corridas. «Pedido de ensaio (escreve na app)»: 1 corrida.
+  **Lições:** (a) sete corridas seguidas (ensaio, envio e verificação do ensaio, o pedido, e ensaio, envio e verificação da raiz) fizeram-se em doze minutos
+  porque nenhuma pediu um commit pelo meio: o registo escreve-se no fim, num só commit; (b) antes de dizer ao Diogo «vai tocar-te
+  o telemóvel», ler na app a regra da noite: depois das 22h não toca; (c) a página de espera do painel não atrapalha (o
+  `.htaccess` do site manda na entrada), mas `…/index.html` escrito à mão ainda a mostra: tira-se da pasta quando calhar, não é
+  urgente (a cópia está guardada); (d) o que é do Diogo fazer num painel que eu nunca vi diz-se pelo que ele tem de procurar (a
+  linha, o número de hoje, o número novo, o que não tocar) e pede-se a captura se não bater; (e) os registos destas corridas são
+  públicos (o repositório continua público): mostram os períodos ocupados do calendário (que o site já mostra a qualquer
+  visitante), nunca nomes, contactos nem a chave.
+  **Por dizer pelo Diogo:** **«feito» ao registo do endereço na Amen (e ao certificado)** · se a casa recebe 9 ou 10 pessoas ·
+  tocar em «Ignorar» no cartão do ensaio, quando o vir · passar o repositório a privado (é ele) · quando calhar, a ficha do Google
+  (texto pronto) · o Livro de Reclamações no endereço a sério · o Word do inglês · o resto de antes. **Para o fecho da sessão:**
+  S37 (páginas à parte só para quem chega pela pesquisa). **Próxima sugestão: S37.**

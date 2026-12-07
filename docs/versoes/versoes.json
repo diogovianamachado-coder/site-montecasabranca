@@ -73,14 +73,16 @@
  },
  "13": {
   "data": "7/12/2026",
-  "estado": "a que está no ar em novo.",
+  "estado": "esteve no ar em novo. a 7/12/2026 (07h55 às 22h15)",
   "commit": "c44f6c86701c47b00279ebef1e8bde4b3ec67e06",
   "etiqueta": "novo-v13"
  },
  "14": {
   "data": "7/12/2026",
-  "estado": "por publicar (em main; espera o «Lança»)",
-  "commit": "",
-  "etiqueta": ""
+  "estado": "a que está no ar em novo. e a que está na pasta do endereço a sério (montecasabranca.pt; o endereço ainda aponta para a máquina antiga até o Diogo mudar o registo na Amen)",
+  "commit": "0ad9ee445b23b97e4f7c2b05f1784b65019141e2",
+  "etiqueta": "novo-v14",
+  "commit_raiz": "0ad9ee445b23b97e4f7c2b05f1784b65019141e2",
+  "etiqueta_raiz": "raiz-v14"
  }
 }

@@ -44,12 +44,49 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
+**O que está em cada sítio (7/12/2026, 22h30):** no ensaio (`novo.montecasabranca.pt`), a versão 14 · na pasta do endereço a
+sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, etiqueta `raiz-v14`); o endereço ainda aponta para a
+máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
+endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.
+
 ### V14 · 7/12/2026 · os termos de pesquisa só no que as máquinas leem; a página que se vê não muda
 
-- **Por publicar** (em `main`, commit `a03f29a`; espera o «Lança» do Diogo). A que está no ar em `novo.` continua a ser a V13.
-  Testes «Capturas» n.º 110 verdes em Chromium e em WebKit. **Ensaio a seco do deploy n.º 44** (7/12/2026, 09h23), lido: mudam de
-  conteúdo só 6 ficheiros (`conteudo.php`, `conteudo.en.php`, `index.php`, `llms.txt`, `versao.json`, `inc/factos.php`); nada
-  entra nem sai; 77 735 732 bytes, iguais ao byte à pasta `site/` (367 ficheiros); nada foi enviado.
+- **Publicada no ensaio:** 7/12/2026, às 22h15 (hora de Lisboa): deploy do site n.º 46 (o n.º 45 foi o ensaio a seco; o n.º 44, de
+  manhã, também), commit `0ad9ee4` (o `site/` é o do commit `a03f29a`), **etiqueta `novo-v14`**. É a que está no ar em `novo.`, em
+  português e em inglês. Face à V13 mudaram de conteúdo 6 ficheiros (`conteudo.php`, `conteudo.en.php`, `index.php`, `llms.txt`,
+  `versao.json`, `inc/factos.php`); nada entrou nem saiu; 77 735 732 bytes, iguais ao byte à pasta `site/` (367 ficheiros); a
+  lista do envio foi igual à do ensaio. Testes «Capturas» n.º 110 (a bateria inteira, em Chromium e em WebKit) e n.º 112 (o
+  commit enviado) verdes. Veio com o «Lança» do Diogo de 7/12 (22h08), escrito por baixo da captura da app com os dois SQL
+  aplicados.
+- **Verificação depois do envio:** HTTP 200 à primeira; mostra «Ensaio · versão 14 · 07/12/2026»; fora dos motores de busca nas
+  duas línguas; **«a app aceita a chave do site e já guarda pedidos»**; o calendário e a conta vêm da app. «Verificar o site (só
+  lê)», corrida n.º 14: página portuguesa em 1,0 s (196 776 bytes) e inglesa em 1,0 s (201 112 bytes), a apontarem uma para a
+  outra; o que só as máquinas leem está na cabeça das duas páginas e não está no que se vê; `llms.txt` com as pesquisas nas duas
+  línguas; as 312 fotografias respondem todas; previsão, conta, calendário e médias em cerca de 0,5 s cada; certificado do ensaio
+  válido até 6/2/2027.
+- **O pedido de ensaio de ponta a ponta** (workflow «Pedido de ensaio (escreve na app)», corrida n.º 1, 7/12 às 22h19, feito ao
+  `novo.`): duas noites livres escolhidas pelo calendário que vem da app (16 → 18/fev/2027, 2 pessoas), a conta pedida ao site
+  (680 €, a vir da app) e o pedido feito como o formulário faz. O site respondeu «Recebemos o vosso pedido para 16–18/fev/2027
+  (n.º 1). O Diogo responde em breve por WhatsApp ou email.» **O pedido entrou na app com o n.º 1**: está em Avisos → «Pedidos do
+  site», com o nome «ENSAIO do site (podes ignorar)», e desfaz-se com «Ignorar». O aviso no telemóvel fica em fila até às 8h (a
+  app cala os avisos das 22h às 8h). É o primeiro pedido que alguma vez entrou na app pelo site.
+- **Na pasta do endereço a sério (`montecasabranca.pt`), pela primeira vez:** 7/12/2026, às 22h22: deploy do site n.º 48 (o
+  n.º 47 foi o ensaio a seco), com a confirmação escrita no campo `confirmar_raiz`, o mesmo commit `0ad9ee4`, **etiqueta
+  `raiz-v14`**. A pasta só tinha a página de espera do painel (`index.html`, 691 bytes, de 5/8/2026): ficou onde estava, sem
+  efeito, e com cópia em `cache/antes-do-site-20261207-222228/`. Entraram os 367 ficheiros do site, em 16 pastas; nada foi
+  apagado. O `config.php` foi escrito pelo envio (com o calendário de exemplo desligado) e a chave dos pedidos foi lida da app
+  dentro do servidor. **O público ainda não vê nada:** o endereço continua a apontar para a máquina antiga (81.88.53.38), a do
+  salto para o Linktree; mudar o registo no painel da Amen é do Diogo. Enviado ao abrigo da resposta n.º 6 do Diogo de 6/12
+  («Podes avançar quando estiver pronto. Não é necessário esperar.») e do que lhe disse de manhã («a seguir levo o site para a
+  pasta do endereço a sério e digo-te o passo da Amen»), com a cadeia completa: app enviada, SQL aplicados, chave ligada, pedido
+  de ensaio dentro da app.
+- **Verificação da pasta do endereço a sério** (pedida diretamente à máquina do alojamento, 213.158.93.89, sem validar o
+  certificado, que ainda não existe para esse nome): HTTP 200 à primeira; sem a linha do ensaio, sem `noindex` e sem o cabeçalho
+  `X-Robots-Tag`; `robots.txt` a deixar entrar e a apontar o `sitemap.xml`; `sitemap.xml` e `llms.txt` a responder; endereço
+  canónico `https://montecasabranca.pt/`; quem escreve `http://` ou `www.` vai dar a `https://montecasabranca.pt/` (o `www` com
+  o caminho inteiro, por 301); calendário a sério (não o de exemplo) e conta, os dois a virem da app; «a app aceita a chave do
+  site e já guarda pedidos»; página portuguesa em 0,5 s (196 451 bytes) e inglesa em 0,6 s (200 773 bytes); as 312 fotografias
+  respondem todas; o contador a postos e a escrever. «Verificar o site (só lê)», corrida n.º 15.
 - **De onde vem:** as palavras do Diogo de 7/12/2026 (manhã), depois de ler o teste de captação pelos assistentes e as minhas
   perguntas: «Não estou a perceber as tuas perguntas de alteração. Queres alterar o site? Depois de meses atrás da versão final?
   Não vai acontecer. Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa
@@ -116,7 +153,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 ### V13 · 7/12/2026 · o contador sem se anunciar na página, e «Évora» no que os motores de busca leem
 
 - **Publicada:** 7/12/2026, às 07h55 (hora de Lisboa): deploy do site n.º 43 (o n.º 42 foi o ensaio a seco), commit `c44f6c8`,
-  **etiqueta `novo-v13`**. É a que está no ar em `novo.`, em português e em inglês. Face à V12 mudaram de conteúdo 5 ficheiros
+  **etiqueta `novo-v13`**. **Esteve no ar em `novo.` a 7/12/2026, das 07h55 às 22h15** (seguiu-se a versão 14), em português e em inglês. Face à V12 mudaram de conteúdo 5 ficheiros
   (`conteudo.php`, `conteudo.en.php`, `llms.txt`, `versao.json`, `partes/contactos.php`); nada entrou nem saiu; 77 721 415 bytes,
   iguais ao byte à pasta `site/` (367 ficheiros); a lista do envio foi igual à do ensaio. Testes «Capturas» n.º 108 verdes em
   Chromium e em WebKit.
