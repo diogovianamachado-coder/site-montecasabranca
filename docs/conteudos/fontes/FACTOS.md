@@ -145,6 +145,13 @@ Por noite, casa inteira (8 pessoas), limpeza de 180 € à parte, uma por estadi
 - ✓ Reguengo, Montemor-o-Novo, Alentejo (ver a decisão de 25/10 na secção 1: «Reguengo» só na morada postal; as palavras da zona são Évora, Alentejo, Montemor-o-Novo e Alqueva). Portal do município: `visitmontemornovo.com` (Início → Ficar → Monte Casa Branca) já aponta para o domínio.
 - ✓ Distâncias (texto do Diogo de 2022, MyBestHotel): **centro de Montemor-o-Novo 3 km · Évora 25 min · Lisboa 1 h · Comporta 50 min ·
   Alqueva 1 h · Badajoz 1 h 20**. Na EN2. **?** aeroporto de Lisboa (≈ 1 h 15?).
+- ✓ **Geografia pública, para o que só as máquinas leem (versão 14 do site, 7/12/2026; conferida nesse dia pelas páginas da Wikipédia,
+  através da pesquisa; não vem do Diogo):** Montemor-o-Novo é um concelho do **distrito de Évora** (código PT-07) · fica na **A6**, a
+  autoestrada entre Lisboa e Évora (Marateca–Caia), e na Estrada Nacional 2. **Não se diz** a que distância a casa fica da saída da
+  autoestrada (não se sabe). Na página não se escreve «distrito de Évora» nem «A6»: vão só na cabeça do HTML e no `llms.txt`.
+- **?** **«Casa para 8-10 pessoas» (Diogo, 7/12/2026):** entra como termo de pesquisa, sempre ao lado de «camas para 8» (✓ acima:
+  «A casa tem camas para 8»; berço a pedido ✓). **Por confirmar pelo Diogo:** a casa recebe mesmo 9 ou 10 pessoas (camas a mais,
+  crianças)? Se sim, passa a facto e escreve-se; até lá nenhuma frase promete mais de 8.
 - ✓ Matéria para a página «Onde fica», já escrita em 2022 e reaproveitável: Évora e as ruelas dentro das muralhas · um dia de praia na Comporta ·
   Alqueva, «a maior bacia da Europa» · Badajoz · «sempre se volta para um fim de dia na piscina a admirar o pôr do sol».
 - ✗ O que o Diogo recomenda à volta (5 a 8 linhas): Évora (património mundial), Montemor (castelo, Convento de S. Domingos), Arraiolos

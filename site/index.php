@@ -50,12 +50,34 @@ foreach ($C['galeria']['albuns'] as $al) {
 }
 $imagens = array_values(array_unique($imagens));
 $m = $F['morada'];
+// Versão 14 (7/12/2026): os termos de pesquisa vão SÓ no que as máquinas leem (esta cabeça da página e o llms.txt); o que se vê não
+// muda. Diogo: «Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa para
+// 8-10 pessoas. […] quando alguém está a passar na zona ou quando procura para ir a Évora.» Os textos e as regras estão em
+// conteudo.php → 'schema'. Aqui juntam-se: a descrição comprida, o distrito (Évora) na morada, onde a casa está (Montemor-o-Novo →
+// distrito de Évora → Alentejo), as distâncias, os lugares de que a página fala e as pesquisas a que a casa responde.
+$S = $C['schema'];
+$comFactos = fn(string $t): string => strtr($t, ['{piscina}' => $F['piscina'], '{quartos}' => (string)$F['quartos'], '{capacidade}' => (string)$F['capacidade']]);
+$lugarLd = function (array $l): array {
+    $n = ['@type' => $l['tipo'], 'name' => $l['nome']];
+    if (!empty($l['ref'])) $n['sameAs'] = count($l['ref']) === 1 ? $l['ref'][0] : $l['ref'];
+    return $n;
+};
+$dentroDe = null;   // do maior para o mais pequeno, cada um dentro do anterior
+foreach (array_reverse($S['dentro_de']) as $k) {
+    $n = $lugarLd($S['lugares'][$k]);
+    if ($dentroDe !== null) $n['containedInPlace'] = $dentroDe;
+    $dentroDe = $n;
+}
+$localizacao = array_map(fn($d) => ['@type' => 'PropertyValue', 'name' => str_replace('{lugar}', $d['lugar'], $S['distancia']), 'value' => $d['valor']], $F['distancias']);
+foreach ($S['localizacao'] as $p) $localizacao[] = ['@type' => 'PropertyValue', 'name' => $p[0], 'value' => $p[1]];
+$CASA_ID = $SITE . '/#casa';   // a mesma casa nas duas línguas
 $jsonld = [
-    ['@context' => 'https://schema.org', '@type' => ['VacationRental', 'LodgingBusiness'],
-        'name' => $F['nome'], 'url' => $URL[$LINGUA], 'image' => $imagens, 'description' => $C['descricao'],
+    ['@context' => 'https://schema.org', '@type' => ['VacationRental', 'LodgingBusiness'], '@id' => $CASA_ID,
+        'name' => $F['nome'], 'url' => $URL[$LINGUA], 'image' => $imagens, 'description' => $comFactos($S['descricao']),
         'telephone' => $F['telefone'], 'email' => $F['email'],
-        'address' => ['@type' => 'PostalAddress', 'streetAddress' => $m['rua'], 'addressLocality' => $m['localidade'] . ', ' . $m['concelho'], 'postalCode' => $m['codigo_postal'], 'addressRegion' => $m['regiao'], 'addressCountry' => $m['pais']],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => $m['rua'], 'addressLocality' => $m['localidade'] . ', ' . $m['concelho'], 'postalCode' => $m['codigo_postal'], 'addressRegion' => $m['distrito'], 'addressCountry' => $m['pais']],
         'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $F['coordenadas']['lat'], 'longitude' => $F['coordenadas']['lon']],
+        'hasMap' => $F['ligacoes']['maps'], 'containedInPlace' => $dentroDe, 'additionalProperty' => $localizacao,
         'checkinTime' => $F['check_in'], 'checkoutTime' => $F['check_out'],
         'numberOfRooms' => $F['quartos'], 'numberOfBedrooms' => $F['quartos'],
         'numberOfBathroomsTotal' => $F['casas_de_banho'] + $F['wc_social'], 'numberOfFullBathrooms' => $F['casas_de_banho'], 'numberOfPartialBathrooms' => $F['wc_social'],
@@ -67,8 +89,14 @@ $jsonld = [
         'identifier' => ['@type' => 'PropertyValue', 'name' => $C['schema']['registo'], 'value' => $F['registo_al']],
         'sameAs' => [$F['ligacoes']['airbnb'], $F['ligacoes']['booking'], $F['ligacoes']['vrbo'], $F['ligacoes']['instagram']],
         'inLanguage' => $C['lingua']['codigo']],
+    // As perguntas são as que se veem em «Antes de chegar», nem mais uma: os motores de busca pedem que estas se leiam na página.
     ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'inLanguage' => $C['lingua']['codigo'],
         'mainEntity' => array_map(fn($p) => ['@type' => 'Question', 'name' => $p[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $p[1]]], $PERGUNTAS)],
+    // A página: de que casa fala, de que lugares fala e a que pesquisas responde (versão 14).
+    ['@context' => 'https://schema.org', '@type' => 'WebPage', '@id' => $URL[$LINGUA] . '#pagina', 'url' => $URL[$LINGUA],
+        'name' => $C['titulo'], 'description' => $C['descricao'], 'inLanguage' => $C['lingua']['codigo'],
+        'about' => ['@id' => $CASA_ID], 'mentions' => array_values(array_map($lugarLd, $S['lugares'])),
+        'keywords' => implode(', ', array_map($comFactos, $S['palavras']))],
 ];
 ?>
 <!doctype html>
@@ -86,6 +114,12 @@ $jsonld = [
 <link rel="alternate" hreflang="pt-PT" href="<?= e($URL['pt']) ?>">
 <link rel="alternate" hreflang="en" href="<?= e($URL['en']) ?>">
 <link rel="alternate" hreflang="x-default" href="<?= e($URL['en']) ?>">
+<?php // Onde fica a casa, para os motores de busca que leem a localização da página (versão 14; não se vê): distrito de Évora,
+      // Montemor-o-Novo e as coordenadas. ?>
+<meta name="geo.region" content="<?= e($F['geo_regiao']) ?>">
+<meta name="geo.placename" content="<?= e($m['concelho'] . ', ' . $m['distrito'] . ', ' . $m['regiao']) ?>">
+<meta name="geo.position" content="<?= e($F['coordenadas']['lat'] . ';' . $F['coordenadas']['lon']) ?>">
+<meta name="ICBM" content="<?= e($F['coordenadas']['lat'] . ', ' . $F['coordenadas']['lon']) ?>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($C['titulo']) ?>">
 <meta property="og:description" content="<?= e($C['descricao']) ?>">

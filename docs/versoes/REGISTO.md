@@ -44,6 +44,72 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ## Versões
 
+### V14 · 7/12/2026 · os termos de pesquisa só no que as máquinas leem; a página que se vê não muda
+
+- **Por publicar** (em `main`; espera o «Lança» do Diogo). A que está no ar em `novo.` continua a ser a V13.
+- **De onde vem:** as palavras do Diogo de 7/12/2026 (manhã), depois de ler o teste de captação pelos assistentes e as minhas
+  perguntas: «Não estou a perceber as tuas perguntas de alteração. Queres alterar o site? Depois de meses atrás da versão final?
+  Não vai acontecer. Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa
+  para 8-10 pessoas. Da para fazer este tipo de associação? Preciso que a das a entre em pesquisas ou por localização, ou seja
+  quando alguém está a passar na zona ou quando procura para ir a Évora. Este é um processo de pesquisa portanto» («a das a» = «a
+  casa»). Fica como regra: **a página que se vê é a versão final; o que for para os motores de busca e os assistentes vai onde
+  não se vê.** A pergunta «Onde fica o Monte?», que eu tinha proposto para «Antes de chegar», não entra.
+- **O que se vê de diferente na página: nada.** Provado antes de publicar: a página da V13 (commit `c44f6c8`) e a da V14, abertas
+  lado a lado no computador de testes, em português e em inglês, a 390 e a 1280 de largura, têm os mesmos 197 textos, as mesmas
+  462 descrições e rótulos, as mesmas 281 fotografias, as mesmas 40 ligações, as mesmas 15 listas de fotografias em grande, os
+  mesmos textos do `site.js` e o mesmo número de elementos (1 738). A única linha diferente é a do ensaio («Ensaio · versão 14»).
+  Ferramentas novas, para repetir a prova em qualquer versão: `demo/ferramentas/site/versao/o-que-se-ve.cjs` (põe por escrito
+  tudo o que se vê numa página) e `comparar-o-que-se-ve.py` (compara duas).
+
+| N.º | Parte | O que mudou | O que o Diogo achou |
+|---|---|---|---|
+| — | Toda a página | Nada à vista. | por dizer |
+
+- **O que mudou, e só as máquinas leem** (a cabeça do HTML e o `llms.txt`; os textos estão em `site/conteudo.php` e
+  `site/conteudo.en.php` → `'schema'`, e lado a lado em `docs/integracao-app/2026-12-07_o_que_as_maquinas_leem.md`):
+  1. **A casa, nos dados estruturados:** uma descrição comprida, com Montemor-o-Novo, o distrito de Évora, o Alentejo, as
+     distâncias (3 km do centro, 25 minutos de Évora, 1 hora de Lisboa), a Estrada Nacional 2, a A6 e a Ecopista do Montado, e para
+     que serve (base para visitar Évora, fim de semana a partir de Lisboa, paragem de duas noites na N2); o **distrito («Évora»)
+     na morada** (estava «Alentejo»); onde a casa está (Montemor-o-Novo → Distrito de Évora → Alentejo); o mapa; as cinco
+     distâncias da página, uma a uma, e os acessos.
+  2. **A página, nos dados estruturados (bloco novo):** de que casa fala; de que lugares fala (doze: Évora, Montemor-o-Novo, o
+     distrito, o Alentejo, Lisboa, a N2, a A6, a ecopista, o castelo de Montemor-o-Novo, o templo romano de Évora, Alqueva e
+     Comporta), com a página de referência de cada um quando foi possível conferi-la; e **as pesquisas a que a casa responde**
+     (treze em português, doze em inglês: «casa com piscina perto de Évora», «onde ficar entre Lisboa e Évora», «onde ficar na
+     Estrada Nacional 2», «casa para grupos de 8 a 10 pessoas (camas para 8)»…).
+  3. **A localização da página:** quatro etiquetas na cabeça (o código do distrito de Évora, «Montemor-o-Novo, Évora, Alentejo» e
+     as coordenadas da casa).
+  4. **O `llms.txt`:** uma secção nova, «Para quem procura» (e «If you are looking for», em inglês), com sete pesquisas e a
+     resposta verdadeira a cada uma: casa perto de Évora para um grupo · casa para 8 a 10 pessoas · onde ficar em
+     Montemor-o-Novo · entre Lisboa e Évora, ou a caminho de Évora · uma paragem na N2 · casa com piscina que aceita animais ·
+     fim de semana perto de Lisboa.
+- **«Casa para 8-10 pessoas»:** dá para fazer a associação, com uma regra. A lotação continua a ser a dos factos (**camas para
+  8**; nos dados da casa, 8). «8 a 10 pessoas» entra como termo de pesquisa e vai **sempre ao lado de «camas para 8»** (e «berço a
+  pedido»), para um assistente não responder a ninguém que a casa leva dez. Nenhuma frase promete 9 ou 10 pessoas. Se o Diogo
+  aceitar mesmo 9 ou 10 pessoas, muda-se `inc/factos.php` e as frases, e passa a dizer-se.
+- **O que não se fez, e porquê:** texto escondido dentro da página (letras invisíveis ou blocos fora do ecrã): os motores de
+  busca tratam-no como fraude e podem tirar o site dos resultados · a etiqueta antiga de palavras-chave (`meta keywords`): o
+  Google ignora-a e o Bing desconfia dela · perguntas a mais nos dados das perguntas (`FAQPage`): só podem lá estar as que se
+  leem na página · o título e a descrição que aparecem no Google ficam os da V13 · as descrições das fotografias não mudam (leem-se
+  ao abrir a fotografia em grande, logo são página).
+- **Factos novos, de geografia pública** (conferidos a 7/12 pelas páginas da Wikipédia, através da pesquisa; escritos no
+  `FACTOS.md`, secção 5): Montemor-o-Novo é um concelho do **distrito de Évora** · fica na **A6**, a autoestrada entre Lisboa e
+  Évora (Marateca–Caia). Nada disto diz a que distância a casa fica da saída da autoestrada.
+- **Decisões minhas, ditas ao Diogo:** os textos escondidos (estão todos no documento, nas duas línguas) · a regra do «8 a 10» ·
+  o distrito na morada dos dados · «villa» nas pesquisas em inglês (é a palavra por que se procura lá fora; na página não aparece).
+- **O inglês:** a página inglesa também não muda à vista; os dados para as máquinas têm o mesmo em inglês. O Word que o Diogo tem
+  para rever não muda de números (estes textos não são da página).
+- **Testes:** `demo/ferramentas/site/conferir-maquinas.php` (novo, na bateria): falha se faltarem os termos na cabeça de uma das
+  páginas ou no `llms.txt`; se a lotação deixar de ser a dos factos; se «8 a 10» aparecer sem «camas para 8» ou alguma frase
+  prometer 9 ou 10 pessoas; se as perguntas dadas aos motores de busca não forem as da página; se um dos termos novos aparecer no
+  corpo da página; ou se houver texto escondido dentro dela. Provado com cinco erros postos de propósito numa cópia (falhou nos
+  cinco). A verificação do servidor («Verificar o site (só lê)») passa a avisar se os dados não estiverem lá.
+- **Capturas:** `docs/versoes/v14/` e `v14/en/` (iguais às da V13, como tem de ser; só muda o número no rodapé do ensaio).
+- **O que isto faz e o que não faz:** ajuda as máquinas a ligar a casa a Évora, a Montemor-o-Novo e aos grupos de 8. Só conta
+  quando o site estiver no endereço a sério (o `novo.` está fora dos motores de busca). E quem «está a passar na zona» procura
+  sobretudo no mapa do telemóvel: aí manda a ficha do Google, não o site (o texto para a ficha está no mesmo documento, pronto a
+  colar).
+
 ### V13 · 7/12/2026 · o contador sem se anunciar na página, e «Évora» no que os motores de busca leem
 
 - **Publicada:** 7/12/2026, às 07h55 (hora de Lisboa): deploy do site n.º 43 (o n.º 42 foi o ensaio a seco), commit `c44f6c8`,

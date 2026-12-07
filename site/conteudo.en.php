@@ -228,9 +228,44 @@ return [
             'foto_seguinte' => 'Next photo',
         ],
 
+        // What only machines read (search engines and AI assistants): none of this is shown on the page. Version 14 (7 Dec 2026);
+        // the rules are in conteudo.php → 'schema'. Capacity stays "beds for 8": "8 to 10 people" is a search phrase, never a promise.
         'schema' => [
             'comodidades' => ['Private outdoor swimming pool, {piscina}', 'Air conditioning in every room', 'Fireplace in the library', 'Fully equipped kitchen', 'Parking', 'Pets allowed', 'Self check-in'],
             'registo' => 'Portuguese local accommodation registration (Alojamento Local)',
+            'descricao' => 'Monte Casa Branca is a whole holiday home (a vacation rental villa), let to one group at a time, in Montemor-o-Novo, in the Évora district of the Alentejo, Portugal. '
+                . 'It has {quartos} bedrooms and sleeps {capacidade}, with a private outdoor pool ({piscina}), air conditioning in every room and a fireplace in the library; pets are welcome. '
+                . 'It is 3 km from the centre of Montemor-o-Novo, 25 minutes from Évora and 1 hour from Lisbon; the Ecopista do Montado walking and cycling trail passes the house, and Montemor-o-Novo is on the N2 road and on the A6, the motorway between Lisbon and Évora. '
+                . 'A base for visiting Évora and the Alentejo, for a weekend away from Lisbon, or for a two-night stop on an N2 road trip. '
+                . 'For families and groups of friends: if you are looking for a house for 8 to 10 people, it has beds for {capacidade}, plus a cot on request.',
+            'palavras' => [
+                'holiday home in Montemor-o-Novo',
+                'villa with private pool near Évora',
+                'where to stay near Évora with a group',
+                'whole house with a pool in the Alentejo',
+                'holiday home in Portugal that sleeps {capacidade}',
+                'house for a group of 8 to 10 people (beds for {capacidade})',
+                'family and friends holiday home in Portugal',
+                'pet-friendly holiday home in the Alentejo',
+                'weekend break 1 hour from Lisbon',
+                'where to stay between Lisbon and Évora',
+                'N2 road trip stay in Montemor-o-Novo',
+                'self check-in vacation rental in Portugal',
+            ],
+            'distancia' => 'Driving distance: {lugar}',
+            'localizacao' => [
+                ['Getting here', 'Montemor-o-Novo is on the A6, the motorway between Lisbon and Évora, and on the N2 road (Estrada Nacional 2)'],
+                ['Walking and cycling', 'The Ecopista do Montado trail passes the house'],
+            ],
+            // Only the names that change in English; the reference pages come from conteudo.php.
+            'lugares' => [
+                'distrito' => ['nome' => 'Évora district'],
+                'lisboa' => ['nome' => 'Lisbon'],
+                'n2' => ['nome' => 'N2 road (Estrada Nacional 2)'],
+                'a6' => ['nome' => 'A6, the motorway between Lisbon and Évora'],
+                'castelo' => ['nome' => 'Montemor-o-Novo Castle'],
+                'templo' => ['nome' => 'Roman Temple of Évora'],
+            ],
         ],
 
         'js' => [

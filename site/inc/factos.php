@@ -18,10 +18,14 @@ return [
         'localidade' => 'Reguengo',
         'codigo_postal' => '7050-352',
         'concelho' => 'Montemor-o-Novo',
+        // O distrito não se escreve na página: vai só no que as máquinas leem (dados estruturados e localização da página; versão 14),
+        // para a casa ficar ligada a Évora nas pesquisas por localização. Montemor-o-Novo é um concelho do distrito de Évora.
+        'distrito' => 'Évora',
         'regiao' => 'Alentejo',
         'pais' => 'PT',
     ],
     'coordenadas' => ['lat' => 38.6142917, 'lon' => -8.211253],
+    'geo_regiao' => 'PT-07',          // o código do distrito de Évora (ISO 3166-2), para a localização da página (versão 14; não se vê)
     'telefone' => '+351 962 802 626',
     'whatsapp' => '351962802626',
     'email' => 'geral@montecasabranca.pt',

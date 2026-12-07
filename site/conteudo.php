@@ -629,10 +629,70 @@ return [
     ],
 
     // ---- Dados estruturados (o que os motores de busca e os assistentes leem da casa) ------------
-    // {piscina} é trocado pela medida de inc/factos.php.
+    // NADA DISTO SE VÊ NA PÁGINA: vai na cabeça do HTML, em dados que só as máquinas leem (index.php, JSON-LD).
+    // {piscina}, {quartos} e {capacidade} são trocados pelos valores de inc/factos.php.
+    //
+    // Versão 14 (7/12/2026). Diogo, depois do teste de captação pelos assistentes: «Deixa em off ou escondido os termos que precisam
+    // ser inseridos para serem encontrados pelo llm. Inclui casa para 8-10 pessoas. […] Preciso que a casa entre em pesquisas ou por
+    // localização, ou seja quando alguém está a passar na zona ou quando procura para ir a Évora.» E a página que se vê não muda
+    // («Queres alterar o site? Depois de meses atrás da versão final? Não vai acontecer.»).
+    // Regras deste bloco:
+    // · só factos verdadeiros (FACTOS.md com ✓ e geografia pública): os assistentes repetem o que aqui estiver;
+    // · a lotação é a de inc/factos.php (camas para 8). «8 a 10 pessoas» entra como termo de pesquisa, sempre ao lado de «camas para 8»,
+    //   para ninguém chegar a contar com dez camas;
+    // · nada de texto escondido dentro da página (letras invisíveis, blocos fora do ecrã): os motores de busca castigam-no;
+    // · um texto que mude aqui muda também em conteudo.en.php → 'schema', e no llms.txt («Para quem procura»).
     'schema' => [
         'comodidades' => ['Piscina exterior {piscina}', 'Ar condicionado em todas as divisões', 'Lareira na biblioteca', 'Cozinha equipada', 'Estacionamento', 'Animais de companhia bem-vindos', 'Entrada autónoma, sem receção'],
         'registo' => 'Registo de alojamento local',
+        // A descrição comprida da casa, só para as máquinas (a curta, 'descricao', lá em cima, é a que aparece nos resultados do Google).
+        'descricao' => 'O Monte Casa Branca é uma casa de férias inteira, só para um grupo de cada vez, em Montemor-o-Novo, no distrito de Évora, Alentejo. '
+            . 'Tem {quartos} quartos e camas para {capacidade} pessoas, piscina exterior de {piscina}, ar condicionado em todas as divisões e lareira na biblioteca; os animais de companhia são bem-vindos. '
+            . 'Fica a 3 km do centro de Montemor-o-Novo, a 25 minutos de Évora e a 1 hora de Lisboa; a Ecopista do Montado passa junto à casa, e Montemor-o-Novo fica na Estrada Nacional 2 e na A6, a autoestrada entre Lisboa e Évora. '
+            . 'É uma base para visitar Évora e o Alentejo, para um fim de semana a partir de Lisboa ou para uma paragem de duas noites na N2. '
+            . 'Para famílias e grupos de amigos: quem procura casa para 8 a 10 pessoas encontra aqui camas para {capacidade}, e berço a pedido.',
+        // As pesquisas a que a casa responde (palavras-chave da página, nos dados estruturados).
+        'palavras' => [
+            'casa de férias em Montemor-o-Novo',
+            'alojamento local em Montemor-o-Novo com piscina',
+            'casa com piscina perto de Évora',
+            'onde ficar perto de Évora em grupo',
+            'casa inteira no Alentejo com piscina',
+            'casa para {capacidade} pessoas no Alentejo',
+            'casa para grupos de 8 a 10 pessoas (camas para {capacidade})',
+            'casa para famílias e grupos de amigos',
+            'casa de férias que aceita animais',
+            'fim de semana a 1 hora de Lisboa',
+            'onde ficar entre Lisboa e Évora',
+            'onde ficar na Estrada Nacional 2',
+            'alojamento junto à Ecopista do Montado',
+        ],
+        // As distâncias de inc/factos.php ('distancias'), uma a uma: {lugar} é o nome do lugar.
+        'distancia' => 'Distância de carro: {lugar}',
+        // Mais duas coisas da localização, em pares «nome → valor».
+        'localizacao' => [
+            ['Acessos', 'Montemor-o-Novo fica na A6, a autoestrada entre Lisboa e Évora, e na Estrada Nacional 2 (N2)'],
+            ['A pé e de bicicleta', 'A Ecopista do Montado passa junto à casa'],
+        ],
+        // Os lugares de que a página fala, para as máquinas ligarem a casa a cada um. 'ref' são páginas de referência do lugar
+        // (Wikipédia), conferidas uma a uma a 7/12/2026; um lugar sem página conferida fica só com o nome. Os nomes em inglês estão em
+        // conteudo.en.php (pelas mesmas chaves); as referências são as mesmas nas duas línguas.
+        'lugares' => [
+            'evora' => ['tipo' => 'City', 'nome' => 'Évora', 'ref' => ['https://pt.wikipedia.org/wiki/%C3%89vora_(Portugal)', 'https://en.wikipedia.org/wiki/%C3%89vora']],
+            'montemor' => ['tipo' => 'City', 'nome' => 'Montemor-o-Novo', 'ref' => ['https://en.wikipedia.org/wiki/Montemor-o-Novo']],
+            'distrito' => ['tipo' => 'AdministrativeArea', 'nome' => 'Distrito de Évora', 'ref' => ['https://pt.wikipedia.org/wiki/Distrito_de_%C3%89vora', 'https://en.wikipedia.org/wiki/%C3%89vora_District']],
+            'alentejo' => ['tipo' => 'AdministrativeArea', 'nome' => 'Alentejo', 'ref' => []],
+            'lisboa' => ['tipo' => 'City', 'nome' => 'Lisboa', 'ref' => []],
+            'n2' => ['tipo' => 'Place', 'nome' => 'Estrada Nacional 2 (N2)', 'ref' => ['https://pt.wikipedia.org/wiki/EN2']],
+            'a6' => ['tipo' => 'Place', 'nome' => 'A6, a autoestrada entre Lisboa e Évora', 'ref' => ['https://pt.wikipedia.org/wiki/A6_(autoestrada)', 'https://en.wikipedia.org/wiki/A6_motorway_(Portugal)']],
+            'ecopista' => ['tipo' => 'Place', 'nome' => 'Ecopista do Montado', 'ref' => []],
+            'castelo' => ['tipo' => 'LandmarksOrHistoricalBuildings', 'nome' => 'Castelo de Montemor-o-Novo', 'ref' => ['https://pt.wikipedia.org/wiki/Castelo_de_Montemor-o-Novo']],
+            'templo' => ['tipo' => 'LandmarksOrHistoricalBuildings', 'nome' => 'Templo romano de Évora', 'ref' => ['https://pt.wikipedia.org/wiki/Templo_romano_de_%C3%89vora']],
+            'alqueva' => ['tipo' => 'Place', 'nome' => 'Alqueva', 'ref' => []],
+            'comporta' => ['tipo' => 'Place', 'nome' => 'Comporta', 'ref' => []],
+        ],
+        // Onde a casa está, do mais pequeno para o maior (chaves de 'lugares').
+        'dentro_de' => ['montemor', 'distrito', 'alentejo'],
     ],
 
     // ---- O que o site.js escreve: datas, valores, a conta, o pedido e o tempo ------------------------

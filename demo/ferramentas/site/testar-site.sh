@@ -186,6 +186,14 @@ done
 R=$(curl -sS -X POST -H 'Content-Type: application/json' -d '{"nome":"Ensaio","email":"ok@exemplo.pt","entrada":"2027-05-14","saida":"2027-05-17","pax":6,"preco_mostrado":1170,"lingua":"en"}' http://127.0.0.1:8791/api/prereserva.php)
 grep -q '"ok":true' <<<"$R" && grep -q 'We have received your request for 14 May – 17 May 2027 (no. 7)' <<<"$R" || { echo "FALHOU: o pedido aceite pela app não respondeu com a mensagem dela, em inglês: $R"; exit 1; }
 echo "NIF e linhas da privacidade nas duas línguas OK · Livro de Reclamações preparado e desligado OK · letras do próprio site OK · contador OK · pedido que não se perde OK"
+# Versão 14 (Diogo, 7/12/2026: «Queres alterar o site? Depois de meses atrás da versão final? Não vai acontecer. Deixa em off ou
+# escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa para 8-10 pessoas. […] Preciso que a
+# casa entre em pesquisas ou por localização, ou seja quando alguém está a passar na zona ou quando procura para ir a Évora»): os
+# termos de pesquisa vão só no que as máquinas leem (a cabeça da página e o llms.txt), dizem a verdade (a lotação é a dos factos:
+# «8 a 10 pessoas» vai sempre com «camas para 8») e não aparecem no que se vê; as perguntas dadas aos motores de busca são as da
+# página, nem mais uma; e não há texto escondido dentro da página.
+echo "== versão 14: o que só as máquinas leem"
+php demo/ferramentas/site/conferir-maquinas.php http://127.0.0.1:8791 || exit 1
 echo "== capturas"; node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8791 "$SAIDA" app
 node demo/ferramentas/site/captura-site.cjs http://127.0.0.1:8792 "$SAIDA" semapp
 # Geometria (16/11/2026): o que o iPhone do Diogo mostrou e os testes em Chromium não viam (fotografias em caixas meio vazias, campos das

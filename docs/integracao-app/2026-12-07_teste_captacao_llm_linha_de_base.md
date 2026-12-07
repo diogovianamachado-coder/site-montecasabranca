@@ -144,9 +144,15 @@ mesmos factos em todo o lado (o número do registo, 126450/AL, é o que o distin
 O que entrou na **versão 13** por causa deste teste: o título e a descrição da página portuguesa passaram a dizer «Évora» e
 «animais» (a inglesa já dizia), e o `llms.txt` em português ficou igual ao inglês nas distâncias.
 
-**Uma proposta, à espera do teu sim:** mais uma pergunta em «Antes de chegar», porque os assistentes citam perguntas e respostas
+~~**Uma proposta, à espera do teu sim:** mais uma pergunta em «Antes de chegar», porque os assistentes citam perguntas e respostas
 quase palavra a palavra: **«Onde fica o Monte?»** · «Em Montemor-o-Novo, no Alentejo: a 3 km do centro, a 25 minutos de Évora e
-a 1 hora de Lisboa.» (e a inglesa a condizer).
+a 1 hora de Lisboa.» (e a inglesa a condizer).~~
+
+**Resposta do Diogo (7/12/2026, manhã): não.** «Queres alterar o site? Depois de meses atrás da versão final? Não vai acontecer.
+Deixa em off ou escondido os termos que precisam ser inseridos para serem encontrados pelo llm. Inclui casa para 8-10 pessoas.
+[…] Preciso que a casa entre em pesquisas ou por localização, ou seja quando alguém está a passar na zona ou quando procura para
+ir a Évora.» A página que se vê não muda. O que entrou na **versão 14** foi tudo para onde não se vê (os dados que só as máquinas
+leem e o `llms.txt`): está, palavra por palavra, em `2026-12-07_o_que_as_maquinas_leem.md`.
 
 ---
 
