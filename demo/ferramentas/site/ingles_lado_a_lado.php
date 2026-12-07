@@ -34,8 +34,10 @@ $troca = fn(string $s, array $v): string => str_replace(array_map(fn($k) => '{' 
 
 $n = 0; $html = '';
 $linhas = []; $seccaoAtual = ['titulo' => '', 'nota' => ''];   // para o --json: cada linha com a sua secção
-$seccao = function (string $titulo, string $nota = '') use (&$html, $h, &$seccaoAtual): void {
+$marcas = [];                                                   // onde começa cada secção em $html (para as pôr pela ordem de leitura, no fim)
+$seccao = function (string $titulo, string $nota = '') use (&$html, $h, &$seccaoAtual, &$marcas): void {
     $seccaoAtual = ['titulo' => $titulo, 'nota' => $nota];
+    $marcas[] = ['titulo' => $titulo, 'inicio' => strlen($html)];
     $html .= '</tbody></table><h2>' . $h($titulo) . '</h2>' . ($nota !== '' ? '<p class="nota">' . $h($nota) . '</p>' : '') . '<table><thead><tr><th class="n">n.º</th><th class="o">Onde</th><th>Português</th><th>English</th></tr></thead><tbody>';
 };
 $linha = function (string $onde, ?string $pt, ?string $en, ?string $chave = null) use (&$html, &$n, $h, $negrito, &$linhas, &$seccaoAtual): void {
@@ -177,10 +179,67 @@ $andar = function ($pt, $en) use (&$andar, &$vistas, $linha): void {
 };
 foreach (['inicio', 'momentos', 'regua', 'montemor', 'n2', 'galeria'] as $k) $andar($PT[$k], $EN[$k]);
 
+// ---------------------------------------------------------------------------------------------------------------------
+// O que entrou no site depois do primeiro documento (versões 12 a 14). Estas linhas são feitas DEPOIS de todas as outras, para os
+// números de 1 a $nAntes ficarem os de sempre (o Word e o PDF de 6/12/2026 usavam-nos); na folha aparecem antes do anexo das
+// fotografias (a ordem de leitura acerta-se mais abaixo).
+$nAntes = $n;
+$comFactos = fn(string $t, array $F): string => strtr($t, ['{piscina}' => (string)($F['piscina'] ?? '10 × 5 m'), '{quartos}' => (string)($F['quartos'] ?? ''), '{capacidade}' => (string)($F['capacidade'] ?? '')]);
+
+$seccao('14 · Letra pequena (entrou na versão 12)', 'Vê-se na página: a identificação da firma no fundo do rodapé e a linha por baixo dos botões do pedido de datas.');
+$legal = fn(array $C, array $F, bool $en): string => $F['firma'] . ' · ' . str_replace('{nif}', (string)$F['nif'], $C['contactos']['nif']) . ' · ' . $F['morada']['rua'] . ', ' . $F['morada']['localidade'] . ', '
+    . $F['morada']['codigo_postal'] . ' ' . $F['morada']['concelho'] . ($en ? ', Portugal' : '');
+$linha('Rodapé, letra pequena (firma, NIF e morada)', $legal($PT, $FP, false), $legal($EN, $FE, true));
+$par('Painel das datas: por baixo dos botões do pedido', 'disponibilidade.nota_privacidade');
+$par('Rodapé: Livro de Reclamações (preparada e desligada: hoje não aparece)', 'contactos.livro_reclamacoes');
+
+$seccao('15 · O que só as máquinas leem (entrou na versão 14)', 'Não se vê na página. Está na parte do site que os motores de busca e os assistentes leem, para a casa ser encontrada por Évora, por Montemor-o-Novo e por grupos.');
+$linha('A casa, descrita para as máquinas', $comFactos((string)$PT['schema']['descricao'], $FP), $comFactos((string)$EN['schema']['descricao'], $FE), 'schema.descricao');
+$linha('As pesquisas a que a casa responde', implode(' · ', array_map(fn($x) => $comFactos($x, $FP), $PT['schema']['palavras'])), implode(' · ', array_map(fn($x) => $comFactos($x, $FE), $EN['schema']['palavras'])));
+$par('Rótulo de cada distância ({lugar} é o sítio)', 'schema.distancia');
+foreach ($PT['schema']['localizacao'] as $i => $p) $linha('Acessos ' . ($i + 1), $p[0] . ': ' . $p[1], ($EN['schema']['localizacao'][$i][0] ?? '') . ': ' . ($EN['schema']['localizacao'][$i][1] ?? ''));
+$linha('Os lugares a que a casa fica ligada', implode(' · ', array_column($PT['schema']['lugares'], 'nome')), implode(' · ', array_column($EN['schema']['lugares'], 'nome')));
+
+// O llms.txt: o resumo da casa que os assistentes leem. Tem o português em cima e o inglês por baixo de «## English», com as
+// mesmas partes pela mesma ordem (o inglês tem a mais, no princípio, a linha sobre o nome).
+$seccao('16 · O resumo para os assistentes (ficheiro llms.txt)', 'Não se vê na página. É um ficheiro de texto que os assistentes (ChatGPT, Claude, Copilot) leem para saber o que é a casa.');
+$partesLlms = function (string $t): array {
+    $r = ['resumo' => '', 'geral' => [], 'procura' => [], 'fecho' => '']; $onde = 'geral';
+    foreach (preg_split('/\R/u', $t) as $l) {
+        $l = trim($l);
+        if ($l === '' || preg_match('/^#\s/u', $l)) continue;
+        if (preg_match('/^#{2,3}\s+(Para quem procura|If you are looking for)/u', $l)) { $onde = 'procura'; continue; }
+        if (preg_match('/^#{2,3}\s/u', $l)) continue;
+        if (str_starts_with($l, '> ')) { $r['resumo'] = substr($l, 2); continue; }
+        if (str_starts_with($l, '- ')) { $r[$onde][] = substr($l, 2); continue; }
+        $r['fecho'] = $l;
+    }
+    return $r;
+};
+$llms = (string)file_get_contents($raiz . '/llms.txt');
+$corte = preg_split('/^## English\s*$/mu', $llms, 2);
+$lp = $partesLlms($corte[0] ?? ''); $le = $partesLlms($corte[1] ?? '');
+$linha('Resumo', $lp['resumo'], $le['resumo']);
+$aMais = max(0, count($le['geral']) - count($lp['geral']));          // linhas que só existem em inglês (a do nome), no princípio
+for ($i = 0; $i < $aMais; $i++) $linha('Só em inglês: sobre o nome', '(não existe em português)', $le['geral'][$i]);
+$rotulos = ['Site', 'Contacto', 'Entrada e saída', 'Quartos', 'Animais e estadia mínima', 'À volta', 'Reservas'];
+foreach ($lp['geral'] as $i => $t) $linha(count($lp['geral']) === count($rotulos) ? $rotulos[$i] : 'Linha ' . ($i + 1), $t, $le['geral'][$i + $aMais] ?? null);
+foreach ($lp['procura'] as $i => $t) $linha('Para quem procura, ' . ($i + 1), $t, $le['procura'][$i] ?? null);
+$linha('Última linha', $lp['fecho'], $le['fecho']);
+$novas = $n > $nAntes ? ['de' => $nAntes + 1, 'ate' => $n] : null;
+
+// A ordem de leitura: o anexo das fotografias fica sempre no fim, mesmo tendo números mais baixos do que as secções novas.
+$eAnexo = fn(string $t): int => str_starts_with($t, 'Anexo') ? 1 : 0;
+$pedacos = [];
+foreach ($marcas as $i => $m) $pedacos[] = ['titulo' => $m['titulo'], 'html' => substr($html, $m['inicio'], ($marcas[$i + 1]['inicio'] ?? strlen($html)) - $m['inicio'])];
+usort($pedacos, fn($a, $b) => $eAnexo($a['titulo']) <=> $eAnexo($b['titulo']));      // o usort do PHP 8 mantém a ordem dos iguais
+$html = implode('', array_column($pedacos, 'html'));
+usort($linhas, fn($a, $b) => $eAnexo($a['seccao']) <=> $eAnexo($b['seccao']));
+
 $html = preg_replace('#^</tbody></table>#', '', $html) . '</tbody></table>';
 $data = DateTimeImmutable::createFromFormat('!Y-m-d', (string)($versao['data'] ?? '')) ?: new DateTimeImmutable();
 if (in_array('--json', $argv ?? [], true)) {
-    echo json_encode(['versao' => (int)($versao['versao'] ?? 0), 'data' => $data->format('d/m/Y'), 'total' => $n, 'procura' => $procura, 'linhas' => $linhas],
+    echo json_encode(['versao' => (int)($versao['versao'] ?? 0), 'data' => $data->format('d/m/Y'), 'total' => $n, 'novas' => $novas, 'procura' => $procura, 'linhas' => $linhas],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), "\n";
     exit;
 }
@@ -217,6 +276,9 @@ if (in_array('--json', $argv ?? [], true)) {
   <p><strong>Como ler.</strong> À esquerda o que o site diz em português; à direita o que diz em inglês, no mesmo sítio. Cada linha tem um número: para mudar, basta dizeres «linha 23: …».</p>
   <p><strong>Como foi escrito.</strong> Não é tradução à letra: frases curtas, no tom do site, em inglês britânico. Os nomes ficam como são (Monte Casa Branca, Montemor-o-Novo, Alentejo, Évora, Ecopista do Montado); «o Monte» é «the Monte» e a Nacional 2 é «the N2». Só Lisboa passa a Lisbon.</p>
   <p><strong>A negrito, na coluna inglesa:</strong> as expressões por que se procura em inglês (no Google e nos assistentes), postas onde cabem com naturalidade.</p>
+<?php if ($novas): ?>
+  <p><strong>O que é novo.</strong> As linhas <?= (int)$novas['de'] ?> a <?= (int)$novas['ate'] ?> (secções 14, 15 e 16) entraram no site depois do primeiro documento, de 6/12/2026. Os números das outras linhas são os mesmos de então.</p>
+<?php endif; ?>
 </div>
 <?= $html ?>
 </body>

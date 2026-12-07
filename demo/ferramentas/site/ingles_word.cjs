@@ -82,6 +82,8 @@ const passos = [
 for (const [a, b] of passos) corpo.push(new Paragraph({ numbering: { reference: 'passos', level: 0 }, spacing: { before: 0, after: 80 }, children: [
   new TextRun({ text: a, bold: true, size: 22, font: LETRA, color: TINTA }), new TextRun({ text: b, size: 22, font: LETRA, color: TINTA })] }));
 corpo.push(new Paragraph({ spacing: { before: 120, after: 0 }, children: [new TextRun({ text: `As linhas das descrições das fotografias (o anexo, no fim) não se veem na página: são lidas pelos motores de busca, pelos assistentes e pelos leitores de ecrã.`, size: 20, color: CINZA, font: LETRA })] }));
+// O que entrou no site depois do primeiro documento (o gerador diz de que número a que número): os números antigos não mudam.
+if (D.novas) corpo.push(new Paragraph({ spacing: { before: 120, after: 0 }, children: [new TextRun({ text: `As linhas ${D.novas.de} a ${D.novas.ate} (secções 14, 15 e 16) entraram no site depois do primeiro documento, de 6/12/2026. Os números das outras linhas são os mesmos de então.`, size: 20, color: CINZA, font: LETRA })] }));
 
 for (const s of seccoes) {
   corpo.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: s.titulo })] }));

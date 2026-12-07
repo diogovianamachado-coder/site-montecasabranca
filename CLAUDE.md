@@ -2460,3 +2460,25 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   Diogo (e de quem já abriu o endereço) podem continuar a ir dar ao Linktree durante uns dias: **o primeiro olhar faz-se numa
   janela privada**, e a prova que conta é a minha verificação pelo endereço a sério. Certificados lidos: endereço na máquina antiga
   até 28/1/2027 · ensaio até 6/2/2027 · **app até 7/1/2027** (reler a meio de dezembro: o alojamento costuma renovar sozinho).
+  **7/12 (22h36–22h50) · «Devolve de novo os ficheiros em inglês para verificar as tradições. Texto pdf com o português e ingles e o
+  word em inglês para correção.»** («tradições» = «traduções».) Antes disso mandou uma captura da conversa e perguntou «O que
+  quer dizer esta mensagem? Tem alguma ação minha que devo fazer?»: era a faixa da aplicação do Claude sobre as definições de
+  privacidade da conta dele (nada a ver com o site; fecha-se no X; nenhuma ação). **Os dois ficheiros foram refeitos a partir do
+  site como está (versão 14) e enviados na conversa:** `docs/conteudos/2026-12-07_ingles_ao_lado_do_portugues.pdf` (18 páginas) e
+  `.docx` (28 páginas, A4 deitado, cinco colunas, o inglês para escrever por cima), com a base `.linhas.json` ao lado. **339
+  linhas:** as 313 do documento de 6/12 **com os mesmos números** (só mudou o português das linhas 1 e 2, o título e a descrição
+  da versão 13) e **26 novas, que nunca tinham sido mostradas lado a lado:** 314 a 316, a letra pequena da versão 12 (rodapé com
+  o NIF, privacidade do pedido, Livro de Reclamações preparado e desligado) · 317 a 322, o que só as máquinas leem da versão 14
+  (a descrição comprida, as pesquisas, os acessos, os lugares) · 323 a 339, o ficheiro `llms.txt` inteiro. No documento, as
+  secções novas (14, 15 e 16) vêm antes do anexo das fotografias, que continua no fim com os números 158 a 313.
+  **Ferramenta:** `demo/ferramentas/site/ingles_lado_a_lado.php` faz as linhas novas depois de todas as outras (para os números
+  antigos não mudarem) e põe as secções pela ordem de leitura no fim; diz no `--json` quais são as novas (`novas: {de, ate}`), e o
+  `ingles_word.cjs` escreve essa frase no cimo do Word. **Regra daqui em diante: um texto novo entra no fim da numeração, nunca
+  no meio.** Conferido: o Word passa na validação, lido de volta contra a base dá zero mudanças, e o Word antigo (6/12) lido
+  contra a base nova só acusa o português das linhas 1 e 2 e a falta das 26 novas; por isso **a base para ler qualquer Word
+  devolvido é a `2026-12-07_….linhas.json`**. Os três ficheiros de 3/12 ficam no repositório como registo (são os da versão
+  11). Quando o Word voltar: `python3 demo/ferramentas/site/ingles_do_word.py <devolvido.docx>
+  docs/conteudos/2026-12-07_ingles_ao_lado_do_portugues.linhas.json`; aplicar à mão em `site/conteudo.en.php` (e no
+  `site/llms.txt` e em `conteudo.en.php` → `'schema'` para as linhas 317 a 339, onde a bateria exige que «8 to 10» venha sempre
+  com «beds for 8»); mostrar-lhe antes de publicar; é uma versão nova (a 15), primeiro no ensaio e depois no endereço a sério.
+  **Por dizer pelo Diogo:** o Word corrigido, quando quiser · «feito» ao registo do endereço na Amen · o resto de antes.

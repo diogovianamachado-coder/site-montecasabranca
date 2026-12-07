@@ -1,5 +1,12 @@
 # Inglês · as linhas novas da versão 12 (7/12/2026)
 
+> **Desde 7/12/2026 (noite) estas linhas já estão nos documentos do inglês.** O Diogo pediu os ficheiros outra vez e foram
+> refeitos a partir do site como está (versão 14): `2026-12-07_ingles_ao_lado_do_portugues.pdf`, `.docx` e `.linhas.json`, com
+> 339 linhas. As linhas 1 a 313 têm os números de sempre; as novas são a 314 (rodapé, com o NIF), a 315 (privacidade do pedido),
+> a 316 (Livro de Reclamações, preparada e desligada), as 317 a 322 (o que só as máquinas leem, versão 14) e as 323 a 339 (o
+> ficheiro `llms.txt`). **A base para ler um Word devolvido é a `2026-12-07_….linhas.json`**; serve também para o Word de 6/12,
+> que tem os mesmos números até à 313 (só as linhas 1 e 2 trazem o português antigo). O que se segue fica como registo.
+
 A versão 12 juntou três textos à página. Não estão no Word que o Diogo tem para rever
 (`2026-12-03_ingles_ao_lado_do_portugues.docx`): os números das linhas desse Word ficam como estão. Estas três revêem-se aqui.
 
