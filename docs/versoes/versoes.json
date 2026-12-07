@@ -67,14 +67,14 @@
  },
  "12": {
   "data": "7/12/2026",
-  "estado": "a que está no ar em novo.",
+  "estado": "esteve no ar em novo. a 7/12/2026 (00h14 às 07h55)",
   "commit": "5a850a48e3f254c2d4afbc7048df3741ee02b70c",
   "etiqueta": "novo-v12"
  },
  "13": {
   "data": "7/12/2026",
-  "estado": "por publicar (em main; com o «Lança» de 7/12)",
-  "commit": "",
-  "etiqueta": ""
+  "estado": "a que está no ar em novo.",
+  "commit": "c44f6c86701c47b00279ebef1e8bde4b3ec67e06",
+  "etiqueta": "novo-v13"
  }
 }

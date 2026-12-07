@@ -72,7 +72,7 @@ O que se tira daqui:
 - **As páginas que os assistentes leem são quase todas de plataformas** (Expedia e os seus parceiros, Airbnb, Vrbo, Booking) e de
   sites de comparação. Em 16 perguntas não apareceu **um único site próprio de uma casa**. Um site com os factos todos em texto
   fica quase sozinho como fonte direta.
-- **É nomeado quem tem as palavras da pergunta no título do anúncio.** O «Monte Alentejano» aparece em seis perguntas porque o
+- **É nomeado quem tem as palavras da pergunta no título do anúncio.** O «Monte Alentejano» é nomeado em cinco perguntas porque o
   anúncio se chama «Monte Alentejano for 8 people, ideal for children, we accept animals». O «Casa Koya» aparece porque o título
   diz «1h from Lisbon».
 - **O anúncio do Airbnb do Monte já faz esse trabalho em inglês** (pergunta 16): o título da página diz «Villas for Rent in

@@ -46,7 +46,19 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 
 ### V13 · 7/12/2026 · o contador sem se anunciar na página, e «Évora» no que os motores de busca leem
 
-- **Por publicar** (em `main`). Vai para `novo.` com o «Lança» do Diogo de 7/12.
+- **Publicada:** 7/12/2026, às 07h55 (hora de Lisboa): deploy do site n.º 43 (o n.º 42 foi o ensaio a seco), commit `c44f6c8`,
+  **etiqueta `novo-v13`**. É a que está no ar em `novo.`, em português e em inglês. Face à V12 mudaram de conteúdo 5 ficheiros
+  (`conteudo.php`, `conteudo.en.php`, `llms.txt`, `versao.json`, `partes/contactos.php`); nada entrou nem saiu; 77 721 415 bytes,
+  iguais ao byte à pasta `site/` (367 ficheiros); a lista do envio foi igual à do ensaio. Testes «Capturas» n.º 108 verdes em
+  Chromium e em WebKit.
+- **Verificação depois do envio:** HTTP 200 à primeira; mostra «Ensaio · versão 13 · 07/12/2026»; fora dos motores de busca nas
+  duas línguas; a página já não fala do contador; o contador continua a postos e a escrever no servidor. **O envio ligou o site à
+  app:** «a chave da app ficou escrita no config.php do site». E disse o que falta: «a app aceita a chave mas AINDA NÃO GUARDA
+  PEDIDOS (HTTP 503)», isto é, **os dois SQL da app ainda não foram aplicados** (… → Dados técnicos → Versão → «Aplicar 2
+  ficheiros», do Diogo); até lá os pedidos do site seguem por email, como antes, e os totais do contador ficam guardados no site
+  à espera. «Verificar o site (só lê)», corrida n.º 13: página portuguesa em 0,9 s e inglesa em 0,9 s, a apontarem uma para a
+  outra; «a página não anuncia o contador (peça escondida) OK»; **as 312 fotografias respondem todas**; o calendário e a conta vêm
+  da app; previsão, conta, calendário e médias do tempo em cerca de 0,3 s cada; certificado válido até 6/2/2027.
 - **De onde vem:** a resposta do Diogo de 7/12/2026 (00h26) à pergunta «a linha do rodapé fica?»: «O contador de visitas não é
   para ficar online. É um elemento técnico oculto que dará informações de kpi à app · Fazer o teste de captação pelas lmm de
   pesquisa por locais e Montemor e Évora · Mantém a versão demo ainda ativa para poder comparar. · Lança».
@@ -87,7 +99,7 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
 ### V12 · 7/12/2026 · para o endereço a sério: letras do próprio site, NIF e privacidade, pedidos a entrarem na app e o contador de visitas
 
 - **Publicada:** 7/12/2026, às 00h14 (hora de Lisboa): deploy do site n.º 41 (o n.º 40 foi o ensaio a seco), commit `5a850a4`,
-  **etiqueta `novo-v12`**. É a que está no ar em `novo.`, em português e em inglês. Enviada ao abrigo da resposta n.º 6 do Diogo de
+  **etiqueta `novo-v12`**. **Esteve no ar em `novo.` a 7/12/2026, das 00h14 às 07h55** (seguiu-se a versão 13), em português e em inglês. Enviada ao abrigo da resposta n.º 6 do Diogo de
   6/12 («Podes avançar quando estiver pronto. Não é necessário esperar.»). Face à V11 mudaram de conteúdo 12 ficheiros
   (`.htaccess`, `conteudo.php`, `conteudo.en.php`, `index.php`, `versao.json`, `api/prereserva.php`, `assets/css/site.css`,
   `assets/js/site.js`, `inc/factos.php`, `inc/util.php`, `partes/contactos.php`, `partes/dock.php`), entraram 12 (`api/medir.php`,
@@ -103,8 +115,9 @@ palavras de `conteudo.en.php` (o que entra ou sai do `conteudo.php` entra ou sai
   inglesa em 0,9 s, a apontarem uma para a outra; **as 312 fotografias respondem todas**; nada de cookies; `cache/medida/`,
   `cache/pedidos.log`, `inc/medida.php` e `config.php*` não se servem (403); previsão, conta, calendário e médias do tempo em cerca de
   0,5 s cada; certificado válido até 6/2/2027; o arquivo do Open-Meteo responde (1 826 dias).
-- **Por fazer para a versão 12 ficar completa no ensaio:** depois do «Lança» da app e de «Aplicar 2 ficheiros», um envio a sério
-  para `novo.` (nada muda no site; o passo da chave liga-o à app) e a prova de um pedido de ponta a ponta.
+- **O que se seguiu:** o «Lança» da app veio às 00h26 (envio da app n.º 161, às 00h28) e o ensaio passou logo a receber da app
+  o calendário e a conta («Verificar o site (só lê)» n.º 12). O envio da versão 13 ligou a chave. Falta o Diogo aplicar os dois
+  SQL na app e, depois, a prova de um pedido de ponta a ponta (workflow «Pedido de ensaio (escreve na app)»).
 - **De onde vem:** as respostas do Diogo de 6/12/2026 à lista «o que falta decidir para entrar em live»
   (`docs/integracao-app/2026-12-06_live_o_que_falta.md`, secção 9): «1. Sim» (ligar o site à app antes do live) · «2. O Linktree
   vai desaparecer depois deste processo. Pode co-existir mas depois é para acabar» · «3. NIF sim. Linha da privacidade sim. Ando

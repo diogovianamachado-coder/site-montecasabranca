@@ -2181,3 +2181,110 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   FACTOS para a app, a v1.3 do acordo, S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Melhorias registadas, por
   fazer:** email → app e WhatsApp → app (as mensagens a caírem na app para o DVM responder) · #192 avaliações no site · reler o
   certificado da app a meio de dezembro (acaba a 7/1/2027). **Próxima sugestão: S37.**
+
+- **7/12/2026 (00h26–08h, hora de Lisboa) · TRÊS RECADOS DO DIOGO E «LANÇA» · O ENVIO DA APP (n.º 161) · A VERSÃO 13 ESTÁ NO AR EM
+  `novo.montecasabranca.pt` (deploy n.º 43, commit `c44f6c8`, etiqueta `novo-v13`) · O TESTE DE CAPTAÇÃO PELOS ASSISTENTES (linha de
+  base) · o endereço a sério continua a abrir o Linktree.**
+  **(0) As palavras dele** (7/12, 00h26, em resposta à lista «o que preciso de ti» e à pergunta «a linha do rodapé fica?»): «O contador
+  de visitas não é para ficar online. É um elemento técnico oculto que dará informações de kpi à app · Fazer o teste de captação pelas
+  lmm de pesquisa por locais e Montemor e Évora · Mantém a versão demo ainda ativa para poder comparar. · Lança».
+  **(1) «Lança» = o da app, que lhe tinha sido pedido.** Envio da app n.º 161, às 00h28 (commit `403b75f` da app, código `dd75dcb`):
+  lista igual à do ensaio n.º 160, a app a responder à primeira. «Verificar o site (só lê)» n.º 12, às 00h30: **o ensaio passou logo a
+  receber da app o calendário a sério e a conta** (`"exemplo":false`; «a conta vem da app»). Registado no `CLAUDE.md` da app.
+  **(2) O contador não se anuncia na página (versão 13).** Saiu do rodapé a linha «Este site não usa cookies. As visitas contam-se sem
+  identificar ninguém.» (e a inglesa), que eu tinha posto sem ele pedir; `contactos.sem_cookies` deixou de existir nas duas línguas e
+  `partes/contactos.php` só imprime a segunda linha da letra pequena quando o Livro de Reclamações for ligado. O contador não mudou
+  (`inc/medida.php`, `api/medir.php`, bloco «Medição» do `site.js`). **Regra que fica: nada na página fala do contador, de cookies ou
+  de visitas contadas**; a bateria (`testar-site.sh` e, em cada motor, `medida.cjs`) falha se voltar, e o «Verificar o site (só lê)»
+  avisa. A nota legal ficou no documento do contador (não usa cookies nem guarda nada no aparelho de quem visita; se um dia houver uma
+  página de privacidade, a menção cabe lá; confirma-se com quem aconselha o Diogo).
+  **(3) O teste de captação pelos assistentes, por locais** (é a S22, «linha de base nos assistentes», e o «medir» do enquadramento de
+  2/10): `docs/integracao-app/2026-12-07_teste_captacao_llm_linha_de_base.md`, e um PDF de sete páginas enviado ao Diogo na conversa.
+  **22 pesquisas** com a ferramenta de pesquisa da sessão: 16 por local (10 em português, 6 em inglês) e 6 pelo nome; 17 em modo rápido
+  e 5 em modo fundo. **O que deu:** (a) **pelo nome encontra-se bem**, por páginas que não são dele: Booking
+  (`booking.com/hotel/pt/monte-casa-branca`), Airbnb (`airbnb.com/rooms/614359946843546039`), o portal do município (na versão inglesa
+  o endereço da página é `…/white-house-hill/`), o Facebook (`facebook.com/montecasabranca`, que o FACTOS dava como saído) e os sites
+  que copiam o Booking (portal de hotéis da TAP, gites.fr, cybevasion.fr, bedandbreakfast.eu, planetofhotels, ibooked,
+  pt-evoradistrict.com); `montecasabranca.pt` não tem nenhuma página conhecida dos motores de busca; (b) **por local, em português,
+  não aparece** em nenhuma das dez perguntas; nas duas fundas o resumo diz «não encontrei um anúncio que confirme as três condições ao
+  mesmo tempo» (casa inteira, 8 pessoas, piscina, animais, perto de Évora) e «não encontrou um anúncio claramente confirmado como casa
+  inteira para 8 pessoas com piscina em Montemor-o-Novo»: é o buraco que o site tapa; (c) **por local, em inglês, na pesquisa funda,
+  sai em primeiro** («Monte Casa Branca (Airbnb): This is the closest fit to your criteria»); na rápida, não; (d) **«Mount White
+  House»** (Expedia `h81479249`, Trip.com, Hotels.com): quase de certeza o anúncio do Vrbo com o nome traduzido à máquina (nota 10 em
+  4 avaliações, entrada às 16h, saída às 11h, animais); aparece em duas listas de resultados e nenhum resumo o liga ao Monte; (e)
+  **factos que não batem entre as fontes:** 200 m² (Booking e espelhos) contra 270 · «a cerca de 20 minutos» de Évora (Facebook) contra
+  25 · «late checkout 5pm» no endereço de um espelho do Booking contra as 18h · «villa de 2 quartos» num espelho · 3,6 ha (Airbnb e
+  município; o site não diz) · nota 9,8 em 12 comentários nos espelhos contra o 10 da captura dele · «piscina de água salgada» em dois
+  espelhos; (f) **nomes parecidos que os resumos já confundem:** Herdade da Casa Branca (casamentos, ao lado de Montemor-o-Novo), Casa
+  Branca (a aldeia e a estação do concelho), Taberna da Casa Branca, Casa do Monte (Lavre), Monte Branco (Monsaraz); (g) **quem é
+  nomeado** tem as palavras da pergunta no título do anúncio («Monte Alentejano for 8 people, ideal for children, we accept animals»,
+  em cinco perguntas; «Casa Koya: Luxury Alentejo Villa 1h from Lisbon»); as páginas vêm quase todas de plataformas (Expedia e
+  parceiros, Airbnb, Vrbo, Booking) e de comparadores; **em 16 perguntas não apareceu um único site próprio de uma casa**; na N2 e na
+  ecopista mandam os blogues (Vagamundos, Lifecooler, Time Out) e os sites dos percursos (Komoot, Infraestruturas de Portugal).
+  **Por causa do teste, na versão 13:** o título e a descrição da página portuguesa passaram a dizer «Évora» e «animais» («Monte Casa
+  Branca · Casa inteira com piscina em Montemor-o-Novo, perto de Évora»; «Uma casa inteira no Alentejo: 4 quartos, até 8 pessoas,
+  piscina 10 × 5 m, animais bem-vindos. Em Montemor-o-Novo, a 25 minutos de Évora e a 1 h de Lisboa.»), com as palavras da decisão dele
+  de 25/10; o `llms.txt` em português ficou igual ao inglês nas distâncias (Évora, Comporta, Alqueva). Decisão minha, dita ao Diogo
+  (volta atrás numa linha). **Proposta à espera do sim:** mais uma pergunta em «Antes de chegar», «Onde fica o Monte?» · «Em
+  Montemor-o-Novo, no Alentejo: a 3 km do centro, a 25 minutos de Évora e a 1 hora de Lisboa.» **Para ele fazer:** as quatro
+  perguntas no ChatGPT, no Copilot e no Gemini (secção 8 do documento; não se alcançam da sessão) e mandar capturas; fora do site, o
+  título em inglês do anúncio do Vrbo escrito à mão, a área e o nome no Booking, a ficha do Google e o Bing Places, o Facebook, a
+  ligação do Instagram. **No dia do live, meu:** Google Search Console e Bing Webmaster Tools (preciso do ficheiro de verificação que
+  ele criar), IndexNow no envio, repetir a sonda e este teste. **Repete-se** duas e seis semanas depois de o endereço mudar, com as
+  mesmas 22 pesquisas, num ficheiro novo ao lado.
+  **(4) «Mantém a versão demo ainda ativa para poder comparar».** Regra: **`novo.montecasabranca.pt` continua no ar depois de o site ir
+  para o endereço a sério**, fora dos motores de busca; cada versão vai primeiro a `novo.` e só depois à raiz; as duas pastas têm
+  configuração e contagens separadas (na app, «montecasabranca.pt» e «o ensaio»). Nada a mudar no envio.
+  **(5) Duas ferramentas novas (não tocam em `site/`).** *A conferência da chave* (`demo/ferramentas/site/chave-da-app.php`): em vez de
+  um pedido vazio, que a app recusava por falta de campos **antes** de tocar na base (dizia «a postos» mesmo sem a tabela), faz um
+  pedido com datas de 2020: 409 «passado» = a chave serve e a tabela dos pedidos existe; 503 = falta aplicar o SQL; 401 = chave
+  recusada. Provado contra o código real da app e uma base MariaDB nos dois casos (nenhum pedido fica guardado; no 503 a app escreve
+  uma linha no registo de erros dela). *O workflow manual «Pedido de ensaio (escreve na app)»* (`.github/workflows/pedido-ensaio.yml`):
+  pede a confirmação escrita «pedido de ensaio», escolhe duas noites de semana livres entre as 10 e as 21 semanas, pede a conta ao
+  site e faz o pedido como o formulário (nome «ENSAIO do site (podes ignorar)», email `geral@`); diz o n.º com que entrou na app, ou
+  porque não entrou; `destino` novo ou raiz e `maquina` (para a raiz antes de o DNS mudar). Provado na máquina da sessão de ponta a
+  ponta (site → código real da app → MariaDB: «O PEDIDO ENTROU NA APP com o n.º 8»). **Por correr no servidor: só com os SQL
+  aplicados e o Diogo avisado** (cria um cartão em Avisos e um aviso no telemóvel a sério; desfaz-se com «Ignorar»).
+  **(6) O envio da versão 13.** Bateria local verde → commit `c44f6c8` → «Capturas» n.º 108 verde (16 minutos; Chromium e WebKit) →
+  **ensaio a seco n.º 42** (run 47775516193), lido: versão 13 nova em «novo»; mudam de conteúdo só `conteudo.php`, `conteudo.en.php`,
+  `llms.txt`, `versao.json` e `partes/contactos.php`; nada entra nem sai; 77 721 415 bytes, iguais ao byte à pasta `site/` (367
+  ficheiros) → **envio a sério n.º 43** (run 47775643218), às 07h55: lista igual à do ensaio; **«chave: a chave da app ficou escrita no
+  config.php do site»** e **«a app aceita a chave mas AINDA NÃO GUARDA PEDIDOS (HTTP 503)»**, isto é, **os dois SQL da app ainda não
+  foram aplicados**; HTTP 200 à primeira; médias do tempo OK; contador a postos e a escrever no servidor; `/en/` em inglês; `noindex`,
+  `robots.txt` de bloqueio e «Ensaio · versão 13» OK; **etiqueta `novo-v13` criada pelo próprio deploy** → **«Verificar o site (só
+  lê)», corrida n.º 13** (run 47775819571): página portuguesa HTTP 200 em 0,9 s (192 501 bytes) e inglesa em 0,9 s (196 821 bytes), a
+  apontarem uma para a outra; «a página não anuncia o contador (peça escondida) OK»; NIF e linha da privacidade do pedido; sem cookies;
+  `cache/medida/`, `cache/pedidos.log`, `inc/medida.php` e `config.php*` não se servem (403); **as 312 fotografias respondem todas**;
+  o calendário e a conta vêm da app; previsão, conta, calendário e médias em cerca de 0,3 s cada; certificado do ensaio válido até
+  6/2/2027; o arquivo do Open-Meteo em 0,8 s (1 826 dias). Ficha da V13 «Publicada»; a V12 esteve no ar a 7/12, das 00h14 às 07h55;
+  `versoes.json` com o commit completo (`c44f6c86701c47b00279ebef1e8bde4b3ec67e06`). **A partir daqui qualquer mudança em `site/` é a
+  versão 14.**
+  **(7) A cadeia para o endereço a sério, onde está:** 1.º a app enviada ✓ · 2.º **o Diogo aplica os dois SQL** (… → Dados técnicos →
+  Versão → «Aplicar 2 ficheiros») · 3.º a chave ligada ✓ (a conferência repete-se em qualquer envio a sério e diz se os SQL já lá
+  estão) · 4.º o pedido de ensaio de ponta a ponta, com ele avisado · 5.º o envio para a pasta do endereço a sério (ensaio a seco e
+  depois `confirmar_raiz: montecasabranca.pt`), verificado com `maquina=213.158.93.89` · 6.º ele muda o registo A de
+  `montecasabranca.pt` no painel da Amen e manda emitir o certificado · 7.º verificação pelo endereço a sério, `raiz-v13`, Search
+  Console, Bing e IndexNow, ligações com `?utm_source=`, e o teste de captação outra vez. **Até os SQL estarem aplicados:** um pedido
+  feito no `novo.` chega à app, ela responde 503 e o site anota-o e manda-o por email, como antes; os totais do contador ficam nos
+  ficheiros do site (45 dias) e seguem todos na primeira entrega que a app aceitar (tenta de dez em dez minutos, quando há visitas).
+  **Deploys do site:** 1–3 travões · 4 ensaio · 5 real · 6 ensaio · 7 real · 8–13 ensaios · 14 real · 15–18 ensaios · 19 real ·
+  20 ensaio · 21 real · 22 ensaio · 23 real · 24 ensaio · 25 real · 26 ensaio · 27 real · 28–29 ensaios · 30 real · 31–32 ensaios ·
+  33 real · 34–35 ensaios · 36 real · 37 ensaio · 38 real · 39 ensaio a seco para a raiz · 40 ensaio · 41 real · 42 ensaio · **43 real**.
+  **Lições:** (a) uma conferência tem de passar pelo sítio que se quer provar: o pedido vazio parava na validação dos campos e dizia
+  «a postos» sem a tabela existir; (b) a máquina da sessão reiniciou a meio de uma espera de dez minutos numa só chamada (saída 137):
+  esperar pelas corridas do GitHub com ciclos curtos (até seis minutos) e voltar a perguntar; os repositórios e a pasta de trabalho
+  ficaram intactos, as tarefas em segundo plano (a base de ensaio) não; (c) a base MariaDB de ensaio arranca-se com `mariadbd
+  --no-defaults --user=root --datadir=<pasta>/dados --socket=<pasta>/run/mysql.sock --port=3306`, em segundo plano; (d) um relatório
+  em PDF para o Diogo faz-se com `pandoc -f gfm -t html5 --standalone -c estilo.css` e o Playwright a imprimir (`pdf-relatorio.cjs`,
+  na pasta de trabalho `para-o-diogo/`); (e) depois de um commit que mexe em `site/`, não fazer outro push antes de o «Capturas»
+  acabar: a marca do conteúdo só fica guardada no fim, e um segundo commit repetia a bateria inteira; (f) a hora da máquina anda
+  devagar face ao que parece: olhar para `date -u` antes de escrever horas.
+  **Por dizer pelo Diogo:** «Aplicar 2 ficheiros» na app · se a pergunta «Onde fica o Monte?» entra · o título e a descrição novos da
+  página portuguesa (ou os de antes) · as quatro perguntas aos assistentes, em capturas · se o anúncio do Vrbo se chama «Monte Casa
+  Branca» e se a piscina é de água salgada · se já recebeu algum aviso no iPhone · Livro de Reclamações no endereço a sério · passar
+  o repositório a privado (é ele, nas definições do GitHub) · `?medir=nao` nos aparelhos dele · o Word do inglês, quando quiser · o
+  resto de antes (a V11 e a V12 no iPhone, as fotografias do Instagram, `V1` e `Interior` dos anúncios, as datas ao meio, as frases de
+  «Quem já ficou» com o rato, as fotografias do Zenfolio em falta, a alta resolução do Rodrigo, a versão de 2 400 px, a ideia do menu,
+  a ligação de partilha do Google Maps, as ligações da ecopista e da N2, `tempo_clima()`, a cópia do FACTOS para a app, a v1.3 do
+  acordo, S31–S33, as doze notas do GPT, o `actions/checkout` em Node.js 24). **Melhorias registadas, por fazer:** email → app e
+  WhatsApp → app · #192 avaliações no site · reler o certificado da app a meio de dezembro (acaba a 7/1/2027). **Próxima sugestão: S37.**

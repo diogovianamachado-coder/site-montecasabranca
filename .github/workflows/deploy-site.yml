@@ -323,8 +323,9 @@ jobs:
       # A chave da porta dos pedidos (#191 da app), desde 6/12/2026: nasce na app (privado/site_chave.php) e é lida NO SERVIDOR por
       # um guião que a escreve no config.php do site (demo/ferramentas/site/chave-da-app.php, mandado por ssh). Não passa pelo
       # GitHub nem aparece neste registo. Corre em todos os envios a sério: se a app ainda não tiver as portas, não faz nada; quando
-      # as tiver, o envio seguinte do site liga os pedidos sozinho. No fim pergunta à app se aceita a chave (um pedido vazio, que
-      # ela recusa por falta de dados: nada fica escrito lá).
+      # as tiver, o envio seguinte do site liga os pedidos sozinho. No fim pergunta à app se aceita a chave E se já guarda pedidos
+      # (desde 7/12/2026: um pedido com datas de 2020, que ela procura na tabela dos pedidos e depois recusa por ser no passado;
+      # nenhum pedido fica guardado. Se o SQL da app ainda não tiver sido aplicado, diz «AINDA NÃO GUARDA PEDIDOS»).
       - name: A chave dos pedidos · da app para o site, dentro do servidor
         if: ${{ env.DRY_RUN == '0' }}
         env:
