@@ -152,6 +152,9 @@
      fotografia: a página rola como o telemóvel a rola. */
   function capa() {
     var fundo = $('.hero-fundo'); if (!fundo || reduz) return;
+    // (versão 15: onde o browser tem animações ligadas à rolagem, é a folha de estilos que move a fotografia, colada ao dedo;
+    //  o iPhone entregava os avisos de rolagem atrasados e a fotografia «arrastava»)
+    try { if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()')) return; } catch (e) {}
     var presa = window.matchMedia ? window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)') : null;
     var ultimo = null;
     var acertar = function () {

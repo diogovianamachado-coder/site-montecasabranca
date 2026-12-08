@@ -49,6 +49,23 @@ sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, et
 máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
 endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.
 
+### V15 · 8/12/2026 · a fotografia da capa colada à rolagem (sem arrastar no iPhone)
+
+- **Por publicar** (espera o «Lança»; primeiro o ensaio `novo.`, depois o endereço a sério).
+- **Porquê:** vídeo do Diogo de 8/12/2026, à meia-noite, já em `montecasabranca.pt`: «Tens de ver este bug. A primeira foto, a mais
+  importante, arrasta ao deslizar». No vídeo, ao rolar a capa, a fotografia vai aos solavancos e fica atrasada em relação à página.
+- **Causa:** o efeito «a fotografia fica para trás» (um quarto da rolagem; V2, reposto na V4 a pedido dele) era feito pelo
+  `site.js` a cada aviso de rolagem; o iPhone entrega esses avisos atrasados enquanto a página desliza.
+- **O que mudou (parte 1, a capa; nada mais):** onde o browser tem animações ligadas à rolagem (Safari 26, Chrome 115+), é a folha
+  de estilos que move a fotografia (`.hero-fundo`, `@keyframes capa-fica`, `animation-timeline: scroll()`), colada ao dedo; o
+  `site.js` deixa de mexer na capa nesses browsers e continua a fazê-lo nos antigos. O efeito e a velocidade são os mesmos; no
+  computador com rato a fotografia continua presa ao ecrã; com «reduzir movimento» não há efeito, como antes.
+- **O que não se consegue ver daqui:** um iPhone a sério; a prova é o telemóvel do Diogo no ensaio.
+
+| Parte | O que mudou | O que o Diogo achou |
+|---|---|---|
+| 1 · Capa | a fotografia fica para trás pela folha de estilos, colada à rolagem | por dizer |
+
 ### V14 · 7/12/2026 · os termos de pesquisa só no que as máquinas leem; a página que se vê não muda
 
 - **Publicada no ensaio:** 7/12/2026, às 22h15 (hora de Lisboa): deploy do site n.º 46 (o n.º 45 foi o ensaio a seco; o n.º 44, de

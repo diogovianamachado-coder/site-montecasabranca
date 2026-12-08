@@ -182,11 +182,16 @@ img[style*="--pos"] { object-position: var(--pos, center); }
   @media (prefers-reduced-motion: no-preference) {
     .hero-texto { animation: capa-apaga linear both; animation-timeline: scroll(root block); animation-range: 20vh 90vh; }
     @keyframes capa-apaga { from { opacity: 1; } to { opacity: 0; } }
+    /* Versão 15 (8/12/2026, vídeo do Diogo: «a primeira foto, a mais importante, arrasta ao deslizar»): aqui é o próprio
+       browser que faz a fotografia ficar para trás, colada à rolagem, sem esperar pelo JavaScript (que no iPhone chegava
+       atrasado e a fotografia ia aos solavancos). O mesmo quarto da rolagem; o site.js não mexe na capa nestes browsers. */
+    .hero-fundo { animation: capa-fica linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+    @keyframes capa-fica { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 25vh, 0); } }
   }
 }
 /* No computador a fotografia fica presa ao ecrã e a página passa-lhe por cima (só CSS: a caixa recorta a fotografia fixa). */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  .hero-fundo { overflow: visible; -webkit-clip-path: inset(0); clip-path: inset(0); }
+  .hero-fundo { overflow: visible; -webkit-clip-path: inset(0); clip-path: inset(0); animation: none; }
   .hero-fundo picture, .hero-fundo > .hero-foto { position: fixed; height: 100vh; }
 }
 /* A máscara por cima da fotografia: só o que o texto precisa para se ler (nota 2 do Diogo, 15/11/2026: a anterior escurecia a casa). */
