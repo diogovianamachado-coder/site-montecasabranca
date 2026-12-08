@@ -105,6 +105,18 @@
      posta aqui, com o observador já pronto. Além do observador, uma conferência simples ao rolar garante que nada fica por aparecer.
      Com «reduzir movimento» ligado no aparelho aparecem na mesma, mas só a aparecer, sem subir (site.css, «Menos movimento»).
      Os blocos de fotografias (data-entra) nunca esperam escondidos: ao chegarem ao ecrã ganham «entrou» e fazem uma entrada suave. */
+  /* A altura do ecrã fica medida uma vez (V16). Em browsers dentro de aplicações (Instagram, Facebook) a barra de cima encolhe e
+     volta a cada rolagem e a altura do ecrã muda com ela: a capa, o cartaz e as fotografias grandes mudavam de altura e a página
+     saltava para trás. Aqui a altura só se volta a medir quando a LARGURA muda (rodar o telemóvel) ou num computador com rato. */
+  function ecraFixo() {
+    var rato = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    if (rato) return;                                     // no computador a janela muda de tamanho a sério: fica a folha de estilos
+    var largura = window.innerWidth;
+    var medir = function () { var h = window.innerHeight || raiz.clientHeight; if (h > 0) raiz.style.setProperty('--ecra', h + 'px'); };
+    medir(); raiz.classList.add('ecra-fixo');
+    window.addEventListener('resize', function () { if (window.innerWidth === largura) return; largura = window.innerWidth; medir(); });
+  }
+
   function revelar() {
     var els = $$('.reveal'); if (!els.length) return;
     var mostrar = function (el) { el.classList.add(el.hasAttribute('data-entra') ? 'entrou' : 'is-in'); };
@@ -1141,6 +1153,7 @@
     comecar();
   }
 
+  seguro('altura do ecrã', ecraFixo);
   seguro('ligações internas', ligacoes);
   seguro('capa', capa);
   seguro('fotografias que passam devagar', passar);

@@ -49,6 +49,17 @@ sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, et
 máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
 endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.
 
+### V16 · 8/12/2026 · a página deixa de saltar dentro do Instagram
+
+- **Por publicar** (espera o «Lança»; primeiro o ensaio, depois o endereço a sério).
+- **Porquê:** vídeo do Diogo de 8/12/2026, 01h05, com o site aberto a partir do Instagram: «Tens de rever de novo. Via instagram aparece assim». No vídeo, ao descer, a página salta para trás (de «Sem pressa» volta a «O melhor lugar é cá fora»), cada vez que a barra de cima do Instagram encolhe ou volta.
+- **Causa (medida no vídeo, quadro a quadro):** o browser de dentro do Instagram muda a altura do ecrã quando a barra dele encolhe; a capa, o cartaz e as fotografias grandes tinham a altura presa à do ecrã e mudavam com ela, empurrando tudo o que está por baixo. A fotografia da capa, essa, anda certa (três quartos do que a página anda, sem saltos).
+- **O que mudou:** o `site.js` mede a altura do ecrã uma vez (`ecraFixo()`, variável `--ecra`) e só volta a medir se a largura mudar (rodar o telemóvel); a folha de estilos usa essa altura na capa, no cartaz e nas fotografias grandes (`html.ecra-fixo …`). No computador com rato fica como estava. Nada muda no que se vê.
+
+| Parte | O que mudou | O que o Diogo achou |
+|---|---|---|
+| Toda a página | deixa de saltar quando a barra do Instagram (ou de outra aplicação) encolhe | por dizer |
+
 ### V15 · 8/12/2026 · a fotografia da capa colada à rolagem (sem arrastar no iPhone)
 
 - **Publicada no ensaio:** 8/12/2026, às 00h26: deploy do site n.º 50 (o n.º 49 foi o ensaio a seco), commit `c5237ad`, **etiqueta `novo-v15`**; mudaram só `versao.json`, `assets/css/site.css` e `assets/js/site.js`; «Capturas» n.º 122 verde (Chromium e WebKit). O Diogo viu no iPhone, em `novo.`: «O novo está ok. Não salta».

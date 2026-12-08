@@ -340,6 +340,16 @@ img[style*="--pos"] { object-position: var(--pos, center); }
 .banda { position: relative; height: 78vw; height: var(--banda-m, 78vw); max-height: 70vh; max-height: 70svh; overflow: hidden; background: var(--areia); color: var(--sobre-foto); }
 .banda-media { height: 58vh; height: 58svh; min-height: 21rem; }
 .banda .foto-botao { border-radius: 0; }
+/* V16 · a altura do ecrã medida uma vez pelo site.js (ecraFixo): nos browsers de dentro das aplicações (Instagram) a barra de cima
+   encolhe ao rolar, a altura do ecrã muda e, com ela, a capa, o cartaz e as fotografias grandes: a página saltava para trás. */
+html.ecra-fixo .hero { height: var(--ecra); }
+html.ecra-fixo .cartaz { min-height: calc(var(--ecra) - var(--dock)); }
+html.ecra-fixo .banda-media { height: calc(var(--ecra) * .58); }
+@media (max-width: 767px) { html.ecra-fixo .banda { max-height: calc(var(--ecra) * .7); } }
+@media (min-width: 768px) {
+  html.ecra-fixo .banda { height: calc(var(--ecra) * .85); }
+  html.ecra-fixo .banda-media { height: calc(var(--ecra) * .7); }
+}
 .foto-mexe { position: absolute; left: 0; right: 0; top: -10%; display: block; height: 120%; }
 .foto-mexe picture, .foto-mexe img { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .banda-sombra { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(to bottom, rgba(var(--sombra-rgb), 0) 0%, rgba(var(--sombra-rgb), .26) 45%, rgba(var(--sombra-rgb), .62) 100%); pointer-events: none; }
