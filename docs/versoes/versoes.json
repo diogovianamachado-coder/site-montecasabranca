@@ -103,7 +103,7 @@
  },
  "17": {
   "data": "8/12/2026",
-  "estado": "a que está no ar em novo. (desde 8/12, 11h49) e em montecasabranca.pt (desde 8/12, 11h52)",
+  "estado": "esteve em novo. e em montecasabranca.pt a 8/12, das 11h50 às 12h42",
   "commit": "2172c272047bc8608a6e829f8f90560574d9240a",
   "etiqueta": "novo-v17",
   "commit_raiz": "2172c272047bc8608a6e829f8f90560574d9240a",
@@ -111,6 +111,10 @@
  },
  "18": {
   "data": "8/12/2026",
-  "estado": "em main, por publicar (espera o «Lança»)"
+  "estado": "a que está no ar em novo. (desde 8/12, 12h40) e em montecasabranca.pt (desde 8/12, 12h43)",
+  "commit": "2583ac89742af34bce256795424d400405c1690b",
+  "etiqueta": "novo-v18",
+  "commit_raiz": "2583ac89742af34bce256795424d400405c1690b",
+  "etiqueta_raiz": "raiz-v18"
  }
 }

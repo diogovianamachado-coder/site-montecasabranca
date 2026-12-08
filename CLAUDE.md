@@ -2605,3 +2605,16 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   Instagram, se a página já não salta (V16), se a barra já desliza e se começa pelo início (V17).
   **Deploys do site:** … 56 real (raiz, V16) · 57 ensaio · 58 real (V17 no ensaio) · 59 ensaio para a raiz · **60 real para a raiz
   (V17)**. «Verificar»: 20. **Lição:** quando um vídeo dele não mostra o defeito, dizê-lo e fazer uma pergunta só. **Próxima sugestão: S37.**
+  **8/12/2026 (12h18–12h45) · «Ainda se mantém o salto» (vídeo pelo Instagram com a V17) · A VERSÃO 18 ESTÁ NO ENSAIO E EM
+  `montecasabranca.pt` (deploys n.º 62 e n.º 64, commit `2583ac8`, etiquetas `novo-v18` e `raiz-v18`).** Medido quadro a quadro: quando a
+  barra do Instagram volta, a nossa barra salta num só quadro (antes de qualquer código correr) e só depois desliza; com a barra do
+  Instagram escondida vê-se uma tira da página por baixo da nossa. A V17 (deslizar depois do salto) não chegava. **V18:** só nas janelas
+  das aplicações (`site.js` → `barraSuave()`: identificação do browser com Instagram/FBAN/FBAV, ou iPhone sem «Safari/»; `?barra=dentro`
+  força para testes), a barra fica presa ao cimo (`.dock.dock-solta`) e o código leva-a ao fundo (`translate3d` até `innerHeight` menos a
+  altura dela, 0,28 s quando a altura muda); `.dock-interior::after` tapa com a cor da barra o que fica por baixo. No Safari nada muda.
+  Provado em Chromium a fazer-se passar pelo Instagram; bateria local e «Capturas» n.º 131 verdes; ensaios a seco n.º 61 e 63;
+  «Verificar» n.º 21 verde. Pergunta feita antes («lanço no ensaio e passo logo para montecasabranca.pt?») → «Sim». **Qualquer mudança em
+  `site/` é a versão 19.** **Por dizer pelo Diogo:** pelo Instagram, se a barra já não salta. **Deploys do site:** … 60 real (raiz, V17) ·
+  61 ensaio · 62 real (V18 no ensaio) · 63 ensaio para a raiz · **64 real para a raiz (V18)**. «Verificar»: 21. **Lições:** um salto
+  que o browser desenha antes de avisar o código não se corrige a reagir ao aviso: tira-se a peça do sítio que salta; um comando com
+  `rm` de caminho relativo é recusado pela sessão (usar uma pasta nova). **Próxima sugestão: S37.**

@@ -51,7 +51,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 ### V18 · 8/12/2026 · a barra de baixo dentro do Instagram, sem saltos
 
-- **Por publicar** (espera o «Lança»).
+- **Publicada:** 8/12/2026, com o «Sim» do Diogo a «lanço a versão 18 no ensaio e passo logo para montecasabranca.pt?»: no ensaio às 12h40 (deploy n.º 62; o n.º 61 foi o ensaio a seco; **etiqueta `novo-v18`**) e no endereço a sério às 12h43 (deploy n.º 64; o n.º 63 foi o ensaio a seco; **etiqueta `raiz-v18`**), commit `2583ac8`; mudaram só `versao.json`, `assets/css/site.css` e `assets/js/site.js`; bateria local e «Capturas» n.º 131 verdes (Chromium e WebKit); «Verificar o site (só lê)» n.º 21 verde.
 - **Porquê (Diogo, 8/12, 12h18, vídeo pelo Instagram com a versão 17):** «Ainda se mantém o salto».
 - **O que o vídeo mostra, quadro a quadro:** quando a barra do Instagram volta, a nossa barra salta 90 pontos num só quadro (antes de qualquer código correr), fica tapada e só depois desliza; quando a barra do Instagram sai, a nossa some uns instantes e reaparece acima do sítio. E, com a barra do Instagram escondida, vê-se uma tira da página por baixo da nossa barra. A V17 disfarçava o salto depois de ele acontecer; não chega.
 - **O que mudou:** só nas janelas das aplicações (Instagram, Facebook e parecidas), a barra deixa de estar presa ao fundo do ecrã: fica presa ao cimo e é o `site.js` (`barraSuave()`, classe `dock-solta`) que a põe no fundo e a leva ao sítio novo em 0,28 s quando a altura muda. Assim não pode saltar: ou fica onde estava e desliza, ou a barra do Instagram passa-lhe por cima. Por baixo da barra há agora uma faixa da mesma cor, para não se ver a página (`site.css`, `.dock-interior::after`). No Safari e nos outros browsers nada muda.
