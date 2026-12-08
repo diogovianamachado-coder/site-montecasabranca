@@ -2585,3 +2585,8 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   `commit_raiz` e `raiz-v16`. **Lição:** `svh` não é fixo nos browsers de dentro das aplicações; e ler o fim de uma bateria pela linha
   «saída N», não por uma palavra que também aparece a meio do registo. **Deploys do site:** … 52 real (raiz, V15) · 53 ensaio ·
   **54 real (V16 no ensaio)**. **Próxima sugestão: S37.**
+  **8/12/2026 (01h39) · «Lança quando acabar e passa logo para live» · A VERSÃO 16 ESTÁ EM `montecasabranca.pt` (deploy n.º 56,
+  commit `104b68b`, etiqueta `raiz-v16`).** Ensaio a seco para a raiz n.º 55 (os mesmos três ficheiros) → envio a sério n.º 56 com
+  `confirmar_raiz` → «Verificar o site (só lê)» n.º 19 verde. O ensaio e o endereço a sério estão os dois na 16; qualquer mudança em
+  `site/` é a versão 17. **Por dizer pelo Diogo:** se pelo Instagram a página já não salta (só o telemóvel dele o prova).
+  **Deploys do site:** … 53 ensaio · 54 real (V16 no ensaio) · 55 ensaio para a raiz · **56 real para a raiz (V16)**. «Verificar»: 19.

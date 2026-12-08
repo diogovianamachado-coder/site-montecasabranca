@@ -87,7 +87,7 @@
  },
  "15": {
   "data": "8/12/2026",
-  "estado": "a que está em montecasabranca.pt (desde 8/12, 00h50); esteve no ar em novo. a 8/12, das 00h26 à 01h37",
+  "estado": "esteve em montecasabranca.pt a 8/12, das 00h50 à 01h39, e em novo. das 00h26 à 01h37",
   "commit": "c5237ad8a4a2b8d91548709ac73d3e784ff1569f",
   "etiqueta": "novo-v15",
   "commit_raiz": "7f7afbc60dab9092fcdd5bf4568f0970da6033c3",
@@ -95,8 +95,10 @@
  },
  "16": {
   "data": "8/12/2026",
-  "estado": "a que está no ar em novo. (por levar ao endereço a sério)",
+  "estado": "a que está no ar em novo. (desde 8/12, 01h37) e em montecasabranca.pt (desde 8/12, 01h39)",
   "commit": "e42f92198499eb08c5279e8f977177da7686810c",
-  "etiqueta": "novo-v16"
+  "etiqueta": "novo-v16",
+  "commit_raiz": "104b68b030a373376f7316027f2a66a48ceca88c",
+  "etiqueta_raiz": "raiz-v16"
  }
 }
