@@ -49,6 +49,19 @@ sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, et
 máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
 endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.
 
+### V17 · 8/12/2026 · a barra de baixo sem pulos e a página a começar sempre pelo início
+
+- **Por publicar** (espera o «Lança»; primeiro o ensaio, depois o endereço a sério).
+- **Porquê (Diogo, 8/12, com dois vídeos do site aberto de dentro do Instagram):** «Consegues tratar este pulo brusco da régua de baixo?» e «Em qualquer momento que se abrir a página via instagram ou outra localização a página tem de começar sempre pelo início. O que está a acontecer é quando vejo a página e volto atrás ao insta e volto à página ela arranca de onde está. Só uns segundos de espera depois é que volta ao início».
+- **O pulo:** a barra do próprio Instagram (setas e partilhar) aparece e desaparece ao rolar; o fundo do ecrã muda de sítio e a nossa barra (Menu · Contacto · Verificar disponibilidade), colada a ele, saltava de uma vez. Agora desliza do sítio onde estava até ao novo em 0,3 s (`site.js` → `barraSuave()`).
+- **O início:** o browser deixa de repor a rolagem antiga; ao voltar a uma página guardada, ou depois de a página ter estado escondida mais de 2,5 s, vai logo ao cimo (`site.js` → `comecarNoInicio()`). Não mexe com o menu, o painel das datas ou uma fotografia abertos, nem quando a pessoa saiu por uma ligação da própria página (WhatsApp, mapa).
+- Nada muda no que se vê parado.
+
+| Parte | O que mudou | O que o Diogo achou |
+|---|---|---|
+| 12 · Barra de baixo | desliza em vez de saltar quando a barra da aplicação aparece ou desaparece | por dizer |
+| Toda a página | começa sempre pelo início ao voltar | por dizer |
+
 ### V16 · 8/12/2026 · a página deixa de saltar dentro do Instagram
 
 - **Publicada no ensaio:** 8/12/2026, à 01h37, com o «Lança» do Diogo: deploy n.º 54 (o n.º 53 foi o ensaio a seco), commit `e42f921`, **etiqueta `novo-v16`**; mudaram só `versao.json`, `assets/css/site.css` e `assets/js/site.js`; bateria local e «Capturas» n.º 126 verdes (Chromium e WebKit). O Diogo mandou seguir sem esperar pelo olho dele.

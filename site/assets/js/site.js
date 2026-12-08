@@ -117,6 +117,53 @@
     window.addEventListener('resize', function () { if (window.innerWidth === largura) return; largura = window.innerWidth; medir(); });
   }
 
+  /* A barra de baixo sem pulos (V17). Nos browsers de dentro das aplicações (Instagram) a barra da própria aplicação aparece e
+     desaparece ao rolar; o fundo do ecrã muda de sítio e a nossa barra, colada a ele, saltava de uma vez. Aqui, quando a altura
+     do ecrã muda (e a largura não), a barra parte do sítio onde estava e desliza até ao novo. */
+  function barraSuave() {
+    var b = $('.dock-interior'); if (!b || reduz) return;
+    var vv = window.visualViewport;
+    var altura = function () { return window.innerHeight || raiz.clientHeight || 0; };
+    var h = altura(), largura = window.innerWidth, t = null;
+    var ao = function () {
+      var n = altura();
+      if (window.innerWidth !== largura) { largura = window.innerWidth; h = n; return; }
+      var salto = n - h; h = n;
+      if (Math.abs(salto) < 8 || Math.abs(salto) > 180) return;   // passos pequenos já são suaves; saltos enormes são outra coisa (teclado)
+      b.style.transition = 'none';
+      b.style.webkitTransform = b.style.transform = 'translate3d(0, ' + (-salto) + 'px, 0)';
+      void b.offsetHeight;
+      b.style.transition = 'transform .3s ease-out, -webkit-transform .3s ease-out';
+      b.style.webkitTransform = b.style.transform = 'translate3d(0, 0, 0)';
+      clearTimeout(t);
+      t = setTimeout(function () { b.style.transition = ''; b.style.webkitTransform = b.style.transform = ''; }, 360);
+    };
+    window.addEventListener('resize', ao);
+    if (vv && vv.addEventListener) vv.addEventListener('resize', ao);
+  }
+
+  /* A página começa sempre pelo início (V17). Quem fecha a página dentro do Instagram e volta a abri-la encontrava-a a meio,
+     onde a tinha deixado, e só uns segundos depois ia ao cimo. Agora: o browser não repõe a rolagem antiga; ao voltar a uma
+     página guardada, ou ao voltar depois de a ter deixado escondida uns segundos, vai logo ao cimo. Não mexe se houver uma
+     camada aberta (o painel das datas a meio de um pedido) nem se a pessoa saiu por uma ligação da própria página. */
+  function comecarNoInicio() {
+    try { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; } catch (e) {}
+    var saiu = 0, porLigacao = 0;
+    var topo = function () { if (abertas.length) return; window.scrollTo(0, 0); };
+    d.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (a && (a.target === '_blank' || /^(https?:|mailto:|tel:|whatsapp:)/i.test(a.getAttribute('href') || ''))) porLigacao = Date.now();
+    }, true);
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) topo(); });
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) { saiu = Date.now(); return; }
+      if (!saiu) return;
+      var fora = Date.now() - saiu, porNos = porLigacao && saiu - porLigacao < 3000;
+      saiu = 0; porLigacao = 0;
+      if (!porNos && fora >= 2500) topo();
+    });
+  }
+
   function revelar() {
     var els = $$('.reveal'); if (!els.length) return;
     var mostrar = function (el) { el.classList.add(el.hasAttribute('data-entra') ? 'entrou' : 'is-in'); };
@@ -1154,6 +1201,8 @@
   }
 
   seguro('altura do ecrã', ecraFixo);
+  seguro('começar no início', comecarNoInicio);
+  seguro('barra sem pulos', barraSuave);
   seguro('ligações internas', ligacoes);
   seguro('capa', capa);
   seguro('fotografias que passam devagar', passar);
