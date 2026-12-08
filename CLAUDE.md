@@ -2572,3 +2572,4 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   **Deploys do site:** … 50 real (V15 no ensaio) · 51 ensaio para a raiz · **52 real para a raiz (V15)**. «Verificar»: 18 corridas.
   **A seguir:** `?medir=nao` nos aparelhos dele · Search Console e Bing (com ele) · IndexNow · `?utm_source=` · repetir o teste de
   captação a 21/12 e a 18/1 · o `index.html` de espera na pasta da raiz · passar o `actions/checkout` para Node.js 24. **Próxima sugestão: S37.**
+  **8/12 (01h) · o Diogo viu a V15 em `montecasabranca.pt` no iPhone (vídeo): «Parece ok agora».** Registado na ficha da V15. O defeito da capa fica fechado.

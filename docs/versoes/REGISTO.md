@@ -65,7 +65,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 | Parte | O que mudou | O que o Diogo achou |
 |---|---|---|
-| 1 · Capa | a fotografia fica para trás pela folha de estilos, colada à rolagem | por dizer |
+| 1 · Capa | a fotografia fica para trás pela folha de estilos, colada à rolagem | «O novo está ok. Não salta» (ensaio, 8/12) · «Parece ok agora» (montecasabranca.pt, 8/12, 01h, com vídeo) |
 
 ### V14 · 7/12/2026 · os termos de pesquisa só no que as máquinas leem; a página que se vê não muda
 
