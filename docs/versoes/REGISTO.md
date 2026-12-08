@@ -49,6 +49,18 @@ sério (`montecasabranca.pt`), a versão 14, desde 7/12/2026 (deploy n.º 48, et
 máquina antiga, a do Linktree, até o Diogo mudar o registo no painel da Amen. Cada versão vai primeiro ao ensaio e só depois ao
 endereço a sério; o ensaio fica no ar, fora dos motores de busca, para comparar.
 
+### V18 · 8/12/2026 · a barra de baixo dentro do Instagram, sem saltos
+
+- **Por publicar** (espera o «Lança»).
+- **Porquê (Diogo, 8/12, 12h18, vídeo pelo Instagram com a versão 17):** «Ainda se mantém o salto».
+- **O que o vídeo mostra, quadro a quadro:** quando a barra do Instagram volta, a nossa barra salta 90 pontos num só quadro (antes de qualquer código correr), fica tapada e só depois desliza; quando a barra do Instagram sai, a nossa some uns instantes e reaparece acima do sítio. E, com a barra do Instagram escondida, vê-se uma tira da página por baixo da nossa barra. A V17 disfarçava o salto depois de ele acontecer; não chega.
+- **O que mudou:** só nas janelas das aplicações (Instagram, Facebook e parecidas), a barra deixa de estar presa ao fundo do ecrã: fica presa ao cimo e é o `site.js` (`barraSuave()`, classe `dock-solta`) que a põe no fundo e a leva ao sítio novo em 0,28 s quando a altura muda. Assim não pode saltar: ou fica onde estava e desliza, ou a barra do Instagram passa-lhe por cima. Por baixo da barra há agora uma faixa da mesma cor, para não se ver a página (`site.css`, `.dock-interior::after`). No Safari e nos outros browsers nada muda.
+- **Provado aqui** num browser de testes a fazer-se passar pelo Instagram (a altura do ecrã a crescer e a encolher 57 pontos: a barra fica onde estava e chega ao fundo meio segundo depois; os botões respondem). **O Instagram a sério só o telemóvel do Diogo prova.**
+
+| Parte | O que mudou | O que o Diogo achou |
+|---|---|---|
+| 12 · Barra de baixo | dentro do Instagram, presa ao cimo e levada ao fundo: não salta; faixa da mesma cor por baixo | por dizer |
+
 ### V17 · 8/12/2026 · a barra de baixo sem pulos e a página a começar sempre pelo início
 
 - **Publicada:** 8/12/2026, com o «Sim» do Diogo a «lanço a versão 17 no ensaio e passo logo para montecasabranca.pt?»: no ensaio às 11h49 (deploy n.º 58; o n.º 57 foi o ensaio a seco; **etiqueta `novo-v17`**) e no endereço a sério às 11h52 (deploy n.º 60; o n.º 59 foi o ensaio a seco; **etiqueta `raiz-v17`**), commit `2172c27`; mudaram só `versao.json` e `assets/js/site.js`; bateria local e «Capturas» n.º 129 verdes (Chromium e WebKit); «Verificar o site (só lê)» n.º 20 verde.
@@ -59,7 +71,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 | Parte | O que mudou | O que o Diogo achou |
 |---|---|---|
-| 12 · Barra de baixo | desliza em vez de saltar quando a barra da aplicação aparece ou desaparece | por dizer |
+| 12 · Barra de baixo | desliza em vez de saltar quando a barra da aplicação aparece ou desaparece | «Ainda se mantém o salto» (8/12, vídeo pelo Instagram) |
 | Toda a página | começa sempre pelo início ao voltar | por dizer |
 
 ### V16 · 8/12/2026 · a página deixa de saltar dentro do Instagram

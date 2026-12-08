@@ -653,6 +653,12 @@ html[lang="en"] .citacao blockquote::after { content: "\201D"; }
 /* ---- Barra de baixo ---- (sem transparências nem desfoques: fundo liso) */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; opacity: 0; pointer-events: none; -webkit-transform: translateY(1.5rem); transform: translateY(1.5rem); transition: transform .5s var(--ease), opacity .5s; }
 .dock.visivel { opacity: 1; pointer-events: auto; -webkit-transform: none; transform: none; }
+/* (versão 18) Por baixo da barra, a mesma cor: nas janelas das aplicações (Instagram) o ecrã mostra uma tira da página abaixo do
+   fundo. E, só nessas janelas (classe posta pelo site.js), a barra fica presa ao cimo e é o site.js que a leva ao fundo. */
+.dock-interior { position: relative; }
+.dock-interior::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12rem; background: var(--fundo); }
+.dock.dock-solta { top: 0; bottom: auto; height: 0; }
+.dock.dock-solta .dock-interior { position: absolute; left: 0; right: 0; top: 0; }
 .dock-interior { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--borda); background: var(--fundo); padding: .625rem .75rem calc(.625rem + env(safe-area-inset-bottom, 0px)); }
 .dock-menu, .dock-contacto { display: inline-flex; flex: none; align-items: center; min-height: 2.75rem; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; }
 .dock-menu { padding: 0 .5rem 0 .25rem; }

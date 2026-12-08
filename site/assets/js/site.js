@@ -117,29 +117,36 @@
     window.addEventListener('resize', function () { if (window.innerWidth === largura) return; largura = window.innerWidth; medir(); });
   }
 
-  /* A barra de baixo sem pulos (V17). Nos browsers de dentro das aplicações (Instagram) a barra da própria aplicação aparece e
-     desaparece ao rolar; o fundo do ecrã muda de sítio e a nossa barra, colada a ele, saltava de uma vez. Aqui, quando a altura
-     do ecrã muda (e a largura não), a barra parte do sítio onde estava e desliza até ao novo. */
+  /* A barra de baixo dentro das aplicações (V18). No Instagram (e noutras aplicações que abrem a página numa janela delas), a
+     barra de ferramentas da aplicação aparece e desaparece ao rolar e a altura do ecrã muda aos degraus: uma barra presa ao
+     fundo salta com cada degrau (num quadro, antes de qualquer código correr), e por baixo dela fica à vista uma tira da página.
+     A V17 tentava disfarçar o salto depois de ele acontecer; não chega (vídeo do Diogo, 8/12). Agora, só nessas janelas, a barra
+     deixa de estar presa ao fundo: fica presa ao cimo e é este código que a põe no fundo e a leva devagar ao sítio novo quando a
+     altura muda. Assim nunca salta: ou fica onde estava e desliza, ou a barra da aplicação passa-lhe por cima. No Safari e nos
+     outros browsers nada muda (lá a barra presa ao fundo acompanha o dedo sozinha). */
   function barraSuave() {
-    var b = $('.dock-interior'); if (!b || reduz) return;
-    var vv = window.visualViewport;
-    var altura = function () { return window.innerHeight || raiz.clientHeight || 0; };
-    var h = altura(), largura = window.innerWidth, t = null;
+    var dock = $('#dock'), b = $('.dock-interior'); if (!dock || !b) return;
+    var ua = navigator.userAgent || '';
+    var dentro = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+    try { if (/[?&]barra=dentro\b/.test(location.search)) dentro = true; } catch (e) {}
+    if (!dentro) return;
+    var largura = window.innerWidth, y = null;
+    var por = function (suave) {
+      var alvo = Math.round((window.innerHeight || raiz.clientHeight || 0) - b.offsetHeight);
+      if (alvo === y) return; y = alvo;
+      b.style.transition = (suave && !reduz) ? 'transform .28s ease-out, -webkit-transform .28s ease-out' : 'none';
+      b.style.webkitTransform = b.style.transform = 'translate3d(0, ' + alvo + 'px, 0)';
+    };
+    dock.classList.add('dock-solta');
+    por(false);
     var ao = function () {
-      var n = altura();
-      if (window.innerWidth !== largura) { largura = window.innerWidth; h = n; return; }
-      var salto = n - h; h = n;
-      if (Math.abs(salto) < 8 || Math.abs(salto) > 180) return;   // passos pequenos já são suaves; saltos enormes são outra coisa (teclado)
-      b.style.transition = 'none';
-      b.style.webkitTransform = b.style.transform = 'translate3d(0, ' + (-salto) + 'px, 0)';
-      void b.offsetHeight;
-      b.style.transition = 'transform .3s ease-out, -webkit-transform .3s ease-out';
-      b.style.webkitTransform = b.style.transform = 'translate3d(0, 0, 0)';
-      clearTimeout(t);
-      t = setTimeout(function () { b.style.transition = ''; b.style.webkitTransform = b.style.transform = ''; }, 360);
+      if (window.innerWidth !== largura) { largura = window.innerWidth; por(false); return; }
+      por(true);
     };
     window.addEventListener('resize', ao);
-    if (vv && vv.addEventListener) vv.addEventListener('resize', ao);
+    if (window.visualViewport && window.visualViewport.addEventListener) window.visualViewport.addEventListener('resize', ao);
+    window.addEventListener('load', function () { por(false); });
+    setTimeout(function () { por(false); }, 600);
   }
 
   /* A página começa sempre pelo início (V17). Quem fecha a página dentro do Instagram e volta a abri-la encontrava-a a meio,
