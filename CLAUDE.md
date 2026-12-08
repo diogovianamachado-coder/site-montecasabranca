@@ -2590,3 +2590,18 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   `confirmar_raiz` → «Verificar o site (só lê)» n.º 19 verde. O ensaio e o endereço a sério estão os dois na 16; qualquer mudança em
   `site/` é a versão 17. **Por dizer pelo Diogo:** se pelo Instagram a página já não salta (só o telemóvel dele o prova).
   **Deploys do site:** … 53 ensaio · 54 real (V16 no ensaio) · 55 ensaio para a raiz · **56 real para a raiz (V16)**. «Verificar»: 19.
+  **8/12/2026 (11h–11h55) · DOIS VÍDEOS PELO INSTAGRAM · A VERSÃO 17 ESTÁ NO ENSAIO E EM `montecasabranca.pt` (deploys n.º 58 e
+  n.º 60, commit `2172c27`, etiquetas `novo-v17` e `raiz-v17`).** Palavras do Diogo: «Consegues tratar este pulo brusco da régua de
+  baixo?» («régua de baixo» = a barra Menu · Contacto · Verificar disponibilidade; o primeiro vídeo só tinha meio segundo de página,
+  perguntei, e o segundo mostrou-o) e «Em qualquer momento que se abrir a página via instagram ou outra localização a página tem de
+  começar sempre pelo início … quando vejo a página e volto atrás ao insta e volto à página ela arranca de onde está. Só uns
+  segundos de espera depois é que volta ao início». **V17 (só `site.js`):** `barraSuave()`: quando a altura do ecrã muda sem a
+  largura mudar (a barra do Instagram a aparecer ou desaparecer), a `.dock-interior` parte do sítio antigo e desliza 0,3 s até ao
+  novo (saltos entre 8 e 180 px; não com «reduzir movimento») · `comecarNoInicio()`: `history.scrollRestoration = 'manual'`; vai ao
+  cimo em `pageshow` guardado e ao voltar de mais de 2,5 s escondida; não mexe com uma camada aberta nem quando a saída foi por uma
+  ligação da própria página (exceções minhas, ditas ao Diogo). Provado em Chromium; bateria local e «Capturas» n.º 129 verdes;
+  ensaios a seco n.º 57 e 59; «Verificar» n.º 20 verde. Sem capturas novas no registo. Pergunta feita antes («lanço no ensaio e
+  passo logo para montecasabranca.pt?») → «Sim». **Qualquer mudança em `site/` é a versão 18.** **Por dizer pelo Diogo:** pelo
+  Instagram, se a página já não salta (V16), se a barra já desliza e se começa pelo início (V17).
+  **Deploys do site:** … 56 real (raiz, V16) · 57 ensaio · 58 real (V17 no ensaio) · 59 ensaio para a raiz · **60 real para a raiz
+  (V17)**. «Verificar»: 20. **Lição:** quando um vídeo dele não mostra o defeito, dizê-lo e fazer uma pergunta só. **Próxima sugestão: S37.**
