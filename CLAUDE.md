@@ -2551,3 +2551,15 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   que não é deste projeto. **A seguir:** `?medir=nao` nos aparelhos do Diogo · Search Console e Bing (com ele) · IndexNow
   (versão 15, técnica) · ligações com `?utm_source=` · repetir o teste de captação a 21/12 e a 18/1 · o `index.html` de espera
   na pasta da raiz. **Próxima sugestão: S37.**
+  **8/12/2026 (00h00–00h30) · «A PRIMEIRA FOTO ARRASTA AO DESLIZAR» · A VERSÃO 15 ESTÁ NO ENSAIO `novo.` (deploy n.º 50, commit
+  `c5237ad`, etiqueta `novo-v15`); o endereço a sério continua na 14.** Vídeo do Diogo, já em `montecasabranca.pt`: ao rolar a
+  capa, a fotografia vai aos solavancos («Só mesmo na foto da entrada … Tens de resolver isto»; «não aconteceu no v14 no teste»).
+  Causa provável, não provada (o código era o mesmo): a paralaxe da capa era feita pelo `site.js` a cada aviso de rolagem, e o
+  iPhone entrega-os atrasados quando está ocupado (primeira visita, a descarregar as fotografias). **V15:** onde há
+  `animation-timeline: scroll()` (o Safari do iPhone dele tem: o texto da capa já se apagava por essa via), a folha de estilos
+  move a `.hero-fundo` (`@keyframes capa-fica`, 0 → 25vh em 100vh de rolagem) e o `capa()` do `site.js` sai logo; nos browsers
+  antigos fica o JavaScript; no computador com rato, `animation: none` (fotografia presa). Bateria local e «Capturas» n.º 122
+  verdes; ensaio a seco n.º 49 e envio n.º 50 (só três ficheiros). **Regra confirmada pela própria sessão:** «tens de resolver
+  isto» não é «Lança»; o envio só foi depois de ele escrever «Lanca». **Falta:** o olho dele no iPhone em `novo.` → palavras dele
+  para o endereço a sério → ensaio a seco e envio para a raiz com `confirmar_raiz` → «Verificar» → `commit_raiz` e `raiz-v15`.
+  **Deploys do site:** … 48 real (raiz, V14) · 49 ensaio · **50 real (V15 no ensaio)**. «Verificar»: 17 corridas.

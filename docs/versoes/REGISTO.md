@@ -51,7 +51,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 ### V15 · 8/12/2026 · a fotografia da capa colada à rolagem (sem arrastar no iPhone)
 
-- **Por publicar** (espera o «Lança»; primeiro o ensaio `novo.`, depois o endereço a sério).
+- **Publicada no ensaio:** 8/12/2026, às 00h26: deploy do site n.º 50 (o n.º 49 foi o ensaio a seco), commit `c5237ad`, **etiqueta `novo-v15`**; mudaram só `versao.json`, `assets/css/site.css` e `assets/js/site.js`; «Capturas» n.º 122 verde (Chromium e WebKit). **No endereço a sério continua a versão 14**, até o Diogo ver no iPhone e dizer.
 - **Porquê:** vídeo do Diogo de 8/12/2026, à meia-noite, já em `montecasabranca.pt`: «Tens de ver este bug. A primeira foto, a mais
   importante, arrasta ao deslizar». No vídeo, ao rolar a capa, a fotografia vai aos solavancos e fica atrasada em relação à página.
 - **Causa:** o efeito «a fotografia fica para trás» (um quarto da rolagem; V2, reposto na V4 a pedido dele) era feito pelo
