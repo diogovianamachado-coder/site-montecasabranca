@@ -2618,3 +2618,4 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   61 ensaio · 62 real (V18 no ensaio) · 63 ensaio para a raiz · **64 real para a raiz (V18)**. «Verificar»: 21. **Lições:** um salto
   que o browser desenha antes de avisar o código não se corrige a reagir ao aviso: tira-se a peça do sítio que salta; um comando com
   `rm` de caminho relativo é recusado pela sessão (usar uma pasta nova). **Próxima sugestão: S37.**
+  **8/12 (tarde) · o Diogo viu a V18 pelo Instagram: «Está ok.»** Registado na ficha da V18. O salto da barra de baixo fica fechado.

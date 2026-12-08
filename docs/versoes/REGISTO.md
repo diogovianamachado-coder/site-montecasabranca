@@ -59,7 +59,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 | Parte | O que mudou | O que o Diogo achou |
 |---|---|---|
-| 12 · Barra de baixo | dentro do Instagram, presa ao cimo e levada ao fundo: não salta; faixa da mesma cor por baixo | por dizer |
+| 12 · Barra de baixo | dentro do Instagram, presa ao cimo e levada ao fundo: não salta; faixa da mesma cor por baixo | «Está ok.» (8/12, pelo Instagram) |
 
 ### V17 · 8/12/2026 · a barra de baixo sem pulos e a página a começar sempre pelo início
 
