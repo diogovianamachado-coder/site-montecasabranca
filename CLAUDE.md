@@ -2563,3 +2563,12 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   isto» não é «Lança»; o envio só foi depois de ele escrever «Lanca». **Falta:** o olho dele no iPhone em `novo.` → palavras dele
   para o endereço a sério → ensaio a seco e envio para a raiz com `confirmar_raiz` → «Verificar» → `commit_raiz` e `raiz-v15`.
   **Deploys do site:** … 48 real (raiz, V14) · 49 ensaio · **50 real (V15 no ensaio)**. «Verificar»: 17 corridas.
+  **8/12/2026 (00h50) · A VERSÃO 15 ESTÁ EM `montecasabranca.pt` (deploy n.º 52, commit `7f7afbc`, etiqueta `raiz-v15`).** O Diogo viu
+  a V15 no iPhone em `novo.`: «O novo está ok. Não salta». Ensaio a seco para a raiz n.º 51 (só `versao.json`, `site.css`, `site.js`);
+  pergunta «Levo a versão 15 para montecasabranca.pt?» → «Sim» → envio a sério n.º 52 com `confirmar_raiz`: HTTP 200 à primeira, chave
+  da app aceite, médias OK. «Verificar o site (só lê)» n.º 18 (raiz, endereço a sério): tudo certo, 312 fotografias, certificado até
+  7/3/2027. `versoes.json` com `commit_raiz` e `raiz-v15`. **O ensaio e o endereço a sério estão os dois na versão 15; qualquer mudança
+  em `site/` é a versão 16.** Também dito ao Diogo: o alojamento na Amen é «Alojamento» (partilhado), não VPS.
+  **Deploys do site:** … 50 real (V15 no ensaio) · 51 ensaio para a raiz · **52 real para a raiz (V15)**. «Verificar»: 18 corridas.
+  **A seguir:** `?medir=nao` nos aparelhos dele · Search Console e Bing (com ele) · IndexNow · `?utm_source=` · repetir o teste de
+  captação a 21/12 e a 18/1 · o `index.html` de espera na pasta da raiz · passar o `actions/checkout` para Node.js 24. **Próxima sugestão: S37.**
