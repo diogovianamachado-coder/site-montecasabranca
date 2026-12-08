@@ -2573,3 +2573,15 @@ staging em `novo.montecasabranca.pt` antes do go/no-go do Linktree. As quatro po
   **A seguir:** `?medir=nao` nos aparelhos dele · Search Console e Bing (com ele) · IndexNow · `?utm_source=` · repetir o teste de
   captação a 21/12 e a 18/1 · o `index.html` de espera na pasta da raiz · passar o `actions/checkout` para Node.js 24. **Próxima sugestão: S37.**
   **8/12 (01h) · o Diogo viu a V15 em `montecasabranca.pt` no iPhone (vídeo): «Parece ok agora».** Registado na ficha da V15. O defeito da capa fica fechado.
+  **8/12/2026 (01h05–01h40) · «Via instagram aparece assim» · A VERSÃO 16 ESTÁ NO ENSAIO `novo.` (deploy n.º 54, commit `e42f921`,
+  etiqueta `novo-v16`); o endereço a sério continua na 15.** Vídeo do Diogo com o site aberto de dentro do Instagram. Medido quadro a
+  quadro (`ffmpeg` + um guião de medida na pasta de trabalho): a fotografia da capa anda certa (0,75 da página, sem saltos); o defeito é
+  **a página saltar para trás** quando a barra de cima do Instagram encolhe ou volta: o browser de dentro da aplicação muda a altura do
+  ecrã e a capa (`100svh`), o cartaz e as fotografias grandes mudavam com ela. **V16:** `site.js` → `ecraFixo()` mede `innerHeight` uma
+  vez (`--ecra`, classe `ecra-fixo` no `<html>`), só volta a medir se a largura mudar, e não corre com rato; `site.css` → regras
+  `html.ecra-fixo …` para `.hero`, `.cartaz`, `.banda` e `.banda-media`. Provado em Chromium (mudar a altura do ecrã não mexe em nada);
+  o Instagram a sério não se abre daqui. Sem capturas novas no registo (nada muda no que se vê). **Falta:** o olho dele pelo Instagram
+  em `novo.` → palavras dele para o endereço a sério → ensaio a seco e envio para a raiz com `confirmar_raiz` → «Verificar» →
+  `commit_raiz` e `raiz-v16`. **Lição:** `svh` não é fixo nos browsers de dentro das aplicações; e ler o fim de uma bateria pela linha
+  «saída N», não por uma palavra que também aparece a meio do registo. **Deploys do site:** … 52 real (raiz, V15) · 53 ensaio ·
+  **54 real (V16 no ensaio)**. **Próxima sugestão: S37.**

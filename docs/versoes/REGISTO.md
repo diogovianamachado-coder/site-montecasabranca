@@ -51,7 +51,7 @@ endereço a sério; o ensaio fica no ar, fora dos motores de busca, para compara
 
 ### V16 · 8/12/2026 · a página deixa de saltar dentro do Instagram
 
-- **Por publicar** (espera o «Lança»; primeiro o ensaio, depois o endereço a sério).
+- **Publicada no ensaio:** 8/12/2026, à 01h37, com o «Lança» do Diogo: deploy n.º 54 (o n.º 53 foi o ensaio a seco), commit `e42f921`, **etiqueta `novo-v16`**; mudaram só `versao.json`, `assets/css/site.css` e `assets/js/site.js`; bateria local e «Capturas» n.º 126 verdes (Chromium e WebKit). **No endereço a sério continua a versão 15**, até o Diogo ver pelo Instagram e dizer.
 - **Porquê:** vídeo do Diogo de 8/12/2026, 01h05, com o site aberto a partir do Instagram: «Tens de rever de novo. Via instagram aparece assim». No vídeo, ao descer, a página salta para trás (de «Sem pressa» volta a «O melhor lugar é cá fora»), cada vez que a barra de cima do Instagram encolhe ou volta.
 - **Causa (medida no vídeo, quadro a quadro):** o browser de dentro do Instagram muda a altura do ecrã quando a barra dele encolhe; a capa, o cartaz e as fotografias grandes tinham a altura presa à do ecrã e mudavam com ela, empurrando tudo o que está por baixo. A fotografia da capa, essa, anda certa (três quartos do que a página anda, sem saltos).
 - **O que mudou:** o `site.js` mede a altura do ecrã uma vez (`ecraFixo()`, variável `--ecra`) e só volta a medir se a largura mudar (rodar o telemóvel); a folha de estilos usa essa altura na capa, no cartaz e nas fotografias grandes (`html.ecra-fixo …`). No computador com rato fica como estava. Nada muda no que se vê.
